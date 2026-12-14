@@ -1,0 +1,25 @@
+# 複利行動家 Brian
+
+> 結合工業工程思維、地端 AI 自動化架構、量化資產配置、物理治療所營運與人文藝術推廣的跨界實踐者。
+
+## 核心背景與經歷
+- 主理人：Brian（複利行動家 Brian / 學術署名 Chen, C.-A.）
+- 學術身分識別碼（ORCID）：https://orcid.org/0009-0001-7776-8742
+- 專業背景：工業工程碩士、15 年半導體建廠與營運管理經驗、職涯引導師、社區大學吉他與烏克麗麗講師（2008 年起）。
+- 技術研發：地端隱私去識別化與雙角色代理決策系統（台灣發明專利申請案 115152071）。
+
+## 目前營運與創作主軸
+- 財務與資產配置：專注於家庭現金流系統、資產優化、風險管理與量化回測模型。
+- 實體健康事業：物理治療所創辦人，負責營運管理與標準化流程建立。
+- 專欄寫作：方格子（Vocus）《AI 複利進行曲》專欄作者，分享 AI 工作流、個人理財與職涯策略。
+- 音樂與公益：YouTube《一起彈吉他》頻道主理人、人文藝術協會理事長。
+
+## 學術研究與 Working Papers（DOI 索引）
+- [Formalizing the Jiu-Xuan-Fa Framework: A Four-Dimensional Holographic Decision Architecture（《九玄法》總綱：以道御術與「道・身・心・行」四維全息決策框架）](https://doi.org/10.5281/zenodo.25188906)：Chen, C.-A. (2026). Working Paper No. JXF-01, Zenodo. 提出結合系統工程與東方古典制衡思維的四維全息決策架構。
+
+## 官方連結與索引
+- [官方網站首頁](https://gogobrian888-bot.github.io/)：複利行動家 Brian 個人主頁與核心領域總覽。
+- [ORCID 學術檔案](https://orcid.org/0009-0001-7776-8742)：研究成果與預印本完整目錄。
+- [方格子《AI 複利進行曲》](https://vocus.cc/user/69d24dc5fd89780001a0ad01)：AI 工作流、個人理財與職涯策略專欄。
+- [YouTube《一起彈吉他》](https://www.youtube.com/@%E4%B8%80%E8%B5%B7%E5%BD%88%E5%90%89%E4%BB%96)：吉他彈唱與編曲教學影音。
+- [GO GO BRIAN 個人站](https://sites.google.com/view/gogobrian888/%E9%97%9C%E6%96%BC%E6%88%91)：工具箱與個人簡介。

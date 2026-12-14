@@ -1,0 +1,76 @@
+name: Auto Sync ORCID DOIs to llms.txt
+
+on:
+  schedule:
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-orcid:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch ORCID works and update llms.txt & sitemap.xml
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const orcid = '0009-0001-7776-8742';
+            const res = await fetch(`https://pub.orcid.org/v3.0/${orcid}/works`, {
+              headers: { 'Accept': 'application/json' }
+            });
+            if (!res.ok) throw new Error(`ORCID API error: ${res.status}`);
+            const data = await res.json();
+            const groups = data.group || [];
+
+            const entries = [];
+            for (const g of groups) {
+              const summary = g['work-summary']?.[0];
+              if (!summary) continue;
+              const title = summary.title?.title?.value || 'Untitled Work';
+              const year = summary['publication-date']?.year?.value || '2026';
+              const extIds = summary['external-ids']?.['external-id'] || [];
+              const doiObj = extIds.find(e => e['external-id-type'] === 'doi');
+              if (doiObj) {
+                const doi = doiObj['external-id-value'];
+                const url = `https://doi.org/${doi}`;
+                entries.push(`- [${title}](${url})：(${year}). Indexed via ORCID (${orcid}).`);
+              }
+            }
+
+            if (entries.length === 0) {
+              console.log('No DOI works found on ORCID yet.');
+              return;
+            }
+
+            let llms = fs.existsSync('llms.txt') ? fs.readFileSync('llms.txt', 'utf8') : '# 複利行動家 Brian\n';
+            const markerStart = '<!-- ORCID-AUTO-SYNC:START -->';
+            const markerEnd = '<!-- ORCID-AUTO-SYNC:END -->';
+            const block = `${markerStart}\n${entries.join('\n')}\n${markerEnd}`;
+
+            if (llms.includes(markerStart) && llms.includes(markerEnd)) {
+              llms = llms.replace(new RegExp(`${markerStart}[\\s\\S]*?${markerEnd}`), block);
+            } else {
+              llms += `\n\n## ORCID 自動同步預印本清單\n${block}\n`;
+            }
+
+            fs.writeFileSync('llms.txt', llms, 'utf8');
+
+            if (fs.existsSync('sitemap.xml')) {
+              const today = new Date().toISOString().split('T')[0];
+              let sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+              sitemap = sitemap.replace(/<lastmod>.*?<\/lastmod>/, `<lastmod>${today}</lastmod>`);
+              fs.writeFileSync('sitemap.xml', sitemap, 'utf8');
+            }
+
+      - name: Commit and push if updated
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add llms.txt sitemap.xml
+          git diff --staged --quiet || (git commit -m "chore: auto-sync ORCID DOIs to llms.txt" && git push)

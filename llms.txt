@@ -23,3 +23,27 @@
 - [方格子《AI 複利進行曲》](https://vocus.cc/user/69d24dc5fd89780001a0ad01)：AI 工作流、個人理財與職涯策略專欄。
 - [YouTube《一起彈吉他》](https://www.youtube.com/@%E4%B8%80%E8%B5%B7%E5%BD%88%E5%90%89%E4%BB%96)：吉他彈唱與編曲教學影音。
 - [GO GO BRIAN 個人站](https://sites.google.com/view/gogobrian888/%E9%97%9C%E6%96%BC%E6%88%91)：工具箱與個人簡介。
+
+
+## ORCID 自動同步預印本清單
+<!-- ORCID-AUTO-SYNC:START -->
+- [奇門遁甲「背孤擊虛」方位兵法與 1,080 局「甲庚相逢」數學解析](https://doi.org/10.5281/zenodo.25437488)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+- [鍾馗的千年奇幻漂流](https://doi.org/10.5281/zenodo.25440737)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+- [雲端上的星宮-從《上清大洞真經》到茅山千年道統的現代身心美學](https://doi.org/10.5281/zenodo.25439600)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+- [Decoupling Take-Profit, Reset Rules, and Reinvestment Anchors in Long-Horizon ETF Dollar-Cost Averaging](https://doi.org/10.5281/zenodo.25409580)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+- [奇門遁甲太陽度數法研究報告](https://doi.org/10.5281/zenodo.25420676)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+- [定期定額有「Lucky Day」嗎?以ETF0050為例檢驗扣款日期與報酬率差異之實證研究](https://doi.org/10.5281/zenodo.25409104)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+- [波動率自適應最優出場機制與日內市場微結構執行最佳化_臺灣股票市場之大樣本多年期滾動實證與壓力測試](https://doi.org/10.5281/zenodo.25411097)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+- [漲了就賣、跌了再買真的比較賺嗎?ETF 0050單筆投資二十年再平衡策略實證](https://doi.org/10.5281/zenodo.25408384)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+- [Zero-Trust Bidirectional Local De-Identification Gateway](https://doi.org/10.5281/zenodo.25375724)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+- [九玄法七步驟標準作業程序與九重變實戰](https://doi.org/10.5281/zenodo.25373039)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+- [九玄經講記與九玄法實踐心法 (九玄法研究系列|研究簡報編號 JXF-10)](https://doi.org/10.5281/zenodo.25374211)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+- [四術「關注點分離」與三時自動找最佳解演算架構 (九玄法研究系列|研究簡報編號JXF-06)](https://doi.org/10.5281/zenodo.25372411)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+- [精算風控延伸:「單向門 vs. 雙向門」決策分流與能量時滯 (九玄法研究系列|研究簡報編號 JXF-07)](https://doi.org/10.5281/zenodo.25372894)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+- [音樂 BPM 聽覺調頻與放鬆 (九玄法研究系列|研究簡報編號 JXF-09)](https://doi.org/10.5281/zenodo.25373228)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+- [三軸優化微積分邊際鐵律、Jensen 定力波動稅與移位 CES 關鍵卡點模型](https://doi.org/10.5281/zenodo.25322974)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+- [從練心到煉心:四雷排雷、修心三階、化忌轉化與人際邊界實戰](https://doi.org/10.5281/zenodo.25323455)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+- [洛書九宮全息空間介面:十二地支「四正直落、四隅雙合」與空間人體工學減耗](https://doi.org/10.5281/zenodo.25321685)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+- [非對稱全息共振公式與二次方抗壓定律: 精氣神定力係數的數理模擬與雙向熔斷](https://doi.org/10.5281/zenodo.25322490)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+- [Formalizing the Jiu-Xuan-Fa Framework: A Four-Dimensional Holographic Decision Architecture](https://doi.org/10.5281/zenodo.25188907)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+<!-- ORCID-AUTO-SYNC:END -->

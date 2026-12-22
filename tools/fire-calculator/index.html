@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIRE 財務自由計算機｜入門小工具</title>
+  <meta name="description" content="以每月生活費、可投資資產、儲蓄與提領假設，試算財務自由目標、缺口與年期。" />
+  <link rel="canonical" href="https://gogobrian888-bot.github.io/tools/fire-calculator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FIRE 財務自由計算機｜入門小工具" />
+  <meta property="og:description" content="以每月生活費、可投資資產、儲蓄與提領假設，試算財務自由目標、缺口與年期。" />
+  <meta property="og:url" content="https://gogobrian888-bot.github.io/tools/fire-calculator/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FIRE 財務自由計算機",
+    "headline": "FIRE 財務自由計算機｜入門小工具",
+    "author": {"@type": "Person", "name": "陳證安", "alternateName": "複利行動家 陳證安"},
+    "url": "https://gogobrian888-bot.github.io/tools/fire-calculator/",
+    "inLanguage": "zh-Hant",
+    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <strong>複利行動家 陳證安</strong>
+        <span>Brian Chen ・ ORCID 0009-0001-7776-8742</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">目錄</button>
+      <nav class="site-nav" id="site-nav">
+        <a href="/">首頁</a>
+        <a href="/tools/" aria-current="page">入門小工具</a>
+        <a href="/articles/">進階文章</a>
+        <a href="/papers/">學術研究</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <nav class="breadcrumb"><a href="/">首頁</a><span>／</span><a href="/tools/">入門小工具</a><span>／</span><span>FIRE 財務自由計算機</span></nav>
+    <section class="hero tool-hero">
+      <span class="kicker">本站互動工具 ・ 財務</span>
+      <h1>先算出自由門檻，再決定要走標準路徑，還是微 FIRE。</h1>
+      <p class="lead">依〈微 FIRE 實踐與加速藍圖〉，財務自由取決於你規劃的年支出。本工具把目標資產、目前缺口、預計年期與每月可支領金額，全部換成新台幣絕對金額。</p>
+    </section>
+
+    <section class="tool-layout">
+      <form class="tool-panel" id="fire-form" autocomplete="off">
+        <h2>輸入假設</h2>
+        <div class="preset-row" role="group" aria-label="情境預設">
+          <button class="preset-btn" type="button" data-preset="office" aria-pressed="true">一般上班族</button>
+          <button class="preset-btn" type="button" data-preset="micro" aria-pressed="false">微 FIRE 過渡型</button>
+          <button class="preset-btn" type="button" data-preset="saver" aria-pressed="false">積極儲蓄型</button>
+        </div>
+
+        <div class="field">
+          <label for="expense">每月生活費（元）</label>
+          <input id="expense" type="number" min="0" step="1000" value="51000" />
+        </div>
+        <div class="field">
+          <label for="assets">目前可投資資產（元）</label>
+          <input id="assets" type="number" min="0" step="10000" value="500000" />
+        </div>
+        <div class="field">
+          <label for="save">每月儲蓄（元）</label>
+          <input id="save" type="number" min="0" step="1000" value="9000" />
+        </div>
+        <div class="field">
+          <label for="side">每月副業／半退休收入（元）</label>
+          <input id="side" type="number" min="0" step="1000" value="0" />
+          <p class="hint">對應微 FIRE：每創造一筆穩定現金流，就等於先買回一部分生活開銷。</p>
+        </div>
+        <div class="field">
+          <label for="lean">精實型每月生活費（元）</label>
+          <input id="lean" type="number" min="0" step="1000" value="40000" />
+          <p class="hint">原文精實型年支出約 75 萬至 120 萬元。此欄可依你的精簡生活費自行調整。</p>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="age">目前年齡</label>
+            <input id="age" type="number" min="18" max="80" step="1" value="30" />
+          </div>
+          <div class="field">
+            <label for="retire">希望停止全職工作年齡</label>
+            <input id="retire" type="number" min="30" max="80" step="1" value="65" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="rate">預期年化報酬假設：<span id="rate-label">6.0%</span></label>
+          <input id="rate" type="range" min="0" max="12" step="0.5" value="6" />
+          <p class="assume">此為情境假設，不是績效承諾。原文案例曾以 8% 做教學推演；實務上請改成你能接受的保守數字。市場有波動，過去經驗不代表未來結果。</p>
+        </div>
+        <div class="field">
+          <span class="label">提領率假設</span>
+          <div class="chip-row" role="group" aria-label="提領率">
+            <button class="chip" type="button" data-swr="0.03" aria-pressed="false">3%</button>
+            <button class="chip" type="button" data-swr="0.035" aria-pressed="false">3.5%</button>
+            <button class="chip" type="button" data-swr="0.04" aria-pressed="true">4%</button>
+          </div>
+          <p class="hint">4% 對應年支出 25 倍；3.5% 約 28.6 倍；3% 約 33.3 倍。提領率愈低，目標資產愈高。</p>
+        </div>
+      </form>
+
+      <div class="tool-stack">
+        <section class="tool-result" aria-live="polite">
+          <h2>試算結果</h2>
+          <div class="metric-grid">
+            <div class="metric"><span class="k">標準 FIRE 目標資產</span><span class="v" id="out-target">—</span></div>
+            <div class="metric gold"><span class="k">目前缺口</span><span class="v" id="out-gap">—</span></div>
+            <div class="metric"><span class="k">預計達標年期</span><span class="v" id="out-years">—</span></div>
+            <div class="metric"><span class="k">達標後每月可支領</span><span class="v" id="out-withdraw">—</span></div>
+          </div>
+          <p class="plain-out" id="plain-summary"></p>
+        </section>
+
+        <section class="tool-block">
+          <h2>資產軌跡對照目標</h2>
+          <div class="chart-box">
+            <svg id="fire-chart" viewBox="0 0 640 280" role="img" aria-label="資產累積軌跡與財務自由目標對照圖"></svg>
+          </div>
+          <p class="assume">曲線依目前資產、每月儲蓄與年化報酬假設逐年推估；水平線為標準 FIRE 目標。未計入通膨、稅負與市場大幅回檔。</p>
+        </section>
+
+        <section class="tool-block">
+          <h2>四種路徑對照</h2>
+          <div style="overflow-x:auto">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>路徑</th>
+                  <th>目標資產</th>
+                  <th>目前缺口</th>
+                  <th>說明</th>
+                </tr>
+              </thead>
+              <tbody id="path-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">延伸閱讀</span>
+          <h2>先讀框架，再回頭調整假設</h2>
+        </div>
+      </div>
+      <div class="reading-list">
+        <a href="/articles/micro-fire-blueprint/"><strong>微 FIRE 實踐與加速藍圖</strong><span>把龐大目標拆成早餐 FIRE、房租 FIRE，並用年支出對照精實型與標準型門檻。</span></a>
+        <a href="/articles/life-not-early-logout/"><strong>別為了財富自由提早登出人生</strong><span>自由不只是帳戶數字，還要同時看身心節奏、欲望與隱形風險。</span></a>
+        <a href="/articles/savings-habit-upgrade/"><strong>儲蓄習慣的動態升級策略</strong><span>儲蓄率先求動作持續，再隨收入升級；高儲蓄率會同時加快累積並壓低門檻。</span></a>
+      </div>
+      <p class="disclaimer">本工具所有試算結果皆依您輸入之假設參數與現行公開法規推估，僅供情境模擬與自我教育參考，不構成任何個別投資、稅務、法律或保險招攬建議；實際稅負與財務規劃請洽合格專業人士或依主管機關核定為準。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ｜ <a href="/sitemap.xml">sitemap.xml</a></div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+  <script>
+    (function () {
+      const presets = {
+        office: { expense: 51000, assets: 500000, save: 9000, side: 0, lean: 40000, age: 30, retire: 65, rate: 6, swr: 0.04 },
+        micro: { expense: 30000, assets: 800000, save: 20000, side: 15000, lean: 25000, age: 32, retire: 60, rate: 6, swr: 0.04 },
+        saver: { expense: 30000, assets: 1200000, save: 30000, side: 0, lean: 25000, age: 30, retire: 50, rate: 7, swr: 0.035 }
+      };
+      let swr = 0.04;
+      const $ = (id) => document.getElementById(id);
+      const num = (id) => Math.max(0, Number($(id).value) || 0);
+
+      function wan(n) {
+        const v = n / 10000;
+        return v.toLocaleString("zh-TW", { maximumFractionDigits: 1 }) + " 萬元";
+      }
+      function money(n) {
+        return Math.round(n).toLocaleString("zh-TW") + " 元";
+      }
+      function yearsToTarget(pv, monthlySave, annualRate, target) {
+        if (target <= 0) return 0;
+        if (pv >= target) return 0;
+        const r = Math.pow(1 + annualRate, 1 / 12) - 1;
+        let bal = pv;
+        for (let m = 1; m <= 80 * 12; m += 1) {
+          bal = bal * (1 + r) + monthlySave;
+          if (bal >= target) return m / 12;
+        }
+        return null;
+      }
+      function project(pv, monthlySave, annualRate, years) {
+        const r = Math.pow(1 + annualRate, 1 / 12) - 1;
+        const points = [{ year: 0, value: pv }];
+        let bal = pv;
+        const totalMonths = Math.max(1, Math.ceil(years * 12));
+        for (let m = 1; m <= totalMonths; m += 1) {
+          bal = bal * (1 + r) + monthlySave;
+          if (m % 12 === 0 || m === totalMonths) points.push({ year: m / 12, value: bal });
+        }
+        return points;
+      }
+      function drawChart(points, target) {
+        const svg = $("fire-chart");
+        const w = 640, h = 280, pad = { l: 58, r: 18, t: 18, b: 36 };
+        const maxY = Math.max(target * 1.08, ...points.map((p) => p.value), 1);
+        const maxX = Math.max(points[points.length - 1].year, 1);
+        const x = (year) => pad.l + (year / maxX) * (w - pad.l - pad.r);
+        const y = (val) => pad.t + (1 - val / maxY) * (h - pad.t - pad.b);
+        const line = points.map((p, i) => (i ? "L" : "M") + x(p.year).toFixed(1) + " " + y(p.value).toFixed(1)).join(" ");
+        const yTarget = y(target);
+        svg.innerHTML = `
+          <rect x="0" y="0" width="${w}" height="${h}" fill="#fffdf8"></rect>
+          <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${h - pad.b}" stroke="#e7e2d8"></line>
+          <line x1="${pad.l}" y1="${h - pad.b}" x2="${w - pad.r}" y2="${h - pad.b}" stroke="#e7e2d8"></line>
+          <line x1="${pad.l}" y1="${yTarget}" x2="${w - pad.r}" y2="${yTarget}" stroke="#b45309" stroke-dasharray="6 5"></line>
+          <path d="${line}" fill="none" stroke="#0f766e" stroke-width="3"></path>
+          <text x="${pad.l}" y="${h - 12}" fill="#57534e" font-size="12">第 0 年</text>
+          <text x="${w - pad.r}" y="${h - 12}" fill="#57534e" font-size="12" text-anchor="end">第 ${maxX.toFixed(0)} 年</text>
+          <text x="8" y="${yTarget + 4}" fill="#b45309" font-size="12">目標</text>
+          <text x="8" y="${pad.t + 10}" fill="#57534e" font-size="12">${wan(maxY)}</text>
+        `;
+      }
+      function pathRow(name, target, assets, note) {
+        const gap = Math.max(0, target - assets);
+        return `<tr><td>${name}</td><td>${wan(target)}</td><td>${wan(gap)}</td><td>${note}</td></tr>`;
+      }
+
+      function render() {
+        $("rate-label").textContent = Number($("rate").value).toFixed(1) + "%";
+        const expense = num("expense");
+        const assets = num("assets");
+        const save = num("save");
+        const side = num("side");
+        const lean = num("lean");
+        const age = Math.max(18, Number($("age").value) || 30);
+        const retire = Math.max(age, Number($("retire").value) || 65);
+        const rate = Number($("rate").value) / 100;
+        const annualExpense = expense * 12;
+        const netMonthly = Math.max(0, expense - side);
+        const standardTarget = annualExpense / swr;
+        const microTarget = (netMonthly * 12) / swr;
+        const leanTarget = (lean * 12) / swr;
+        const yearsLeft = Math.max(0, retire - age);
+        const coastTarget = yearsLeft === 0 ? standardTarget : standardTarget / Math.pow(1 + rate, yearsLeft);
+        const gap = Math.max(0, standardTarget - assets);
+        const years = yearsToTarget(assets, save, rate, standardTarget);
+        const withdraw = expense;
+        const horizon = years == null ? 40 : Math.max(8, Math.min(40, Math.ceil(years + 2)));
+        const points = project(assets, save, rate, horizon);
+
+        $("out-target").textContent = wan(standardTarget);
+        $("out-gap").textContent = wan(gap);
+        $("out-years").textContent = years == null ? "超過 80 年" : (years === 0 ? "已達標" : "約 " + years.toFixed(1) + " 年");
+        $("out-withdraw").textContent = money(withdraw);
+
+        const yearText = years == null ? "依目前假設，80 年內仍難達標" : (years === 0 ? "目前資產已達標準門檻" : "預計約 " + years.toFixed(1) + " 年達標");
+        $("plain-summary").textContent =
+          "目標資產需達 " + wan(standardTarget) +
+          "、目前缺口 " + wan(gap) +
+          "、" + yearText +
+          "。達標後每月可支領約 " + money(withdraw) +
+          "。若只以目前資產按 " + (swr * 100).toFixed(1) + "% 提領，每月約 " + money(assets * swr / 12) +
+          "。微 FIRE 等效：每月副業或節省 " + money(side) + "，約等同 " + wan((side * 12) / swr) + "資產。";
+
+        $("path-body").innerHTML = [
+          pathRow("標準 FIRE", standardTarget, assets, "以目前每月生活費與所選提領率計算。"),
+          pathRow("精實型 Lean FIRE", leanTarget, assets, "以較低生活費估算，對應原文精實型區間。"),
+          pathRow("微 FIRE／Barista", microTarget, assets, "先扣除每月副業或半退休收入，再計算剩餘門檻。"),
+          pathRow("Coast FIRE", coastTarget, assets, "若現在停止加碼，只靠既有資產成長，" + yearsLeft + " 年後能否靠近標準目標。")
+        ].join("");
+
+        drawChart(points, standardTarget);
+      }
+
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = presets[btn.getAttribute("data-preset")];
+          $("expense").value = p.expense;
+          $("assets").value = p.assets;
+          $("save").value = p.save;
+          $("side").value = p.side;
+          $("lean").value = p.lean;
+          $("age").value = p.age;
+          $("retire").value = p.retire;
+          $("rate").value = p.rate;
+          swr = p.swr;
+          document.querySelectorAll("[data-preset]").forEach((other) => other.setAttribute("aria-pressed", other === btn ? "true" : "false"));
+          document.querySelectorAll("[data-swr]").forEach((chip) => chip.setAttribute("aria-pressed", Number(chip.getAttribute("data-swr")) === swr ? "true" : "false"));
+          render();
+        });
+      });
+      document.querySelectorAll("[data-swr]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          swr = Number(chip.getAttribute("data-swr"));
+          document.querySelectorAll("[data-swr]").forEach((other) => other.setAttribute("aria-pressed", other === chip ? "true" : "false"));
+          render();
+        });
+      });
+      $("fire-form").addEventListener("input", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

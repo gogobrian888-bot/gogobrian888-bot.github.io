@@ -16,18 +16,75 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/site.css" />
+  <!-- GEO-TOOL-JSONLD:START -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "資產修復非對稱理論（虧損回本試算）",
-    "headline": "資產修復非對稱理論｜虧損回本試算",
-    "author": {"@type": "Person", "name": "陳證安", "alternateName": "複利行動家 陳證安"},
-    "url": "https://gogobrian888-bot.github.io/tools/asymmetric-recovery/",
-    "inLanguage": "zh-Hant",
-    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://gogobrian888-bot.github.io/tools/asymmetric-recovery/#app",
+  "name": "資產修復非對稱理論（虧損回本試算）",
+  "headline": "資產修復非對稱理論｜虧損回本試算",
+  "description": "以本金、回撤幅度與修復報酬假設，試算虧損後回到原水位所需漲幅、金額與年期。",
+  "url": "https://gogobrian888-bot.github.io/tools/asymmetric-recovery/",
+  "inLanguage": "zh-Hant",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web",
+  "author": {
+    "@id": "https://gogobrian888-bot.github.io/#person"
+  },
+  "creator": {
+    "@id": "https://gogobrian888-bot.github.io/#person"
+  },
+  "publisher": {
+    "@id": "https://gogobrian888-bot.github.io/#person"
+  },
+  "isPartOf": {
+    "@id": "https://gogobrian888-bot.github.io/#website"
   }
+}
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://gogobrian888-bot.github.io/tools/asymmetric-recovery/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "為什麼虧 50% 需要再漲 100% 才能回本？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "下跌與回本並不對稱。若本金 100 萬元虧損 50%，會剩下 50 萬元；要回到原本 100 萬元，必須再賺回 50 萬元，等於從剩餘本金上漲 100%。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "回本所需漲幅怎麼算？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "若回撤幅度為 d，回本所需漲幅為 d / (1 − d)。例如虧 10% 需再漲約 11.1%，虧 20% 需再漲 25%，虧 50% 需再漲 100%。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "回本年期如何推估？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "工具以使用者輸入的年化修復報酬假設，用複利年期公式推估回到原水位所需時間。此報酬是情境假設，不是績效承諾。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "為什麼要對照較淺的回撤？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "同一筆本金在較深與較淺回撤下，剩餘資產、需賺回金額與回本年期差距很大。少虧一點，往往比事後追求更高漲幅更靠近回本。"
+      }
+    }
+  ]
+}
+  </script>
+  <!-- GEO-TOOL-JSONLD:END -->
 </head>
 <body>
   <a class="skip" href="#main">跳至主要內容</a>
@@ -124,6 +181,27 @@
         <a href="/articles/cycle-survival/"><strong>週期生存法則</strong><span>把市場起伏看成週期，練習在不同階段調整節奏，而不是只追逐高點。</span></a>
         <a href="/articles/quantitative-wealth-discipline/"><strong>用量化紀律最佳化財富期望值</strong><span>用紀律與回測思維看待期望值，減少情緒化進出造成的深度回撤。</span></a>
       </div>
+      <!-- GEO-FAQ:START -->
+    <section class="geo-faq wrap" id="faq">
+      <h2>常見問題</h2>
+      <details class="geo-faq-item">
+        <summary>為什麼虧 50% 需要再漲 100% 才能回本？</summary>
+        <p>下跌與回本並不對稱。若本金 100 萬元虧損 50%，會剩下 50 萬元；要回到原本 100 萬元，必須再賺回 50 萬元，等於從剩餘本金上漲 100%。</p>
+      </details>
+      <details class="geo-faq-item">
+        <summary>回本所需漲幅怎麼算？</summary>
+        <p>若回撤幅度為 d，回本所需漲幅為 d / (1 − d)。例如虧 10% 需再漲約 11.1%，虧 20% 需再漲 25%，虧 50% 需再漲 100%。</p>
+      </details>
+      <details class="geo-faq-item">
+        <summary>回本年期如何推估？</summary>
+        <p>工具以使用者輸入的年化修復報酬假設，用複利年期公式推估回到原水位所需時間。此報酬是情境假設，不是績效承諾。</p>
+      </details>
+      <details class="geo-faq-item">
+        <summary>為什麼要對照較淺的回撤？</summary>
+        <p>同一筆本金在較深與較淺回撤下，剩餘資產、需賺回金額與回本年期差距很大。少虧一點，往往比事後追求更高漲幅更靠近回本。</p>
+      </details>
+    </section>
+    <!-- GEO-FAQ:END -->
       <p class="disclaimer">本工具所有試算結果皆依您輸入之假設參數與現行公開法規推估，僅供情境模擬與自我教育參考，不構成任何個別投資、稅務、法律或保險招攬建議；實際稅負與財務規劃請洽合格專業人士或依主管機關核定為準。</p>
     </section>
   </main>

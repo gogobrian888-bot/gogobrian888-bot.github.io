@@ -16,18 +16,75 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/site.css" />
+  <!-- GEO-TOOL-JSONLD:START -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "傳承模擬系統（大繼承時代試算）",
-    "headline": "傳承模擬系統｜大繼承時代試算",
-    "author": {"@type": "Person", "name": "陳證安", "alternateName": "複利行動家 陳證安"},
-    "url": "https://gogobrian888-bot.github.io/tools/wealth-transfer/",
-    "inLanguage": "zh-Hant",
-    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://gogobrian888-bot.github.io/tools/wealth-transfer/#app",
+  "name": "傳承模擬系統（大繼承時代試算）",
+  "headline": "傳承模擬系統｜大繼承時代試算",
+  "description": "以民國 116 年公開稅額為預設，試算遺產稅、現金流動性缺口與分年贈與對照。",
+  "url": "https://gogobrian888-bot.github.io/tools/wealth-transfer/",
+  "inLanguage": "zh-Hant",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web",
+  "author": {
+    "@id": "https://gogobrian888-bot.github.io/#person"
+  },
+  "creator": {
+    "@id": "https://gogobrian888-bot.github.io/#person"
+  },
+  "publisher": {
+    "@id": "https://gogobrian888-bot.github.io/#person"
+  },
+  "isPartOf": {
+    "@id": "https://gogobrian888-bot.github.io/#website"
   }
+}
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://gogobrian888-bot.github.io/tools/wealth-transfer/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2027 年（民國 116 年）遺產稅與贈與稅法定免稅額是多少？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "本工具預設採用財政部 2026 年 12 月 1 日公告之民國 116 年標準：遺產稅法定免稅額 1,492 萬元，每位贈與人每年贈與稅法定免稅額 273 萬元。實際核定以主管機關為準。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "為什麼要把公告現值與市價分開填？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "遺產稅土地房屋通常以公告土地現值與房屋評定標準價格計算，未必等於市價。市價欄只用來對照資產規模，不直接作為稅基。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "現金流動性缺口是什麼？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "即使帳面資產很高，若可立即動用現金少於預估遺產稅，就會出現現金流動性缺口。工具把這個缺口換成新台幣金額，方便先討論變現順序。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "分年贈與試算可以取代正式申報嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不可以。工具只對照分年贈與後的剩餘遺產稅與累計贈與稅，且未自動併計死亡前 2 年內贈與繼承人的財產。正式申報仍以國稅局核定為準。"
+      }
+    }
+  ]
+}
+  </script>
+  <!-- GEO-TOOL-JSONLD:END -->
 </head>
 <body>
   <a class="skip" href="#main">跳至主要內容</a>
@@ -167,6 +224,27 @@
         <a href="/articles/great-inheritance/"><strong>大繼承時代：財富傳承解方</strong><span>整理繼承潮、家庭溝通、稅務與現金流雙重壓力，以及可先做好的準備。</span></a>
         <a href="/articles/life-not-early-logout/"><strong>別為了財富自由提早登出人生</strong><span>隱形風險包含未經規劃的資產傳承與稅務缺口，自由也包括把安排說清楚。</span></a>
       </div>
+      <!-- GEO-FAQ:START -->
+    <section class="geo-faq wrap" id="faq">
+      <h2>常見問題</h2>
+      <details class="geo-faq-item">
+        <summary>2027 年（民國 116 年）遺產稅與贈與稅法定免稅額是多少？</summary>
+        <p>本工具預設採用財政部 2026 年 12 月 1 日公告之民國 116 年標準：遺產稅法定免稅額 1,492 萬元，每位贈與人每年贈與稅法定免稅額 273 萬元。實際核定以主管機關為準。</p>
+      </details>
+      <details class="geo-faq-item">
+        <summary>為什麼要把公告現值與市價分開填？</summary>
+        <p>遺產稅土地房屋通常以公告土地現值與房屋評定標準價格計算，未必等於市價。市價欄只用來對照資產規模，不直接作為稅基。</p>
+      </details>
+      <details class="geo-faq-item">
+        <summary>現金流動性缺口是什麼？</summary>
+        <p>即使帳面資產很高，若可立即動用現金少於預估遺產稅，就會出現現金流動性缺口。工具把這個缺口換成新台幣金額，方便先討論變現順序。</p>
+      </details>
+      <details class="geo-faq-item">
+        <summary>分年贈與試算可以取代正式申報嗎？</summary>
+        <p>不可以。工具只對照分年贈與後的剩餘遺產稅與累計贈與稅，且未自動併計死亡前 2 年內贈與繼承人的財產。正式申報仍以國稅局核定為準。</p>
+      </details>
+    </section>
+    <!-- GEO-FAQ:END -->
       <p class="disclaimer">本工具所有試算結果皆依您輸入之假設參數與現行公開法規推估，僅供情境模擬與自我教育參考，不構成任何個別投資、稅務、法律或保險招攬建議；實際稅負與財務規劃請洽合格專業人士或依主管機關核定為準。</p>
     </section>
   </main>

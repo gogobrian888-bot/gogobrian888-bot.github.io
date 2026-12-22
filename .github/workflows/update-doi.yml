@@ -23,9 +23,15 @@ jobs:
       - name: Sync ORCID preprints
         run: node scripts/sync-orcid.mjs
 
+      - name: Rebuild llms-full.txt
+        run: node scripts/build-llms-full.mjs
+
+      - name: Reapply GEO markup after archive regeneration
+        run: node scripts/apply-geo-markup.mjs
+
       - name: Commit and push if updated
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add papers llms.txt sitemap.xml index.html
+          git add papers llms.txt llms-full.txt sitemap.xml index.html tools articles
           git diff --staged --quiet || (git commit -m "chore: daily ORCID preprint sync" && git push)

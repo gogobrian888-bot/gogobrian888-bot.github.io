@@ -412,6 +412,33 @@ pre, .prose pre {
 }
 .disclaimer { margin-top: 28px; }
 
+.geo-faq {
+  max-width: var(--wide);
+  margin: 28px auto 12px;
+  padding: 8px 20px 4px;
+}
+.geo-faq h2 {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  margin: 0 0 14px;
+}
+.geo-faq-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin: 0 0 10px;
+}
+.geo-faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--sea);
+}
+.geo-faq-item p {
+  margin: 10px 0 4px;
+  color: var(--ink);
+}
+
 .site-footer {
   border-top: 1px solid var(--border);
   padding: 28px 20px 40px;

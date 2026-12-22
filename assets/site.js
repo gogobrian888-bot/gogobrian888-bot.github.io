@@ -1,13 +1,4 @@
 (function () {
-  const toggle = document.querySelector(".nav-toggle");
-  const nav = document.querySelector(".site-nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      const open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-  }
-
   document.querySelectorAll("[data-copy]").forEach(function (btn) {
     btn.addEventListener("click", async function () {
       const target = document.querySelector(btn.getAttribute("data-copy"));

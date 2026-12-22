@@ -195,9 +195,7 @@ function chrome(current) {
     <div class="site-header-inner">
       <a class="brand" href="/">
         <strong>複利行動家 陳證安</strong>
-        <span>Brian Chen ・ ORCID ${ORCID}</span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">目錄</button>
       <nav class="site-nav" id="site-nav">
         ${item("/", "首頁", "home")}
         ${item("/tools/", "入門小工具", "tools")}

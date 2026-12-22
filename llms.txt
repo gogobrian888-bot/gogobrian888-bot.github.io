@@ -1,6 +1,6 @@
 # 複利行動家 陳證安
 
-- [完整機器可讀索引 llms-full.txt](https://gogobrian888-bot.github.io/llms-full.txt)：收錄作者實體、8 套本站工具、13 套外部工具、36 篇文章與 16 篇預印本。
+- [完整機器可讀索引 llms-full.txt](https://gogobrian888-bot.github.io/llms-full.txt)：收錄作者實體、關於我頁、8 套本站工具、13 套外部工具、36 篇文章與 16 篇預印本。
 
 > 結合工業工程思維、地端 AI 自動化架構、量化資產配置、物理治療所營運與人文藝術推廣的跨界實踐者。本站以三層架構整理：入門小工具、進階文章、學術研究預印本。
 
@@ -15,6 +15,9 @@
 - 實體健康事業：物理治療所創辦人，負責營運管理與標準化流程建立。
 - 專欄寫作：方格子（Vocus）《AI 複利進行曲》專欄作者，分享 AI 工作流、個人理財與職涯策略。
 - 音樂與公益：YouTube《一起彈吉他》頻道主理人、人文藝術協會理事長。
+
+## 關於我
+- [關於我](https://gogobrian888-bot.github.io/about/)：複利行動家 陳證安的跨界歷練、可逛的站內入口與聯絡方式。
 
 ## 三層架構
 - [入門小工具](https://gogobrian888-bot.github.io/tools/)：互動試算與實作工具。
@@ -78,6 +81,9 @@
 - [GitHub](https://github.com/gogobrian888-bot)：本站原始碼與公開專案。
 - [學術研究](https://gogobrian888-bot.github.io/papers/)：Zenodo 預印本典藏。
 - [官方網站首頁](https://gogobrian888-bot.github.io/)：複利行動家 陳證安個人主頁與三層架構總覽。
+- [關於我](https://gogobrian888-bot.github.io/about/)：作者身分、跨界歷練與聯絡方式。
+- 聯絡信箱：gogobrian888@gmail.com
+- 官方 LINE：@537mgkov
 - [ORCID 學術檔案](https://orcid.org/0009-0001-7776-8742)：研究成果與預印本完整目錄。
 - [方格子《AI 複利進行曲》](https://vocus.cc/user/69d24dc5fd89780001a0ad01)：AI 工作流、個人理財與職涯策略專欄。
 - [YouTube《一起彈吉他》](https://www.youtube.com/@%E4%B8%80%E8%B5%B7%E5%BD%88%E5%90%89%E4%BB%96)：吉他彈唱與編曲教學影音。

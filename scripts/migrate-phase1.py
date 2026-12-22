@@ -151,6 +151,7 @@ def inject(html: str, page: dict) -> str:
       <a href="/tools/">入門小工具</a>
       <a href="/articles/">進階文章</a>
       <a href="/papers/">學術研究</a>
+      <a href="/about/">關於我</a>
       <a href="{page['back']}">{page['back_label']}</a>
     </nav>
   </div>

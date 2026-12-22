@@ -33,5 +33,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add papers llms.txt llms-full.txt sitemap.xml index.html tools articles
+          git add papers llms.txt llms-full.txt sitemap.xml index.html tools articles about
           git diff --staged --quiet || (git commit -m "chore: daily ORCID preprint sync" && git push)

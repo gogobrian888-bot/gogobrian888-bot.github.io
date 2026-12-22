@@ -184,6 +184,7 @@ function main() {
       "Brian Chen",
       "Chen, Cheng-An",
       "https://orcid.org/0009-0001-7776-8742",
+      "https://gogobrian888-bot.github.io/about/",
       "1,492 萬",
       "273 萬",
     ]) {
@@ -191,8 +192,42 @@ function main() {
     }
   }
 
+  const aboutFile = path.join(ROOT, "about/index.html");
+  if (!fs.existsSync(aboutFile)) {
+    fail(errors, "about/index.html is missing");
+  } else {
+    const aboutHtml = fs.readFileSync(aboutFile, "utf8");
+    const graph = extractJsonLd(aboutHtml)
+      .map((block) => JSON.parse(block))
+      .flatMap((item) => item["@graph"] || [item]);
+    for (const type of ["ProfilePage", "Person", "WebSite", "BreadcrumbList"]) {
+      if (!graph.some((item) => item["@type"] === type)) {
+        fail(errors, `about/index.html: missing ${type} JSON-LD`);
+      }
+    }
+    const person = graph.find((item) => item["@type"] === "Person");
+    if (person?.email !== "mailto:gogobrian888@gmail.com") {
+      fail(errors, "about/index.html: Person JSON-LD missing contact email");
+    }
+    if (person?.identifier?.value !== "0009-0001-7776-8742") {
+      fail(errors, "about/index.html: Person JSON-LD missing ORCID");
+    }
+    const faqItems = [...aboutHtml.matchAll(/<article class="geo-faq-item">\s*<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)];
+    const faqBlock = graph.find((item) => item["@type"] === "FAQPage");
+    if (faqItems.length || faqBlock) {
+      fail(errors, "about/index.html: visible FAQ and FAQPage JSON-LD should both be absent");
+    }
+    if (/Brian Chen|GO GO BRIAN|嗨，我是 Brian/.test(aboutHtml.replace(/<script[\s\S]*?<\/script>/gi, ""))) {
+      fail(errors, "about/index.html: visible branding must stay 複利行動家 陳證安");
+    }
+    for (const banned of ["永旭", "保證", "無風險", "保本", "穩賺", "一鍵致富", "新楊平"]) {
+      if (aboutHtml.includes(banned)) fail(errors, `about/index.html contains forbidden term: ${banned}`);
+    }
+  }
+
   const llms = fs.readFileSync(path.join(ROOT, "llms.txt"), "utf8");
   if (!llms.includes("llms-full.txt")) fail(errors, "llms.txt does not link llms-full.txt");
+  if (!llms.includes("https://gogobrian888-bot.github.io/about/")) fail(errors, "llms.txt missing /about/");
 
   const robots = fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8");
   for (const agent of [
@@ -241,6 +276,9 @@ function main() {
   const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
   if (!sitemap.includes("<urlset") || sitemap.includes("llms-full.txt")) {
     fail(errors, "sitemap.xml should remain valid HTML-page XML and should not list llms-full.txt");
+  }
+  if (!sitemap.includes("https://gogobrian888-bot.github.io/about/")) {
+    fail(errors, "sitemap.xml missing /about/");
   }
 
   if (errors.length) {

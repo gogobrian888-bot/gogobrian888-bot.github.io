@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>傳承模擬系統｜大繼承時代試算</title>
-  <meta name="description" content="以民國 115 年公開稅額假設，試算遺產稅、現金流動性缺口與分年贈與對照。" />
+  <meta name="description" content="以民國 116 年公開稅額為預設，試算遺產稅、現金流動性缺口與分年贈與對照。" />
   <link rel="canonical" href="https://gogobrian888-bot.github.io/tools/wealth-transfer/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="傳承模擬系統｜大繼承時代試算" />
-  <meta property="og:description" content="以民國 115 年公開稅額假設，試算遺產稅、現金流動性缺口與分年贈與對照。" />
+  <meta property="og:description" content="以民國 116 年公開稅額為預設，試算遺產稅、現金流動性缺口與分年贈與對照。" />
   <meta property="og:url" content="https://gogobrian888-bot.github.io/tools/wealth-transfer/" />
   <meta property="og:locale" content="zh_TW" />
   <meta name="author" content="複利行動家 陳證安" />
@@ -52,13 +52,20 @@
     <section class="hero tool-hero">
       <span class="kicker">本站互動工具 ・ 家庭</span>
       <h1>先看見稅額與現金缺口，再安排傳承節奏。</h1>
-      <p class="lead">依〈大繼承時代：財富傳承解方〉，真正棘手的往往是資產鎖在不動產、手邊現金不足。本工具只做教育試算，稅額以民國 115 年公開金額為假設。</p>
+      <p class="lead">依〈大繼承時代：財富傳承解方〉，真正棘手的往往是資產鎖在不動產、手邊現金不足。本工具只做教育試算，預設採用財政部 2026 年 12 月 1 日公告之民國 116 年標準，也可切回民國 115 年現行金額。</p>
     </section>
 
     <section class="tool-layout">
       <form class="tool-panel" id="estate-form" autocomplete="off">
         <h2>輸入家庭情境</h2>
-        <p class="assume">稅額年度假設：繼承或贈與發生日在民國 115 年（2026 年）。法定免稅額 1,333 萬元、配偶扣除額 553 萬元、成年直系血親卑親屬每人 56 萬元、父母每人 138 萬元、喪葬費扣除額 138 萬元、每位贈與人每年贈與稅法定免稅額 244 萬元。實際核定以主管機關為準。</p>
+        <div class="field">
+          <span class="label">適用年度</span>
+          <div class="chip-row" role="group" aria-label="適用年度切換">
+            <button class="chip" type="button" data-year="2027" aria-pressed="true">2027 年（民國 116 年）新制</button>
+            <button class="chip" type="button" data-year="2026" aria-pressed="false">2026 年（民國 115 年）現行</button>
+          </div>
+        </div>
+        <p class="assume" id="assume-note">稅額年度假設：財政部 2026 年 12 月 1 日公告之 116 年度標準，適用 2027 年起發生之繼承或贈與案件。遺產稅法定免稅額 1,492 萬元、每位贈與人每年贈與稅法定免稅額 273 萬元。配偶扣除額 553 萬元、成年直系血親卑親屬每人 56 萬元、父母每人 138 萬元、喪葬費扣除額 138 萬元；遺產稅級距為 5,621 萬元以下 10%、超過 5,621 萬元至 1 億 1,242 萬元 15%、超過 1 億 1,242 萬元 20%。實際核定以主管機關為準。</p>
 
         <div class="field">
           <label for="re-assessed">不動產公告現值／評定現值估算（元）</label>
@@ -108,7 +115,7 @@
         </div>
         <div class="field">
           <label for="gift-annual">每位贈與人每年預計贈與（元）</label>
-          <input id="gift-annual" type="number" min="0" step="10000" value="2440000" />
+          <input id="gift-annual" type="number" min="0" step="10000" value="2730000" />
           <p class="hint">贈與稅法定免稅額以「每位贈與人每年」計算，不是每位受贈人各有一筆。死亡前 2 年內贈與繼承人的財產，依法可能併入遺產，本工具未自動併計。</p>
         </div>
       </form>
@@ -173,12 +180,23 @@
   <script>
     (function () {
       const $ = (id) => document.getElementById(id);
-      const EXEMPT = 13330000;
+      const YEAR_RULES = {
+        2027: {
+          exempt: 14920000,
+          giftExempt: 2730000,
+          note: "稅額年度假設：財政部 2026 年 12 月 1 日公告之 116 年度標準，適用 2027 年起發生之繼承或贈與案件。遺產稅法定免稅額 1,492 萬元、每位贈與人每年贈與稅法定免稅額 273 萬元。配偶扣除額 553 萬元、成年直系血親卑親屬每人 56 萬元、父母每人 138 萬元、喪葬費扣除額 138 萬元；遺產稅級距為 5,621 萬元以下 10%、超過 5,621 萬元至 1 億 1,242 萬元 15%、超過 1 億 1,242 萬元 20%。實際核定以主管機關為準。"
+        },
+        2026: {
+          exempt: 13330000,
+          giftExempt: 2440000,
+          note: "稅額年度假設：繼承或贈與發生日在民國 115 年（2026 年）。遺產稅法定免稅額 1,333 萬元、每位贈與人每年贈與稅法定免稅額 244 萬元。配偶扣除額 553 萬元、成年直系血親卑親屬每人 56 萬元、父母每人 138 萬元、喪葬費扣除額 138 萬元；遺產稅級距為 5,621 萬元以下 10%、超過 5,621 萬元至 1 億 1,242 萬元 15%、超過 1 億 1,242 萬元 20%。實際核定以主管機關為準。"
+        }
+      };
+      let taxYear = 2027;
       const SPOUSE = 5530000;
       const CHILD = 560000;
       const PARENT = 1380000;
       const FUNERAL = 1380000;
-      const GIFT_EXEMPT = 2440000;
 
       function wan(n) {
         return (n / 10000).toLocaleString("zh-TW", { maximumFractionDigits: 1 }) + " 萬元";
@@ -214,10 +232,12 @@
         const donors = Math.min(2, Math.max(1, Number($("donors").value) || 1));
         const years = Math.max(0, Number($("gift-years").value) || 0);
         const giftAnnual = Math.max(0, Number($("gift-annual").value) || 0);
+        const rules = YEAR_RULES[taxYear];
+        $("assume-note").textContent = rules.note;
 
         const gross = Math.max(0, assessed + finance - debt);
         const deduct =
-          EXEMPT +
+          rules.exempt +
           (pressed("spouse") ? SPOUSE : 0) +
           children * CHILD +
           parents * PARENT +
@@ -258,14 +278,14 @@
         let giftTaxTotal = 0;
         for (let i = 0; i < years; i += 1) {
           for (let d = 0; d < donors; d += 1) {
-            giftTaxTotal += giftTax(Math.max(0, giftAnnual - GIFT_EXEMPT));
+            giftTaxTotal += giftTax(Math.max(0, giftAnnual - rules.giftExempt));
           }
         }
         const combined = remainTax + giftTaxTotal;
         $("gift-summary").textContent =
           "若每位贈與人每年贈與 " + wan(giftAnnual) +
           "，共 " + donors + " 位、持續 " + years + " 年，累計移轉約 " + wan(totalGift) +
-          "。每位贈與人每年可先減除法定免稅額 244 萬元，超過部分才進入贈與稅試算。分年後剩餘遺產約 " +
+          "。每位贈與人每年可先減除法定免稅額 " + wan(rules.giftExempt) + "，超過部分才進入贈與稅試算。分年後剩餘遺產約 " +
           wan(remainEstate) + "，預估遺產稅 " + wan(remainTax) +
           "，累計贈與稅約 " + wan(giftTaxTotal) +
           "，兩者合計約 " + wan(combined) +
@@ -277,6 +297,20 @@
         $(id).addEventListener("click", () => {
           const next = pressed(id) ? "false" : "true";
           $(id).setAttribute("aria-pressed", next);
+          render();
+        });
+      });
+      document.querySelectorAll("[data-year]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextYear = Number(btn.getAttribute("data-year"));
+          const prevExempt = YEAR_RULES[taxYear].giftExempt;
+          taxYear = nextYear;
+          document.querySelectorAll("[data-year]").forEach((other) => {
+            other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+          });
+          if (Number($("gift-annual").value) === prevExempt) {
+            $("gift-annual").value = YEAR_RULES[taxYear].giftExempt;
+          }
           render();
         });
       });

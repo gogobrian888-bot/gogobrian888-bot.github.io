@@ -197,23 +197,28 @@ function main() {
     fail(errors, "about/index.html is missing");
   } else {
     const aboutHtml = fs.readFileSync(aboutFile, "utf8");
-    const faqItems = [...aboutHtml.matchAll(/<article class="geo-faq-item">\s*<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].map((item) => ({
-      q: item[1].trim(),
-      a: item[2].trim(),
-    }));
-    const faqBlock = extractJsonLd(aboutHtml)
+    const graph = extractJsonLd(aboutHtml)
       .map((block) => JSON.parse(block))
-      .flatMap((item) => item["@graph"] || [item])
-      .find((item) => item["@type"] === "FAQPage");
-    if (!faqBlock) fail(errors, "about/index.html: missing FAQPage JSON-LD");
-    else {
-      const structured = (faqBlock.mainEntity || []).map((item) => ({
-        q: item.name,
-        a: item.acceptedAnswer?.text,
-      }));
-      if (JSON.stringify(faqItems) !== JSON.stringify(structured)) {
-        fail(errors, "about/index.html: FAQ JSON-LD does not match visible FAQ text");
+      .flatMap((item) => item["@graph"] || [item]);
+    for (const type of ["ProfilePage", "Person", "WebSite", "BreadcrumbList"]) {
+      if (!graph.some((item) => item["@type"] === type)) {
+        fail(errors, `about/index.html: missing ${type} JSON-LD`);
       }
+    }
+    const person = graph.find((item) => item["@type"] === "Person");
+    if (person?.email !== "mailto:gogobrian888@gmail.com") {
+      fail(errors, "about/index.html: Person JSON-LD missing contact email");
+    }
+    if (person?.identifier?.value !== "0009-0001-7776-8742") {
+      fail(errors, "about/index.html: Person JSON-LD missing ORCID");
+    }
+    const faqItems = [...aboutHtml.matchAll(/<article class="geo-faq-item">\s*<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)];
+    const faqBlock = graph.find((item) => item["@type"] === "FAQPage");
+    if (faqItems.length || faqBlock) {
+      fail(errors, "about/index.html: visible FAQ and FAQPage JSON-LD should both be absent");
+    }
+    if (/Brian Chen|GO GO BRIAN|嗨，我是 Brian/.test(aboutHtml.replace(/<script[\s\S]*?<\/script>/gi, ""))) {
+      fail(errors, "about/index.html: visible branding must stay 複利行動家 陳證安");
     }
     for (const banned of ["永旭", "保證", "無風險", "保本", "穩賺", "一鍵致富", "新楊平"]) {
       if (aboutHtml.includes(banned)) fail(errors, `about/index.html contains forbidden term: ${banned}`);

@@ -356,7 +356,9 @@ function aboutPageSummary() {
   }
   const html = read(file);
   const description = attr(html, "description");
-  const lead = firstMatch(html, /<p class="lead"[^>]*>([\s\S]*?)<\/p>/i);
+  const lead =
+    firstMatch(html, /<p class="lead"[^>]*>([\s\S]*?)<\/p>/i) ||
+    firstMatch(html, /<h1[^>]*>[\s\S]*?<\/h1>\s*<p[^>]*>([\s\S]*?)<\/p>/i);
   const faqs = [...visibleHtml(html).matchAll(/<article class="geo-faq-item">\s*<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].map(
     (item) => ({
       q: stripTags(item[1]),
@@ -399,16 +401,22 @@ function updateLlmsIndex() {
       "## 官方連結與索引\n- 聯絡信箱：gogobrian888@gmail.com"
     );
   }
+  if (!llms.includes("@537mgkov")) {
+    llms = llms.replace(
+      "## 官方連結與索引",
+      "## 官方連結與索引\n- 官方 LINE：@537mgkov"
+    );
+  }
 
   const aboutUrl = "https://gogobrian888-bot.github.io/about/";
   if (!llms.includes(aboutUrl)) {
     llms = llms.replace(
       "## 三層架構",
-      `## 關於我\n- [關於我](${aboutUrl})：陳證安是誰、四大核心領域、學經歷、官方平台與常見問題。\n\n## 三層架構`
+      `## 關於我\n- [關於我](${aboutUrl})：複利行動家 陳證安的跨界歷練、可逛的站內入口與聯絡方式。\n\n## 三層架構`
     );
     llms = llms.replace(
       "## 官方連結與索引",
-      `## 官方連結與索引\n- [關於我](${aboutUrl})：作者身分、學經歷與官方平台驗證頁。`
+      `## 官方連結與索引\n- [關於我](${aboutUrl})：作者身分、跨界歷練與聯絡方式。`
     );
   }
 
@@ -455,6 +463,7 @@ function buildMarkdown() {
   lines.push("- GitHub：https://github.com/gogobrian888-bot");
   lines.push("- 關於我：https://gogobrian888-bot.github.io/about/");
   lines.push("- 聯絡信箱：gogobrian888@gmail.com");
+  lines.push("- 官方 LINE：@537mgkov");
   lines.push("- 碩士論文永久網址：https://hdl.handle.net/11296/pd9gvw");
   lines.push("- 演培的數位蘭若：https://sites.google.com/view/chanzen/%E9%A6%96%E9%A0%81");
   lines.push("- 專業背景：工業工程碩士、半導體建廠與營運管理、職涯引導、社區大學吉他與烏克麗麗教學、物理治療所營運。");

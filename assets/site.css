@@ -438,29 +438,89 @@ pre, .prose pre {
   margin: 10px 0 4px;
   color: var(--ink);
 }
-.about-faq {
-  padding-left: 0;
-  padding-right: 0;
-}
-.about-faq h3 {
-  margin: 0 0 8px;
-  font-size: 1.08rem;
-  color: var(--sea);
-}
 .about-page .card p {
   font-size: 0.98rem;
   line-height: 1.7;
 }
 .about-page .wrap,
 .about-page .card,
-.about-page .geo-faq-item,
-.about-page .link-list,
 .about-page p,
 .about-page a,
 .about-page li {
   min-width: 0;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+.about-hero-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 36px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 8px;
+}
+.about-hero-card h1 { margin-top: 0; }
+.about-hero-card .lead { margin: 0; }
+.about-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+.about-pill.teal { color: var(--teal); background: #e7f3f1; }
+.about-pill.sea { color: var(--sea); background: #e8eef1; }
+.about-pill.gold { color: var(--gold); background: #fff7ed; }
+.about-pill.rose { color: #9f1239; background: #fff1f2; }
+.about-visit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.about-visit-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+}
+.about-visit-card h3 { margin: 0 0 8px; }
+.about-visit-card p { flex: 1; }
+.about-arrow {
+  margin-top: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.about-sublink {
+  margin-top: 8px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.about-contact-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+}
+.about-contact-card h2 { margin-bottom: 8px; }
+.about-contact-card p { margin: 0; color: var(--muted); }
+.about-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+.about-foot-note {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+@media (max-width: 860px) {
+  .about-visit-grid { grid-template-columns: 1fr; }
+  .about-visit-card { min-height: 0; }
+  .about-contact-card { flex-direction: column; align-items: flex-start; }
+  .about-hero-card { padding: 28px 20px; }
 }
 
 .site-footer {

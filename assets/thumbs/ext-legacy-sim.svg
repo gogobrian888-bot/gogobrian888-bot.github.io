@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="傳承模擬系統">
+  <rect width="800" height="500" fill="#faf9f5"/>
+  <rect x="28" y="28" width="744" height="444" rx="28" fill="#f5f2ea" stroke="#e7e2d8"/>
+  <text x="64" y="92" fill="#b45309" font-size="18" font-family="Noto Serif TC, serif" letter-spacing="4">原站開放</text>
+  <circle cx="320" cy="230" r="54" fill="none" stroke="#0f766e" stroke-width="3"/><circle cx="480" cy="230" r="54" fill="none" stroke="#b45309" stroke-width="3"/><circle cx="400" cy="300" r="42" fill="none" stroke="#1c1917" stroke-width="2" opacity="0.45"/><path d="M250 360 H550" stroke="#0f766e" stroke-width="1.5" opacity="0.35"/>
+</svg>

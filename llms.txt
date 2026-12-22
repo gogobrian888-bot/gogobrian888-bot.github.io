@@ -1,49 +1,51 @@
-# 複利行動家 Brian
+# 複利行動家 陳證安
 
-> 結合工業工程思維、地端 AI 自動化架構、量化資產配置、物理治療所營運與人文藝術推廣的跨界實踐者。
+> 結合工業工程思維、地端 AI 自動化架構、量化資產配置、物理治療所營運與人文藝術推廣的跨界實踐者。本站以三層架構整理：入門小工具、進階文章、學術研究預印本。
 
 ## 核心背景與經歷
-- 主理人：Brian（複利行動家 Brian / 學術署名 Chen, C.-A.）
+- 主理人：複利行動家 陳證安（Brian Chen / 學術署名 Chen, Cheng-An）
 - 學術身分識別碼（ORCID）：https://orcid.org/0009-0001-7776-8742
 - 專業背景：工業工程碩士、15 年半導體建廠與營運管理經驗、職涯引導師、社區大學吉他與烏克麗麗講師（2008 年起）。
 - 技術研發：地端隱私去識別化與雙角色代理決策系統（台灣發明專利申請案 115152071）。
 
 ## 目前營運與創作主軸
-- 財務與資產配置：專注於家庭現金流系統、資產優化、風險管理與量化回測模型。
+- 財務與資產配置：專注於家庭現金流系統、資產最佳化、風險管理與量化回測模型。
 - 實體健康事業：物理治療所創辦人，負責營運管理與標準化流程建立。
 - 專欄寫作：方格子（Vocus）《AI 複利進行曲》專欄作者，分享 AI 工作流、個人理財與職涯策略。
 - 音樂與公益：YouTube《一起彈吉他》頻道主理人、人文藝術協會理事長。
 
+## 三層架構
+- [入門小工具](https://gogobrian888-bot.github.io/tools/)：互動試算與實作工具。
+- [進階文章](https://gogobrian888-bot.github.io/articles/)：深讀長文與框架。
+- [學術研究](https://gogobrian888-bot.github.io/papers/)：Zenodo 學術典藏。預設僅收錄 preprint；九玄法與九玄經固定置頂。
+
 ## 學術研究與 Working Papers（DOI 索引）
-- [Formalizing the Jiu-Xuan-Fa Framework: A Four-Dimensional Holographic Decision Architecture（《九玄法》總綱：以道御術與「道・身・心・行」四維全息決策框架）](https://doi.org/10.5281/zenodo.25188906)：Chen, C.-A. (2026). Working Paper No. JXF-01, Zenodo. 提出結合系統工程與東方古典制衡思維的四維全息決策架構。
+- [Formalizing the Jiu-Xuan-Fa Framework: A Four-Dimensional Holographic Decision Architecture（《九玄法》總綱：以道御術與「道・身・心・行」四維全息決策框架）](https://doi.org/10.5281/zenodo.25188906)：Chen, Cheng-An (2026). Zenodo Preprint. 提出結合系統工程與東方古典制衡思維的四維全息決策架構。本站典藏頁：https://gogobrian888-bot.github.io/papers/25188907/
 
 ## 官方連結與索引
-- [官方網站首頁](https://gogobrian888-bot.github.io/)：複利行動家 Brian 個人主頁與核心領域總覽。
+- [學術研究](https://gogobrian888-bot.github.io/papers/)：Zenodo 預印本典藏。
+- [官方網站首頁](https://gogobrian888-bot.github.io/)：複利行動家 陳證安個人主頁與三層架構總覽。
 - [ORCID 學術檔案](https://orcid.org/0009-0001-7776-8742)：研究成果與預印本完整目錄。
 - [方格子《AI 複利進行曲》](https://vocus.cc/user/69d24dc5fd89780001a0ad01)：AI 工作流、個人理財與職涯策略專欄。
 - [YouTube《一起彈吉他》](https://www.youtube.com/@%E4%B8%80%E8%B5%B7%E5%BD%88%E5%90%89%E4%BB%96)：吉他彈唱與編曲教學影音。
-- [GO GO BRIAN 個人站](https://sites.google.com/view/gogobrian888/%E9%97%9C%E6%96%BC%E6%88%91)：工具箱與個人簡介。
-
+- [GO GO BRIAN 個人站](https://sites.google.com/view/gogobrian888)：工具箱與個人簡介。
 
 ## ORCID 自動同步預印本清單
 <!-- ORCID-AUTO-SYNC:START -->
-- [奇門遁甲「背孤擊虛」方位兵法與 1,080 局「甲庚相逢」數學解析](https://doi.org/10.5281/zenodo.25437488)：(2026). Indexed via ORCID (0009-0001-7776-8742).
-- [鍾馗的千年奇幻漂流](https://doi.org/10.5281/zenodo.25440737)：(2026). Indexed via ORCID (0009-0001-7776-8742).
-- [雲端上的星宮-從《上清大洞真經》到茅山千年道統的現代身心美學](https://doi.org/10.5281/zenodo.25439600)：(2026). Indexed via ORCID (0009-0001-7776-8742).
-- [Decoupling Take-Profit, Reset Rules, and Reinvestment Anchors in Long-Horizon ETF Dollar-Cost Averaging](https://doi.org/10.5281/zenodo.25409580)：(2026). Indexed via ORCID (0009-0001-7776-8742).
-- [奇門遁甲太陽度數法研究報告](https://doi.org/10.5281/zenodo.25420676)：(2026). Indexed via ORCID (0009-0001-7776-8742).
-- [定期定額有「Lucky Day」嗎?以ETF0050為例檢驗扣款日期與報酬率差異之實證研究](https://doi.org/10.5281/zenodo.25409104)：(2026). Indexed via ORCID (0009-0001-7776-8742).
-- [波動率自適應最優出場機制與日內市場微結構執行最佳化_臺灣股票市場之大樣本多年期滾動實證與壓力測試](https://doi.org/10.5281/zenodo.25411097)：(2026). Indexed via ORCID (0009-0001-7776-8742).
-- [漲了就賣、跌了再買真的比較賺嗎?ETF 0050單筆投資二十年再平衡策略實證](https://doi.org/10.5281/zenodo.25408384)：(2026). Indexed via ORCID (0009-0001-7776-8742).
-- [Zero-Trust Bidirectional Local De-Identification Gateway](https://doi.org/10.5281/zenodo.25375724)：(2026). Indexed via ORCID (0009-0001-7776-8742).
-- [九玄法七步驟標準作業程序與九重變實戰](https://doi.org/10.5281/zenodo.25373039)：(2026). Indexed via ORCID (0009-0001-7776-8742).
-- [九玄經講記與九玄法實踐心法 (九玄法研究系列|研究簡報編號 JXF-10)](https://doi.org/10.5281/zenodo.25374211)：(2026). Indexed via ORCID (0009-0001-7776-8742).
-- [四術「關注點分離」與三時自動找最佳解演算架構 (九玄法研究系列|研究簡報編號JXF-06)](https://doi.org/10.5281/zenodo.25372411)：(2026). Indexed via ORCID (0009-0001-7776-8742).
-- [精算風控延伸:「單向門 vs. 雙向門」決策分流與能量時滯 (九玄法研究系列|研究簡報編號 JXF-07)](https://doi.org/10.5281/zenodo.25372894)：(2026). Indexed via ORCID (0009-0001-7776-8742).
-- [音樂 BPM 聽覺調頻與放鬆 (九玄法研究系列|研究簡報編號 JXF-09)](https://doi.org/10.5281/zenodo.25373228)：(2026). Indexed via ORCID (0009-0001-7776-8742).
-- [三軸優化微積分邊際鐵律、Jensen 定力波動稅與移位 CES 關鍵卡點模型](https://doi.org/10.5281/zenodo.25322974)：(2026). Indexed via ORCID (0009-0001-7776-8742).
-- [從練心到煉心:四雷排雷、修心三階、化忌轉化與人際邊界實戰](https://doi.org/10.5281/zenodo.25323455)：(2026). Indexed via ORCID (0009-0001-7776-8742).
-- [洛書九宮全息空間介面:十二地支「四正直落、四隅雙合」與空間人體工學減耗](https://doi.org/10.5281/zenodo.25321685)：(2026). Indexed via ORCID (0009-0001-7776-8742).
-- [非對稱全息共振公式與二次方抗壓定律: 精氣神定力係數的數理模擬與雙向熔斷](https://doi.org/10.5281/zenodo.25322490)：(2026). Indexed via ORCID (0009-0001-7776-8742).
-- [Formalizing the Jiu-Xuan-Fa Framework: A Four-Dimensional Holographic Decision Architecture](https://doi.org/10.5281/zenodo.25188907)：(2026). Indexed via ORCID (0009-0001-7776-8742).
+- [Formalizing the Jiu-Xuan-Fa Framework: A Four-Dimensional Holographic Decision Architecture](https://gogobrian888-bot.github.io/papers/25188907/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25188907
+- [九玄經講記與九玄法實踐心法 (九玄法研究系列|研究簡報編號 JXF-10)](https://gogobrian888-bot.github.io/papers/25374211/)：Chen, Cheng-An (2026). Zenodo Presentation. DOI https://doi.org/10.5281/zenodo.25374211
+- [紫微斗數大限與流年疊宮的馬可夫鏈(Markov Chain)模型:四態疊宮轉移矩陣、平穩分佈與三盤極值共振回歸週期分析](https://gogobrian888-bot.github.io/papers/25516297/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25516297
+- [紫微斗數空宮借星機制的圖神經網路(GNN)類比:144 基礎命盤空宮分佈、對宮訊息傳遞與 Dirichlet Energy 特徵平滑化量化](https://gogobrian888-bot.github.io/papers/25515861/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25515861
+- [紫微斗數四化飛星(祿權科忌)的有向圖迴路分析:720 飛星完備盤之自化、互化與強連通迴路機率統計](https://gogobrian888-bot.github.io/papers/25515502/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25515502
+- [紫微斗數十二宮「三方四正」的圖論拓撲與中心性指標分析:無向正則圖、陰陽連通分量分裂與拉普拉斯矩陣譜結構研究](https://gogobrian888-bot.github.io/papers/25512876/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25512876
+- [奇門遁甲 1,080 局之極端風險量化分析:門迫、擊刑與入墓的聯合機率分佈、Lift 群聚效應與蒙地卡羅尾端檢定](https://gogobrian888-bot.github.io/papers/25511783/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25511783
+- [奇門遁甲盤局的資訊理論量化研究:八門、九星、八神配置之香農熵、互資訊與決策不確定性模型](https://gogobrian888-bot.github.io/papers/25511574/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25511574
+- [奇門遁甲「伏吟局」與「反吟局」的線性代數解析:置換矩陣特徵值、系統收斂與震盪特性之茅山法實證](https://gogobrian888-bot.github.io/papers/25511148/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25511148
+- [Multi-Objective Efficiency Frontier in Long-Horizon Portfolio Decumulation Joint Calibration of Equity Allocation, Volatility-Scaled Drawdown De-Risking, and Bounded Dynamic Withdrawal](https://gogobrian888-bot.github.io/papers/25474552/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25474552
+- [波動率自適應最優出場機制與日內市場微結構執行最佳化_臺灣股票市場之大樣本多年期滾動實證與壓力測試](https://gogobrian888-bot.github.io/papers/25411098/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25411098
+- [Decoupling Take-Profit, Reset Rules, and Reinvestment Anchors in Long-Horizon ETF Dollar-Cost Averaging](https://gogobrian888-bot.github.io/papers/25409580/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25409580
+- [定期定額有「Lucky Day」嗎?以ETF0050為例檢驗扣款日期與報酬率差異之實證研究](https://gogobrian888-bot.github.io/papers/25409104/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25409104
+- [漲了就賣、跌了再買真的比較賺嗎?ETF 0050單筆投資二十年再平衡策略實證](https://gogobrian888-bot.github.io/papers/25408385/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25408385
+- [Zero-Trust Bidirectional Local De-Identification Gateway](https://gogobrian888-bot.github.io/papers/25375725/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25375725
+- [四術「關注點分離」與三時自動找最佳解演算架構 (九玄法研究系列|研究簡報編號JXF-06)](https://gogobrian888-bot.github.io/papers/25372412/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25372412
 <!-- ORCID-AUTO-SYNC:END -->

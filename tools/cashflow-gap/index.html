@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <link rel="canonical" href="https://gogobrian888-bot.github.io/tools/cashflow-gap/" />
+  <meta name="description" content="盤點收支、缺口與長期現金流路徑的互動工具。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="財務現金流與缺口分析系統｜入門小工具" />
+  <meta property="og:description" content="盤點收支、缺口與長期現金流路徑的互動工具。" />
+  <meta property="og:url" content="https://gogobrian888-bot.github.io/tools/cashflow-gap/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "headline": "財務現金流與缺口分析系統｜入門小工具",
+    "name": "財務現金流與缺口分析系統｜入門小工具",
+    "author": {"@type": "Person", "name": "陳證安", "alternateName": "複利行動家 陳證安"},
+    "url": "https://gogobrian888-bot.github.io/tools/cashflow-gap/",
+    "inLanguage": "zh-Hant",
+    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+  }
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>財務現金流與缺口分析系統｜入門小工具</title>
+  
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- 載入 React, ReactDOM, React-is 與 Babel -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-is@18/umd/react-is.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  
+  <!-- 載入 Recharts 圖表庫 (固定穩定版本 2.1.12 避免 UMD 錯誤) -->
+  <script src="https://unpkg.com/prop-types/prop-types.min.js"></script>
+  <script src="https://unpkg.com/recharts@2.1.12/umd/Recharts.js"></script>
+</head>
+<body class="bg-gray-50">
+  <div class="migrate-bar">
+    <a href="/">複利行動家 陳證安</a>
+    <nav>
+      <a href="/tools/">入門小工具</a>
+      <a href="/articles/">進階文章</a>
+      <a href="/papers/">學術研究</a>
+      <a href="/tools/">返回入門小工具</a>
+    </nav>
+  </div>
+  <div class="disclaimer" style="margin:16px">本頁僅供教育與自我檢視參考，內容建立在簡化假設之上，不構成投資、保險或稅務建議。實際結果會因個人情境、市場波動與制度條件而異。</div>
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useMemo } = React;
+    const { ComposedChart, Area, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ReferenceLine } = window.Recharts;
+
+    // --- 元件：智慧型會計數字格式化輸入 ---
+    const NumberFormatInput = ({ value, onChange, bgClass = "" }) => {
+      const [isFocused, setIsFocused] = useState(false);
+
+      return (
+        <input
+          type={isFocused ? "number" : "text"}
+          value={isFocused ? value : Number(value).toLocaleString('en-US')}
+          onChange={(e) => {
+            const val = e.target.value;
+            onChange(val === '' ? 0 : Number(val));
+          }}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
+          className={`w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none ${bgClass}`}
+        />
+      );
+    };
+
+    // --- 元件：指標進度條 ---
+    const ProgressBar = ({ value, min, max, zones, unit }) => {
+      const percentage = Math.min(Math.max(((value - min) / (max - min)) * 100, 0), 100);
+      let colorClass = "bg-gray-400";
+      
+      for (const zone of zones) {
+        if (value >= zone.min && value < zone.max) {
+          colorClass = zone.color;
+          break;
+        }
+      }
+
+      return (
+        <div className="w-full mt-2">
+          <div className="flex justify-between text-xs text-gray-500 mb-1">
+            <span>{min}{unit}</span>
+            <span className="font-bold text-gray-800 text-sm">{typeof value === 'number' ? value.toFixed(1) : value}{unit}</span>
+            <span>{max}{unit}</span>
+          </div>
+          <div className="h-3 w-full bg-gray-200 rounded-full overflow-hidden flex">
+            <div className={`h-full ${colorClass} transition-all duration-500`} style={{ width: `${percentage}%` }}></div>
+          </div>
+        </div>
+      );
+    };
+
+    // --- 分頁元件：AI 戰略與健檢 ---
+    const AIAdvicePage = ({ states, chartData }) => {
+      // --- 新增：互動式戰略調整器的 State ---
+      const [adjRetireAgeDiff, setAdjRetireAgeDiff] = useState(0); // 調整退休年齡 (-5 到 +10)
+      const [adjRoiDiff, setAdjRoiDiff] = useState(0); // 調整投報率 (-3% 到 +8%)
+      const [adjExtraSavings, setAdjExtraSavings] = useState(0); // 每月額外儲蓄
+      const [adjExtraIncome, setAdjExtraIncome] = useState(0); // 新增：每月額外斜槓收入
+
+      // 1. 統一以「購屋成家後」的未來預估開銷進行壓力測試
+      const hasHousePlan = states.mortgageAnnual > 0;
+      const hasChildPlan = states.childExpense > 0;
+
+      const housingExpense = hasHousePlan ? states.mortgageAnnual : states.rent;
+      const kidExpense = hasChildPlan ? states.childExpense : 0;
+      
+      const plannedAnnualExpense = states.coupleExpense + housingExpense + kidExpense + states.otherExpense;
+      const plannedMonthlyExpense = plannedAnnualExpense / 12;
+      
+      const plannedAnnualDebt = (hasHousePlan ? states.mortgageAnnual : 0) + states.otherExpense;
+      const plannedMonthlyDebt = plannedAnnualDebt / 12;
+      
+      const currentAnnualIncome = states.income + states.otherIncome;
+      const currentMonthlyIncome = currentAnnualIncome / 12;
+
+      // 計算三大指標
+      const emergencyFundMonths = plannedMonthlyExpense > 0 ? (states.emergencyFund / plannedMonthlyExpense) : 99;
+      const dtiRatio = currentMonthlyIncome > 0 ? (plannedMonthlyDebt / currentMonthlyIncome) * 100 : 0;
+      const savingsRatio = currentAnnualIncome > 0 ? ((currentAnnualIncome - plannedAnnualExpense) / currentAnnualIncome) * 100 : 0;
+
+      // 2. 計算退休水庫 (Nest Egg)
+      const currentBaseExpense = states.coupleExpense + states.otherExpense;
+      const yearsToRetire = states.retireAge - states.currentAge;
+      const futureAnnualExpenseAtRetire = currentBaseExpense * Math.pow(1 + (states.inflation / 100), yearsToRetire);
+      const nestEggTarget = futureAnnualExpenseAtRetire * 25;
+      
+      const projectedWealthAtRetire = chartData.find(d => d.age === states.retireAge)?.cumulative || 0;
+      const nestEggProgress = Math.min((projectedWealthAtRetire / nestEggTarget) * 100, 100);
+
+      const formatMoney = (val) => new Intl.NumberFormat('zh-TW', { style: 'currency', currency: 'TWD', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(val);
+
+      // --- 新增：戰略模擬器的獨立滾動精算邏輯 ---
+      const simulatedResult = useMemo(() => {
+        let currentCumulative = states.initialInvestment + states.emergencyFund;
+        let wealthAtRetire = 0;
+        
+        const simRetireAge = states.retireAge + adjRetireAgeDiff;
+        const simRoi = states.roi + adjRoiDiff;
+
+        for (let age = states.currentAge; age <= 85; age++) {
+          const yearsPassed = age - states.currentAge;
+          
+          let currentIncome = age < simRetireAge ? states.income * Math.pow(1 + (states.incomeGrowth / 100), yearsPassed) : 0;
+          let totalIncome = currentIncome + states.otherIncome;
+
+          let currentCoupleExpense = states.coupleExpense * Math.pow(1 + (states.inflation / 100), yearsPassed);
+          let currentOtherExpense = states.otherExpense * Math.pow(1 + (states.inflation / 100), yearsPassed);
+          let currentRent = age < states.houseAge ? states.rent : 0;
+          let currentDownPayment = age === states.houseAge ? states.downPayment : 0;
+          let currentMortgage = (age >= states.houseAge && age < states.houseAge + states.mortgageYears) ? states.mortgageAnnual : 0;
+          let currentChildExpense = (age >= states.childBornAge && age < states.childBornAge + states.childExpenseYears) 
+            ? states.childExpense * Math.pow(1 + (states.inflation / 100), yearsPassed) : 0;
+
+          let totalExpense = currentCoupleExpense + currentOtherExpense + currentRent + currentDownPayment + currentMortgage + currentChildExpense;
+          
+          // 加入我們調整的「每月額外儲蓄(節流)」與「每月額外收入(開源)」
+          let extraAnnualSavings = age < simRetireAge ? adjExtraSavings * 12 : 0;
+          let extraAnnualIncome = age < simRetireAge ? adjExtraIncome * 12 : 0;
+          
+          // 將額外收入也算進淨現金流中
+          let netCash = totalIncome + extraAnnualIncome - totalExpense + extraAnnualSavings;
+          
+          let investmentReturn = currentCumulative > 0 ? currentCumulative * (simRoi / 100) : 0;
+          currentCumulative = currentCumulative + investmentReturn + netCash;
+
+          if (age === simRetireAge) wealthAtRetire = currentCumulative;
+        }
+
+        // 重新計算新退休年齡對應的水庫目標 (因為退休年齡延後，通膨會變高，水庫目標也會改變)
+        const currentBaseExpense = states.coupleExpense + states.otherExpense;
+        const yearsToSimRetire = Math.max(0, simRetireAge - states.currentAge);
+        const simFutureAnnualExpenseAtRetire = currentBaseExpense * Math.pow(1 + (states.inflation / 100), yearsToSimRetire);
+        const simNestEggTarget = simFutureAnnualExpenseAtRetire * 25;
+        
+        const simProgress = simNestEggTarget > 0 ? Math.min((wealthAtRetire / simNestEggTarget) * 100, 100) : 0;
+
+        return { wealthAtRetire, simNestEggTarget, simProgress };
+      }, [states, adjRetireAgeDiff, adjRoiDiff, adjExtraSavings, adjExtraIncome]);
+
+      return (
+        <div className="space-y-8 animate-fade-in">
+          
+          {/* 區塊 1：財務健康防線儀表板 */}
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+            <h2 className="text-xl font-bold text-gray-800 mb-2 flex items-center gap-2">
+              📊 財務健康三大指標
+            </h2>
+            <div className="text-sm text-blue-800 bg-blue-50/80 p-3 rounded-lg mb-6 border border-blue-100/50 flex gap-2 items-start">
+              <span className="text-base">💡</span>
+              <p><b>壓力測試說明：</b>為了精準評估未來的財務抗震力，以下指標統一以「購屋且生子後」的<b>預估未來最高開銷</b>與目前收入進行嚴格檢視，提前預見財務缺口。</p>
+            </div>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              
+              {/* 左側：財富金字塔視覺 */}
+              <div className="lg:col-span-4 flex flex-col items-center">
+                <div className="relative w-full max-w-[240px] aspect-[1/1.1]" style={{ clipPath: 'polygon(50% 0%, 100% 100%, 0% 100%)' }}>
+                  <div className="absolute inset-0 flex flex-col">
+                    <div className="flex-[1.5] bg-gradient-to-br from-red-400 to-red-500 flex items-end justify-center pb-2 border-b-2 border-white/30">
+                      <span className="text-white font-bold drop-shadow-md text-xs text-center leading-tight">頂層壓力<br/>DTI</span>
+                    </div>
+                    <div className="flex-[1.2] bg-gradient-to-br from-yellow-400 to-yellow-500 flex items-center justify-center pt-2 border-b-2 border-white/30">
+                      <span className="text-white font-bold drop-shadow-md text-sm text-center">中層防護<br/>緊急預備金</span>
+                    </div>
+                    <div className="flex-[1.2] bg-gradient-to-br from-emerald-400 to-emerald-500 flex items-center justify-center pt-2">
+                      <span className="text-white font-bold drop-shadow-md text-base text-center">底層根基<br/>儲蓄率</span>
+                    </div>
+                  </div>
+                  {/* 立體光影效果 */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-white/30 via-transparent to-black/10 pointer-events-none"></div>
+                </div>
+                <p className="text-xs text-gray-400 mt-4 text-center">財富結構金字塔：<br/>由下而上打造強韌體質</p>
+              </div>
+
+              {/* 右側：計算過程與詳細資料 */}
+              <div className="lg:col-span-8 space-y-4">
+                
+                {/* 儲蓄率 */}
+                <div className="bg-emerald-50 border border-emerald-100 p-4 rounded-xl relative overflow-hidden">
+                  <div className="absolute top-0 right-0 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg shadow-sm">底層根基</div>
+                  <h3 className="font-bold text-emerald-800 text-lg mb-2 flex items-center gap-2">💰 儲蓄率 (Savings Ratio)</h3>
+                  <p className="text-sm text-gray-600 mb-3">將收入轉化為未來財富的比例，評估財富累積的動力。</p>
+                  
+                  <div className="bg-white/70 p-3 rounded-lg text-sm font-mono text-gray-700 mb-3 border border-emerald-200/50 shadow-sm">
+                    <div className="text-xs text-gray-500 mb-1 font-sans">計算過程：(目前總年收入 - 預估未來總年支出) ÷ 目前總年收入</div>
+                    <div className="break-all leading-relaxed">
+                      ({formatMoney(currentAnnualIncome)} - {formatMoney(plannedAnnualExpense)}) ÷ {formatMoney(currentAnnualIncome)}
+                      <span className="text-emerald-700 font-bold ml-2 text-base whitespace-nowrap">= {savingsRatio.toFixed(1)}%</span>
+                    </div>
+                  </div>
+                  
+                  <ProgressBar 
+                    value={savingsRatio} min={0} max={50} unit="%"
+                    zones={[
+                      { min: 0, max: 10, color: 'bg-red-500' },
+                      { min: 10, max: 20, color: 'bg-yellow-400' },
+                      { min: 20, max: 999, color: 'bg-emerald-500' }
+                    ]}
+                  />
+                  <p className="text-xs mt-2 text-gray-600">
+                    狀態：{savingsRatio >= 20 ? '✅ 蓄水能力極佳，具備強大投資火力' : (savingsRatio >= 10 ? '⚠️ 儲蓄率偏低，建議套用 50/30/20 法則檢視預算' : '🚨 現金流幾近見底，請優先進行現狀盤點 (Assess)')}
+                  </p>
+                </div>
+
+                {/* 緊急預備金 */}
+                <div className="bg-yellow-50 border border-yellow-100 p-4 rounded-xl relative overflow-hidden">
+                  <div className="absolute top-0 right-0 bg-yellow-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg shadow-sm">中層防護</div>
+                  <h3 className="font-bold text-yellow-800 text-lg mb-2 flex items-center gap-2">🛡️ 緊急預備金比率</h3>
+                  <p className="text-sm text-gray-600 mb-3">因應市場高波動與變動收入風險的資金護城河。</p>
+                  
+                  <div className="bg-white/70 p-3 rounded-lg text-sm font-mono text-gray-700 mb-3 border border-yellow-200/50 shadow-sm">
+                    <div className="text-xs text-gray-500 mb-1 font-sans">計算過程：目前已存預備金 ÷ 預估未來月生活費</div>
+                    <div className="break-all leading-relaxed">
+                      {formatMoney(states.emergencyFund)} ÷ {formatMoney(plannedMonthlyExpense)}
+                      <span className="text-yellow-700 font-bold ml-2 text-base whitespace-nowrap">= {emergencyFundMonths.toFixed(1)} 個月</span>
+                    </div>
+                  </div>
+                  
+                  <ProgressBar 
+                    value={emergencyFundMonths} min={0} max={18} unit="個月"
+                    zones={[
+                      { min: 0, max: 3, color: 'bg-red-500' },
+                      { min: 3, max: 6, color: 'bg-yellow-400' },
+                      { min: 6, max: 999, color: 'bg-emerald-500' }
+                    ]}
+                  />
+                  <p className="text-xs mt-2 text-gray-600">
+                    狀態：{emergencyFundMonths >= 6 ? '✅ 資金護城河穩固' : (emergencyFundMonths >= 3 ? '⚠️ 處於及格邊緣，建議提高至 6 個月' : '🚨 危險區！請立即暫停投資，優先存滿預備金')}
+                  </p>
+                </div>
+
+                {/* 債務收入比 */}
+                <div className="bg-red-50 border border-red-100 p-4 rounded-xl relative overflow-hidden">
+                  <div className="absolute top-0 right-0 bg-red-400 text-white text-xs font-bold px-3 py-1 rounded-bl-lg shadow-sm">頂層壓力</div>
+                  <h3 className="font-bold text-red-800 text-lg mb-2 flex items-center gap-2">⚖️ 債務收入比 (DTI)</h3>
+                  <p className="text-sm text-gray-600 mb-3">評估現金流抗震力與每月還款負擔壓力。</p>
+                  
+                  <div className="bg-white/70 p-3 rounded-lg text-sm font-mono text-gray-700 mb-3 border border-red-200/50 shadow-sm">
+                    <div className="text-xs text-gray-500 mb-1 font-sans">計算過程：預估未來月度總債務(規劃房貸+車貸等) ÷ 目前月度總收入</div>
+                    <div className="break-all leading-relaxed">
+                      {formatMoney(plannedMonthlyDebt)} ÷ {formatMoney(currentMonthlyIncome)}
+                      <span className="text-red-700 font-bold ml-2 text-base whitespace-nowrap">= {dtiRatio.toFixed(1)}%</span>
+                    </div>
+                  </div>
+                  
+                  <ProgressBar 
+                    value={dtiRatio} min={0} max={60} unit="%"
+                    zones={[
+                      { min: 0, max: 35.1, color: 'bg-emerald-500' },
+                      { min: 35.1, max: 50, color: 'bg-yellow-400' },
+                      { min: 50, max: 999, color: 'bg-red-500' }
+                    ]}
+                  />
+                  <p className="text-xs mt-2 text-gray-600">
+                    狀態：{dtiRatio <= 35 ? '✅ 負債水準健康' : (dtiRatio <= 49 ? '⚠️ 負債偏高，留意升息風險' : '🚨 危險區！需啟動債務重組，降低月付金')}
+                  </p>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          {/* 區塊 2：退休水庫與 4% 法則 */}
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+            <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+              🌊 退休落地策略：提款機理論與 4% 法則
+            </h2>
+            <p className="text-sm text-gray-600 mb-6">退休不是存款競賽，而是「可提取現金流」競賽。進水口 (Returns) 必須抵禦通膨，確保水位不降；出水口 (Withdrawal) 每年安全提取 4% 支應生活。</p>
+            
+            <div className="flex flex-col xl:flex-row gap-6 items-stretch">
+              
+              {/* 左側：水庫目標容量 (上下算式 + 中間動態視覺化水庫) */}
+              <div className="flex-[1.2] w-full bg-blue-50/50 p-5 rounded-xl border border-blue-100 relative overflow-hidden flex flex-col justify-between">
+                <div className="absolute top-0 right-0 bg-blue-500 text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg shadow-sm tracking-wider z-20">4% 法則</div>
+                
+                <div className="relative z-10">
+                  <h3 className="font-bold text-blue-900 mb-1 flex items-center gap-1"><span className="text-lg">💧</span> 水庫目標容量 (Nest Egg)</h3>
+                  <p className="text-xs text-blue-700 mb-4">維持退休生活品質的總資金水位池。</p>
+                  
+                  {/* 公式 1：計算預估年支出 */}
+                  <div className="bg-white p-4 rounded-xl border border-blue-100 shadow-sm mb-4">
+                    <div className="text-xs text-blue-600 mb-2 font-sans">1. 計算退休時({states.retireAge}歲)預估年支出：</div>
+                    <div className="text-xs text-gray-500 mb-2 leading-relaxed font-mono">
+                      (夫妻開銷 + 其他) × (1 + 通膨 {states.inflation}%) ^ 距離退休年數
+                    </div>
+                    <div className="font-mono text-sm sm:text-base text-blue-800 break-all">
+                      ({formatMoney(states.coupleExpense)} + {formatMoney(states.otherExpense)}) × {(1 + states.inflation/100).toFixed(2)}^{yearsToRetire} 
+                      <strong className="ml-2 text-blue-700 whitespace-nowrap">= {formatMoney(futureAnnualExpenseAtRetire)}</strong>
+                    </div>
+                  </div>
+
+                  {/* 中間：純排版動態視覺化水庫 (完全防裁切) */}
+                  <div className="relative w-full max-w-xs mx-auto my-2 flex flex-col items-center">
+                    
+                    {/* 進水口標籤與水流 */}
+                    <div className="flex flex-col items-center">
+                      <div className="bg-amber-100 text-amber-800 font-bold text-xs px-4 py-2 rounded-full shadow-sm border border-amber-200 text-center mb-1">
+                        ⬇️ 進水口 (Returns) : 投資抵禦通膨
+                      </div>
+                      {/* 水滴 / 水流 */}
+                      <div className="w-1.5 h-4 bg-amber-400 rounded-full mb-1 animate-pulse"></div>
+                      <div className="w-1.5 h-2 bg-amber-400 rounded-full mb-2 animate-pulse" style={{ animationDelay: '0.2s' }}></div>
+                    </div>
+
+                    {/* 水庫主體 (HTML/CSS 繪製) */}
+                    <div className="relative w-48 h-40 border-x-8 border-b-8 border-slate-200 rounded-b-[2.5rem] bg-slate-50 flex flex-col justify-end shadow-inner overflow-hidden my-1">
+                      
+                      {/* 動態水波與填滿 */}
+                      <div className="relative w-full h-[65%] bg-gradient-to-t from-teal-500 to-teal-700">
+                        {/* SVG 波浪效果 */}
+                        <svg className="absolute -top-[19px] left-0 w-full h-5 text-teal-500 drop-shadow-sm" viewBox="0 0 100 20" preserveAspectRatio="none">
+                          <path fill="currentColor" d="M0,10 C30,20 70,0 100,10 L100,20 L0,20 Z">
+                            <animate attributeName="d" 
+                              values="M0,10 C30,20 70,0 100,10 L100,20 L0,20 Z; M0,10 C30,0 70,20 100,10 L100,20 L0,20 Z; M0,10 C30,20 70,0 100,10 L100,20 L0,20 Z" 
+                              dur="3s" repeatCount="indefinite" />
+                          </path>
+                        </svg>
+                        
+                        {/* 水庫內文字 */}
+                        <div className="absolute inset-0 flex flex-col items-center justify-center text-white pb-3">
+                          <span className="font-bold text-[11px] tracking-widest bg-teal-900/30 px-2 py-1 rounded backdrop-blur-sm mb-1">目標容量</span>
+                          <span className="text-sm font-black drop-shadow-md">注入中...</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* 出水口標籤與水流 */}
+                    <div className="flex flex-col items-center mt-1">
+                      {/* 水滴 / 水流 */}
+                      <div className="w-1.5 h-2 bg-teal-400 rounded-full mb-1 animate-pulse" style={{ animationDelay: '0.4s' }}></div>
+                      <div className="w-1.5 h-4 bg-teal-400 rounded-full mb-1 animate-pulse" style={{ animationDelay: '0.6s' }}></div>
+                      <div className="bg-teal-50 text-teal-800 font-bold text-xs px-4 py-2 rounded-full shadow-sm border border-teal-200 text-center">
+                        ⬇️ 出水口 (Withdrawal) : 每年提款 4%
+                      </div>
+                    </div>
+
+                  </div>
+
+                  {/* 公式 2：乘以 25 倍求得最終容量 */}
+                  <div className="bg-white p-4 rounded-xl border border-blue-100 shadow-sm mt-4">
+                    <div className="text-xs text-blue-600 mb-2 font-sans">2. 乘以 25 倍求得水庫容量：</div>
+                    <div className="font-mono text-sm sm:text-base text-blue-800 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2">
+                      <span className="mb-1 sm:mb-2">{formatMoney(futureAnnualExpenseAtRetire)} × 25</span>
+                      <strong className="text-3xl sm:text-4xl text-blue-900 whitespace-nowrap font-black tracking-tight">
+                        = {formatMoney(nestEggTarget)}
+                      </strong>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+              
+              {/* 右側：預測軌跡達成率 與 模擬器 */}
+              <div className="flex-1 w-full bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-start">
+                <h3 className="font-bold text-gray-800 mb-2">現狀：預測軌跡達成率</h3>
+                <p className="text-sm text-gray-500 mb-4">依據目前條件設定推算出來的達成進度。</p>
+                
+                <div className="flex justify-between items-end mb-2">
+                  <span className="text-gray-600 text-xs">預估累積資產：<strong className="text-gray-800 text-base">{formatMoney(projectedWealthAtRetire)}</strong></span>
+                  <span className="font-black text-gray-400 text-xl">{nestEggProgress.toFixed(1)}%</span>
+                </div>
+                
+                <div className="h-3 w-full bg-gray-100 rounded-full overflow-hidden flex mb-4 border border-gray-200 opacity-60">
+                  <div className={`h-full ${nestEggProgress >= 100 ? 'bg-green-500' : 'bg-gray-400'} transition-all`} style={{ width: `${nestEggProgress}%` }}></div>
+                </div>
+
+                {/* 視覺化演算法揭密區塊 (精簡版) */}
+                <div className="mb-5 bg-slate-50 p-3 rounded-xl border border-slate-200 shadow-inner">
+                  <div className="flex items-center gap-1.5 mb-2">
+                    <span className="text-sm">⚙️</span>
+                    <h4 className="font-bold text-slate-700 text-[11px]">資產計算引擎</h4>
+                  </div>
+                  <div className="flex items-center justify-between text-[10px] w-full bg-white p-1.5 rounded-lg border border-gray-200">
+                    <div className="text-center font-bold text-gray-600">本金</div>
+                    <div className="text-gray-400">+</div>
+                    <div className="text-center font-bold text-blue-600">複利</div>
+                    <div className="text-gray-400">+</div>
+                    <div className="text-center font-bold text-emerald-600">現金流</div>
+                    <div className="text-gray-400">➔</div>
+                    <div className="text-center font-bold text-slate-700">滾入下一年</div>
+                  </div>
+                </div>
+
+                {/* --- 互動式戰略模擬器 (What-If) --- */}
+                <div className="bg-gradient-to-br from-indigo-50 to-blue-50 p-4 rounded-xl border border-indigo-200 shadow-sm relative overflow-hidden flex-grow">
+                  <div className="absolute top-0 right-0 bg-indigo-500 text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg shadow-sm tracking-wider">Simulation</div>
+                  
+                  <div className="flex items-center justify-between mb-5">
+                    <h4 className="font-bold text-indigo-900 text-base flex items-center gap-2">
+                      <span>🎛️</span> 戰略調整模擬器
+                    </h4>
+                    <button 
+                      onClick={() => { setAdjRetireAgeDiff(0); setAdjRoiDiff(0); setAdjExtraSavings(0); setAdjExtraIncome(0); }}
+                      className="text-[10px] text-indigo-600 hover:text-indigo-800 bg-white px-2 py-1 rounded shadow-sm border border-indigo-200 transition-colors"
+                    >
+                      ↺ 重置
+                    </button>
+                  </div>
+
+                  {/* 拉桿控制區 (套用專屬視覺顏色綁定) */}
+                  <div className="space-y-4">
+                    {/* 1. 每月額外儲蓄 (綠色 Emerald) */}
+                    <div className="bg-white/60 p-2.5 rounded-lg border-l-4 border-emerald-400 shadow-sm transition-all hover:bg-white">
+                      <div className="flex justify-between items-end mb-1.5">
+                        <span className="text-emerald-800 text-xs font-bold">1. 增加每月儲蓄 (節流)</span>
+                        <span className="font-black text-emerald-600 text-sm">+{formatMoney(adjExtraSavings)}<span className="text-[10px] font-normal">/月</span></span>
+                      </div>
+                      <input type="range" min="0" max="100000" step="1000" value={adjExtraSavings} onChange={(e) => setAdjExtraSavings(Number(e.target.value))} className="w-full h-1.5 bg-emerald-200 rounded-lg appearance-none cursor-pointer accent-emerald-500" />
+                    </div>
+
+                    {/* 2. 每月額外收入 (藍色 Blue) */}
+                    <div className="bg-white/60 p-2.5 rounded-lg border-l-4 border-blue-400 shadow-sm transition-all hover:bg-white">
+                      <div className="flex justify-between items-end mb-1.5">
+                        <span className="text-blue-800 text-xs font-bold">2. 開創額外收入 (開源)</span>
+                        <span className="font-black text-blue-600 text-sm">+{formatMoney(adjExtraIncome)}<span className="text-[10px] font-normal">/月</span></span>
+                      </div>
+                      <input type="range" min="0" max="100000" step="1000" value={adjExtraIncome} onChange={(e) => setAdjExtraIncome(Number(e.target.value))} className="w-full h-1.5 bg-blue-200 rounded-lg appearance-none cursor-pointer accent-blue-500" />
+                    </div>
+                    
+                    {/* 3. 投資報酬率 (橘黃色 Amber) */}
+                    <div className="bg-white/60 p-2.5 rounded-lg border-l-4 border-amber-400 shadow-sm transition-all hover:bg-white">
+                      <div className="flex justify-between items-end mb-1.5">
+                        <span className="text-amber-800 text-xs font-bold">3. 最佳化投資報酬率</span>
+                        <span className="font-black text-amber-600 text-sm">{(states.roi + adjRoiDiff).toFixed(1)}% <span className="text-amber-500/80 text-[10px] font-normal">({adjRoiDiff >= 0 ? '+' : ''}{adjRoiDiff.toFixed(1)}%)</span></span>
+                      </div>
+                      <input type="range" min="-3" max="10" step="0.5" value={adjRoiDiff} onChange={(e) => setAdjRoiDiff(Number(e.target.value))} className="w-full h-1.5 bg-amber-200 rounded-lg appearance-none cursor-pointer accent-amber-500" />
+                    </div>
+
+                    {/* 4. 延後退休年齡 (紫色 Violet) */}
+                    <div className="bg-white/60 p-2.5 rounded-lg border-l-4 border-violet-400 shadow-sm transition-all hover:bg-white">
+                      <div className="flex justify-between items-end mb-1.5">
+                        <span className="text-violet-800 text-xs font-bold">4. 調整退休年齡</span>
+                        <span className="font-black text-violet-600 text-sm">{states.retireAge + adjRetireAgeDiff}歲 <span className="text-violet-500/80 text-[10px] font-normal">({adjRetireAgeDiff >= 0 ? '+' : ''}{adjRetireAgeDiff}年)</span></span>
+                      </div>
+                      <input type="range" min="-5" max="15" step="1" value={adjRetireAgeDiff} onChange={(e) => setAdjRetireAgeDiff(Number(e.target.value))} className="w-full h-1.5 bg-violet-200 rounded-lg appearance-none cursor-pointer accent-violet-500" />
+                    </div>
+                  </div>
+
+                  {/* 模擬結果顯示區 (升級版：包含色彩對應算式與變化) */}
+                  <div className="mt-6 bg-white p-4 rounded-xl border border-indigo-100 shadow-md">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-bold text-gray-700">✨ 調整後達成率：</span>
+                      <span className={`text-4xl font-black tracking-tight ${simulatedResult.simProgress >= 100 ? 'text-emerald-600' : 'text-indigo-600'}`}>
+                        {simulatedResult.simProgress.toFixed(1)}%
+                      </span>
+                    </div>
+                    <div className="h-3 w-full bg-indigo-50 rounded-full overflow-hidden flex border border-indigo-100 mb-4">
+                      <div className={`h-full ${simulatedResult.simProgress >= 100 ? 'bg-emerald-500' : 'bg-indigo-500'} transition-all duration-500 ease-out`} style={{ width: `${Math.min(simulatedResult.simProgress, 100)}%` }}></div>
+                    </div>
+                    
+                    {/* 算式與數字變化詳情 */}
+                    <div className="space-y-3">
+                      
+                      {/* 1. 新預估累積資產 */}
+                      <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 shadow-sm relative overflow-hidden">
+                        <div className="absolute left-0 top-0 bottom-0 w-1 bg-indigo-400"></div>
+                        <div className="flex justify-between items-center mb-2 border-b border-slate-200 pb-1.5">
+                          <span className="text-xs font-bold text-slate-700 pl-1">📈 1. 新預估累積資產</span>
+                          <div className="text-right">
+                            <span className="text-sm font-black text-slate-800">{formatMoney(simulatedResult.wealthAtRetire)}</span>
+                            {simulatedResult.wealthAtRetire - projectedWealthAtRetire !== 0 && (
+                              <span className={`text-[10px] ml-1 font-bold ${simulatedResult.wealthAtRetire > projectedWealthAtRetire ? 'text-emerald-600' : 'text-red-500'}`}>
+                                ({simulatedResult.wealthAtRetire > projectedWealthAtRetire ? '+' : ''}{formatMoney(simulatedResult.wealthAtRetire - projectedWealthAtRetire)})
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <div className="text-[10px] text-gray-500 font-mono leading-relaxed pl-1">
+                          <strong className="text-gray-600">驅動變化：</strong><br/>
+                          <div className="mt-1 flex flex-wrap items-center gap-1">
+                            <span>每年新增投入</span>
+                            <span className="inline-flex items-center bg-white shadow-sm border border-gray-200 rounded px-1.5 py-0.5 font-bold">
+                              <span className="text-emerald-600">{formatMoney(adjExtraSavings * 12)}</span>
+                              <span className="text-gray-300 mx-1">+</span>
+                              <span className="text-blue-600">{formatMoney(adjExtraIncome * 12)}</span>
+                            </span>
+                            <span>，以</span>
+                            <span className="text-amber-600 font-bold bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">{(states.roi + adjRoiDiff).toFixed(1)}%</span>
+                            <span>複利滾動</span>
+                            <span className="text-violet-600 font-bold bg-violet-50 px-1.5 py-0.5 rounded border border-violet-200">{Math.max(0, states.retireAge + adjRetireAgeDiff - states.currentAge)}</span>
+                            <span>年。</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* 2. 新水庫目標容量 */}
+                      <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 shadow-sm relative overflow-hidden">
+                        <div className="absolute left-0 top-0 bottom-0 w-1 bg-amber-400"></div>
+                        <div className="flex justify-between items-center mb-2 border-b border-slate-200 pb-1.5">
+                          <span className="text-xs font-bold text-slate-700 pl-1">🎯 2. 新水庫目標容量</span>
+                          <div className="text-right">
+                            <span className="text-sm font-black text-slate-800">{formatMoney(simulatedResult.simNestEggTarget)}</span>
+                            {simulatedResult.simNestEggTarget - nestEggTarget !== 0 && (
+                              <span className="text-[10px] ml-1 font-bold text-gray-500">
+                                ({simulatedResult.simNestEggTarget > nestEggTarget ? '+' : ''}{formatMoney(simulatedResult.simNestEggTarget - nestEggTarget)})
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <div className="text-[10px] text-gray-500 font-mono leading-relaxed pl-1 break-all flex items-center flex-wrap gap-1">
+                          <strong className="text-gray-600">計算算式：</strong>
+                          <span>({formatMoney(currentBaseExpense)}) × (1 + {states.inflation}%)</span>
+                          <span className="inline-flex items-start">
+                            <span className="-mt-1 text-[11px] text-violet-600 font-bold bg-violet-50 px-1 rounded border border-violet-200">{Math.max(0, states.retireAge + adjRetireAgeDiff - states.currentAge)}</span>
+                          </span>
+                          <span>× 25 倍乘數</span>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  {/* 動態狀態提示 */}
+                  <div className="mt-4">
+                    {simulatedResult.simProgress >= 100 ? (
+                      <p className="text-xs text-emerald-700 flex items-start gap-1 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200 font-bold">
+                        <span className="mt-0.5">✅</span> 
+                        <span>恭喜！按照此新戰略，您的資金水庫將會順利滿水位！</span>
+                      </p>
+                    ) : (
+                      <p className="text-xs text-amber-700 flex items-start gap-1 bg-amber-50 p-2.5 rounded-lg border border-amber-200 font-bold">
+                        <span className="mt-0.5">⚠️</span> 
+                        <span>距離滿水位仍有落差，請繼續嘗試滑動上方拉桿尋找破局點。</span>
+                      </p>
+                    )}
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          {/* 區塊 3：AI 客製化財務行動指南 (取代原本的靜態理論區塊) */}
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+            <h2 className="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+              🤖 AI 專屬客製化財務行動指南
+            </h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              
+              {/* 卡片 1：預備金防禦 */}
+              <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-2 h-full bg-yellow-400"></div>
+                <h3 className="font-bold text-slate-800 mb-2 flex items-center gap-2">
+                  🛡️ 第一步：築起資金護城河
+                </h3>
+                {(() => {
+                  const targetEF = plannedMonthlyExpense * 6;
+                  const efGap = targetEF - states.emergencyFund;
+                  if (efGap <= 0) {
+                    return <p className="text-sm text-gray-600 leading-relaxed">您的預備金已達安全水位（<strong className="text-emerald-600">{formatMoney(states.emergencyFund)}</strong>），防禦力極佳！現在您可以將所有結餘專注投入能產生 {states.roi}% 複利回報的資產中，無需再把錢閒置於低利活存。</p>;
+                  } else {
+                    return <p className="text-sm text-gray-600 leading-relaxed">根據您未來成家購屋的開銷，6 個月的安全預備金應為 <strong className="text-slate-800">{formatMoney(targetEF)}</strong>。您目前尚缺 <strong className="text-red-500">{formatMoney(efGap)}</strong>。建議先暫緩高風險投資，優先將每月結餘撥入高利活存補足此缺口，避免突發事件引發危機。</p>;
+                  }
+                })()}
+              </div>
+
+              {/* 卡片 2：債務管理 */}
+              <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-2 h-full bg-red-400"></div>
+                <h3 className="font-bold text-slate-800 mb-2 flex items-center gap-2">
+                  ⚖️ 第二步：控制槓桿與現金流
+                </h3>
+                {(() => {
+                  if (dtiRatio <= 35) {
+                    return <p className="text-sm text-gray-600 leading-relaxed">您購屋後的預估債務收入比為 <strong className="text-emerald-600">{dtiRatio.toFixed(1)}%</strong>，落在極佳的安全區間。您的現金流具有高度抗震力，即便面臨未來央行升息，也不會嚴重影響您的生活品質與投資計畫。</p>;
+                  } else {
+                    return <p className="text-sm text-gray-600 leading-relaxed">注意！您未來的預估債務收入比達 <strong className="text-red-500">{dtiRatio.toFixed(1)}%</strong>，每月需繳付 {formatMoney(plannedMonthlyDebt)} 的貸款，壓力較高。AI 戰略建議：1. 考慮拉長房貸年限至 30 或 40 年。2. 增加買房頭期款，以降低月付金負擔。</p>;
+                  }
+                })()}
+              </div>
+
+              {/* 卡片 3：退休水庫填補計畫 */}
+              <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-2 h-full bg-blue-500"></div>
+                <h3 className="font-bold text-slate-800 mb-2 flex items-center gap-2">
+                  📈 第三步：退休水庫衝刺計畫
+                </h3>
+                {(() => {
+                  const retirementGap = nestEggTarget - projectedWealthAtRetire;
+                  if (retirementGap <= 0) {
+                    return <p className="text-sm text-gray-600 leading-relaxed">恭喜！按照當前的儲蓄與 {states.roi}% 的投報率，您在 {states.retireAge} 歲時預計可累積 <strong className="text-emerald-600">{formatMoney(projectedWealthAtRetire)}</strong>，超過目標水庫！您可以考慮：提早幾年退休，或是將多餘資金規劃為資產傳承。</p>;
+                  } else {
+                    return <p className="text-sm text-gray-600 leading-relaxed">依目前軌跡，您在 {states.retireAge} 歲時將面臨 <strong className="text-red-500">{formatMoney(retirementGap)}</strong> 的資金缺口。AI 戰略建議：透過上方「戰略模擬器」，測試將投報率最佳化至大盤平均水準，或每月設定「自動化轉帳」增加定時定額扣款，利用剩餘的 {yearsToRetire} 年讓複利發威。</p>;
+                  }
+                })()}
+              </div>
+
+              {/* 卡片 4：客製化笑臉曲線預演 */}
+              <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-2 h-full bg-teal-500"></div>
+                <h3 className="font-bold text-slate-800 mb-2 flex items-center gap-2">
+                  🙂 第四步：專屬笑臉曲線現金流預演
+                </h3>
+                <div className="text-sm text-gray-600 space-y-2">
+                  <p>打破「退休後花費恆定」的迷思，請為您的未來預留以下三階段變化：</p>
+                  <ul className="list-disc pl-5 space-y-1">
+                    <li><strong className="text-teal-700">活力期 ({states.retireAge}~{states.retireAge + 10}歲)：</strong>首年預估需花費 <strong className="text-slate-800">{formatMoney(futureAnnualExpenseAtRetire)}</strong>，此階段出國旅遊、圓夢的酌情性支出極大，請安心提領！</li>
+                    <li><strong className="text-yellow-700">平穩期 ({states.retireAge + 10}~80歲)：</strong>生活趨於靜態，開銷自然下降，是讓剩餘水庫資金繼續滾存回血的好時機。</li>
+                    <li><strong className="text-red-700">依賴期 (80歲後)：</strong>醫療與長照現金流將急遽攀升。強烈建議現在就備妥實支實付與長照保險防火牆，避免晚年侵蝕資產本金。</li>
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      );
+    };
+
+    // --- 主應用程式 ---
+    const App = () => {
+      // 狀態：目前選擇的分頁
+      const [activeTab, setActiveTab] = useState('simulation'); // 'simulation' | 'ai-advice'
+
+      // 1. 基本資料
+      const [currentAge, setCurrentAge] = useState(30);
+      const [retireAge, setRetireAge] = useState(65);
+      const [houseAge, setHouseAge] = useState(40);
+      const [housePrice, setHousePrice] = useState(20000000);
+
+      // 2. 家庭開銷狀況
+      const [coupleExpense, setCoupleExpense] = useState(624000);
+      const [childBornAge, setChildBornAge] = useState(35);
+      const [childExpense, setChildExpense] = useState(240000);
+      const [childExpenseYears, setChildExpenseYears] = useState(25);
+      const [rent, setRent] = useState(180000);
+      const [downPayment, setDownPayment] = useState(4000000);
+      const [mortgageAnnual, setMortgageAnnual] = useState(480000);
+      const [mortgageYears, setMortgageYears] = useState(30);
+      const [otherExpense, setOtherExpense] = useState(120000);
+
+      // 3. 財務狀況
+      const [income, setIncome] = useState(1630000);
+      const [incomeGrowth, setIncomeGrowth] = useState(1.0);
+      const [otherIncome, setOtherIncome] = useState(0);
+      const [emergencyFund, setEmergencyFund] = useState(100000);
+      const [initialInvestment, setInitialInvestment] = useState(0);
+      const [roi, setRoi] = useState(5.0);
+      const [inflation, setInflation] = useState(2.0);
+
+      const endAge = 85;
+
+      // 將所有狀態打包，方便傳遞給 AI 頁面
+      const allStates = {
+        currentAge, retireAge, houseAge, housePrice, coupleExpense, childBornAge, childExpense, childExpenseYears,
+        rent, downPayment, mortgageAnnual, mortgageYears, otherExpense, income, incomeGrowth, otherIncome,
+        emergencyFund, initialInvestment, roi, inflation
+      };
+
+      // 計算邏輯
+      const chartData = useMemo(() => {
+        let data = [];
+        let currentCumulative = initialInvestment + emergencyFund;
+
+        for (let age = currentAge; age <= endAge; age++) {
+          const yearsPassed = age - currentAge;
+          
+          let currentIncome = age < retireAge ? income * Math.pow(1 + (incomeGrowth / 100), yearsPassed) : 0;
+          let currentOtherIncome = otherIncome;
+          let totalIncome = currentIncome + currentOtherIncome;
+
+          let currentCoupleExpense = coupleExpense * Math.pow(1 + (inflation / 100), yearsPassed);
+          let currentOtherExpense = otherExpense * Math.pow(1 + (inflation / 100), yearsPassed);
+          let currentRent = age < houseAge ? rent : 0;
+          let currentDownPayment = age === houseAge ? downPayment : 0;
+          let currentMortgage = (age >= houseAge && age < houseAge + mortgageYears) ? mortgageAnnual : 0;
+          let currentChildExpense = (age >= childBornAge && age < childBornAge + childExpenseYears) 
+            ? childExpense * Math.pow(1 + (inflation / 100), yearsPassed) : 0;
+
+          let totalExpense = currentCoupleExpense + currentOtherExpense + currentRent + currentDownPayment + currentMortgage + currentChildExpense;
+          let netCash = totalIncome - totalExpense;
+          let investmentReturn = currentCumulative > 0 ? currentCumulative * (roi / 100) : 0;
+          
+          currentCumulative = currentCumulative + investmentReturn + netCash;
+
+          data.push({
+            age: age,
+            netCash: Math.round(netCash),
+            cumulative: Math.round(currentCumulative),
+            totalIncome: Math.round(totalIncome),
+            totalExpense: Math.round(totalExpense)
+          });
+        }
+        return data;
+      }, [
+        currentAge, retireAge, houseAge, housePrice, coupleExpense, childBornAge, childExpense, 
+        childExpenseYears, rent, downPayment, mortgageAnnual, mortgageYears, otherExpense, 
+        income, incomeGrowth, otherIncome, initialInvestment, roi, inflation
+      ]);
+
+      const analysis = useMemo(() => {
+        let bankruptAge = null;
+        let maxWealth = 0;
+        let maxWealthAge = 0;
+        
+        chartData.forEach(d => {
+          if (d.cumulative < 0 && bankruptAge === null) bankruptAge = d.age;
+          if (d.cumulative > maxWealth) {
+            maxWealth = d.cumulative;
+            maxWealthAge = d.age;
+          }
+        });
+
+        return { bankruptAge, maxWealth, maxWealthAge };
+      }, [chartData]);
+
+      const formatMoney = (val) => new Intl.NumberFormat('zh-TW', { style: 'currency', currency: 'TWD', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(val);
+      const formatCompact = (val) => new Intl.NumberFormat('zh-TW', { notation: "compact", compactDisplay: "short" }).format(val);
+
+      return (
+        <div className="min-h-screen p-4 md:p-8 font-sans text-gray-800">
+          <div className="max-w-7xl mx-auto space-y-6">
+            
+            {/* Header */}
+            <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center gap-4">
+              <h1 className="text-3xl font-bold text-blue-900 flex items-center justify-center gap-3">
+                📈 財務現金流與缺口分析系統
+              </h1>
+              <p className="text-gray-500">模擬人生各階段財務狀況，提早發現缺口並建立落地防護網。</p>
+              
+              {/* 分頁切換按鈕 */}
+              <div className="mt-2 bg-gray-100 p-1.5 rounded-xl flex gap-2 inline-flex">
+                <button 
+                  onClick={() => setActiveTab('simulation')} 
+                  className={`px-6 py-2 rounded-lg font-bold transition-all text-sm md:text-base ${activeTab === 'simulation' ? 'bg-white text-blue-600 shadow-sm ring-1 ring-gray-200' : 'text-gray-500 hover:text-gray-700'}`}
+                >
+                  📊 現金流模擬
+                </button>
+                <button 
+                  onClick={() => setActiveTab('ai-advice')} 
+                  className={`px-6 py-2 rounded-lg font-bold transition-all text-sm md:text-base flex items-center gap-1 ${activeTab === 'ai-advice' ? 'bg-white text-blue-600 shadow-sm ring-1 ring-gray-200' : 'text-gray-500 hover:text-gray-700'}`}
+                >
+                  <span className="animate-pulse">✨</span> AI 戰略與健檢
+                </button>
+              </div>
+            </div>
+
+            {/* 分頁內容切換 */}
+            {activeTab === 'simulation' ? (
+              /* 原本的現金流模擬區塊 */
+              <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 animate-fade-in">
+                {/* 左側輸入面板 */}
+                <div className="xl:col-span-4 space-y-6">
+                  
+                  <div className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+                    <h2 className="text-lg font-bold text-gray-800 border-b pb-2 mb-4 flex items-center gap-2">
+                      👤 1. 基本資料
+                    </h2>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs text-gray-500 mb-1">目前年齡</label>
+                        <input type="number" className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" value={currentAge} onChange={(e) => setCurrentAge(Number(e.target.value))} />
+                      </div>
+                      <div>
+                        <label className="block text-xs text-gray-500 mb-1">預計退休年齡</label>
+                        <input type="number" className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" value={retireAge} onChange={(e) => setRetireAge(Number(e.target.value))} />
+                      </div>
+                      <div>
+                        <label className="block text-xs text-gray-500 mb-1">預計買房年齡</label>
+                        <input type="number" className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" value={houseAge} onChange={(e) => setHouseAge(Number(e.target.value))} />
+                      </div>
+                      <div>
+                        <label className="block text-xs text-gray-500 mb-1">預計買房價格</label>
+                        <NumberFormatInput value={housePrice} onChange={setHousePrice} />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+                    <h2 className="text-lg font-bold text-gray-800 border-b pb-2 mb-4 flex items-center gap-2">
+                      💰 2. 收入與財務設定
+                    </h2>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="col-span-2">
+                        <label className="block text-xs text-gray-500 mb-1">目前家庭年收入</label>
+                        <NumberFormatInput value={income} onChange={setIncome} bgClass="bg-green-50" />
+                      </div>
+                      <div>
+                        <label className="block text-xs text-gray-500 mb-1">薪資年成長率 (%)</label>
+                        <input type="number" step="0.1" className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" value={incomeGrowth} onChange={(e) => setIncomeGrowth(Number(e.target.value))} />
+                      </div>
+                      <div>
+                        <label className="block text-xs text-gray-500 mb-1">其他年收入(斜槓)</label>
+                        <NumberFormatInput value={otherIncome} onChange={setOtherIncome} />
+                      </div>
+                      <div>
+                        <label className="block text-xs text-gray-500 mb-1">目前已存預備金 (現金)</label>
+                        <NumberFormatInput value={emergencyFund} onChange={setEmergencyFund} bgClass="bg-yellow-50" />
+                      </div>
+                      <div>
+                        <label className="block text-xs text-gray-500 mb-1">其他可投資本金</label>
+                        <NumberFormatInput value={initialInvestment} onChange={setInitialInvestment} />
+                      </div>
+                      <div>
+                        <label className="block text-xs text-gray-500 mb-1">投資報酬率 (%)</label>
+                        <input type="number" step="0.1" className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-yellow-50" value={roi} onChange={(e) => setRoi(Number(e.target.value))} />
+                      </div>
+                      <div>
+                        <label className="block text-xs text-gray-500 mb-1">通貨膨脹率 (%)</label>
+                        <input type="number" step="0.1" className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-red-50" value={inflation} onChange={(e) => setInflation(Number(e.target.value))} />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+                    <h2 className="text-lg font-bold text-gray-800 border-b pb-2 mb-4 flex items-center gap-2">
+                      🏠 3. 支出設定 (當前幣值)
+                    </h2>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="col-span-2">
+                        <label className="block text-xs text-gray-500 mb-1">夫妻基本年開銷</label>
+                        <NumberFormatInput value={coupleExpense} onChange={setCoupleExpense} />
+                      </div>
+                      <div>
+                        <label className="block text-xs text-gray-500 mb-1">生小孩年紀</label>
+                        <input type="number" className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" value={childBornAge} onChange={(e) => setChildBornAge(Number(e.target.value))} />
+                      </div>
+                      <div>
+                        <label className="block text-xs text-gray-500 mb-1">小孩年開銷</label>
+                        <NumberFormatInput value={childExpense} onChange={setChildExpense} />
+                      </div>
+                      <div>
+                        <label className="block text-xs text-gray-500 mb-1">買房前租房 (年)</label>
+                        <NumberFormatInput value={rent} onChange={setRent} />
+                      </div>
+                      <div>
+                        <label className="block text-xs text-gray-500 mb-1">買房頭期款</label>
+                        <NumberFormatInput value={downPayment} onChange={setDownPayment} />
+                      </div>
+                      <div>
+                        <label className="block text-xs text-gray-500 mb-1">每年房貸</label>
+                        <NumberFormatInput value={mortgageAnnual} onChange={setMortgageAnnual} />
+                      </div>
+                      <div>
+                        <label className="block text-xs text-gray-500 mb-1">車貸/其他 (年)</label>
+                        <NumberFormatInput value={otherExpense} onChange={setOtherExpense} />
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                {/* 右側圖表與分析 */}
+                <div className="xl:col-span-8 flex flex-col gap-6">
+                  
+                  <div className={`p-6 rounded-2xl shadow-sm border flex items-start gap-4 ${analysis.bankruptAge ? 'bg-red-50 border-red-200' : 'bg-green-50 border-green-200'}`}>
+                    <span className="text-3xl flex-shrink-0">{analysis.bankruptAge ? '⚠️' : '✅'}</span>
+                    <div>
+                      <h3 className={`text-lg font-bold mb-1 ${analysis.bankruptAge ? 'text-red-800' : 'text-green-800'}`}>
+                        初步試算分析：{analysis.bankruptAge ? '存在財務缺口風險' : '財務狀況健康，資金無虞'}
+                      </h3>
+                      <p className="text-gray-700 leading-relaxed">
+                        {analysis.bankruptAge ? (
+                          <>根據目前的設定，您的資金將在 <strong>{analysis.bankruptAge} 歲</strong> 時出現負值（破產）。主要壓力點可能是 <span className="underline">購屋頭期款</span>、<span className="underline">退休後無收入但持續受到通膨影響的支出</span>。建議您嘗試提高<strong>投資報酬率</strong>，或點擊上方「✨ AI 戰略與健檢」查看具體改善策略。</>
+                        ) : (
+                          <>太棒了！根據目前的規劃，您的資金足以支撐到 85 歲而不會歸零。您的資產最高峰將落在 <strong>{analysis.maxWealthAge} 歲</strong>，達到 <strong>{formatMoney(analysis.maxWealth)}</strong>。點擊上方「✨ AI 戰略與健檢」查看更進階的 4% 法則與水庫理論分析。</>
+                        )}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex-grow min-h-[500px] flex flex-col">
+                    <h2 className="text-xl font-bold text-gray-800 mb-6 text-center">財務現金流軌跡 (30歲 ~ 85歲)</h2>
+                    <div className="flex-grow w-full">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <ComposedChart data={chartData} margin={{ top: 20, right: 30, left: 40, bottom: 20 }}>
+                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e5e7eb" />
+                          <XAxis dataKey="age" tick={{ fill: '#6b7280' }} tickLine={false} label={{ value: '年齡 (歲)', position: 'insideBottomRight', offset: -10, fill: '#6b7280' }} />
+                          <YAxis tickFormatter={formatCompact} tick={{ fill: '#6b7280' }} tickLine={false} axisLine={false} />
+                          <Tooltip 
+                            formatter={(value, name) => {
+                              const nameMap = { cumulative: '累積餘額', netCash: '當年度結存' };
+                              return [formatMoney(value), nameMap[name]];
+                            }}
+                            labelFormatter={(label) => `${label} 歲`}
+                            contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                          />
+                          <Legend verticalAlign="top" height={36} iconType="circle"/>
+                          <Area type="monotone" dataKey="cumulative" name="cumulative" fill="#bfdbfe" stroke="#3b82f6" strokeWidth={2} fillOpacity={0.6} />
+                          <Bar dataKey="netCash" name="netCash" fill="#1e3a8a" maxBarSize={20} radius={[2, 2, 0, 0]} />
+                          <ReferenceLine x={retireAge} stroke="#f59e0b" strokeDasharray="5 5" label={{ position: 'top', value: '退休', fill: '#f59e0b', fontSize: 14, fontWeight: 'bold' }} />
+                          <ReferenceLine y={0} stroke="#9ca3af" />
+                        </ComposedChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            ) : (
+              /* 新增的 AI 戰略與健檢區塊 */
+              <AIAdvicePage states={allStates} chartData={chartData} />
+            )}
+
+            {/* 底部免責聲明與官方 LINE 連結 (全局保留) */}
+            <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col md:flex-row items-center justify-between gap-6 mt-8">
+              <div className="text-sm text-gray-500 leading-relaxed flex-1">
+                <p className="font-bold text-gray-700 mb-1 flex items-center gap-1">
+                  <span className="text-xl">⚠️</span> 免責聲明
+                </p>
+                本系統提供之現金流、財務缺口及健康指標分析結果，皆基於使用者輸入之假設條件進行靜態試算，僅供初步規劃與教育參考之用，<span className="text-red-500 font-medium">不構成任何形式之投資建議、報酬承諾或要約</span>。
+                實際財務狀況將受市場波動、通貨膨脹、稅務法規及個人突發事件等不可抗力因素影響。進行任何重大財務決策前，請務必諮詢專業財務顧問，本系統及開發者不對任何財務決策後果承擔法律責任。
+              </div>
+              <div className="flex-shrink-0 w-full md:w-auto mt-4 md:mt-0">
+                <a
+                  href="https://line.me/R/ti/p/@537mgkev" 
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 px-6 py-3 bg-[#06C755] hover:bg-[#05b34c] text-white font-bold rounded-xl transition-colors shadow-sm w-full md:w-auto"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
+                    <path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.036 9.608.391.084.922.258 1.057.592.122.303.079.778.039 1.085l-.171 1.027c-.053.303-.242 1.186 1.039.647 1.281-.54 6.911-4.069 9.428-6.967 1.739-1.907 2.572-3.843 2.572-5.992z"/>
+                  </svg>
+                  預約一對一深度健檢
+                </a>
+                <p className="text-xs text-gray-400 text-center mt-2">量身打造落地 7 步閉環戰略</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+  
+  <style>
+    /* 簡易動畫 */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+  </style>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ・ 原文遷自 GO GO BRIAN Google Sites</div>
+    </div>
+  </footer>
+</body>
+</html>

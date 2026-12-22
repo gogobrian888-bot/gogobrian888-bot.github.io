@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <link rel="canonical" href="https://gogobrian888-bot.github.io/articles/three-statements-cashflow/" />
+  <meta name="description" content="以現金流量表、損益表與資產負債表看清資金進出、損益與淨值。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="三張表看清現金流｜進階文章" />
+  <meta property="og:description" content="以現金流量表、損益表與資產負債表看清資金進出、損益與淨值。" />
+  <meta property="og:url" content="https://gogobrian888-bot.github.io/articles/three-statements-cashflow/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "三張表看清現金流｜進階文章",
+    "name": "三張表看清現金流｜進階文章",
+    "author": {"@type": "Person", "name": "陳證安", "alternateName": "複利行動家 陳證安"},
+    "url": "https://gogobrian888-bot.github.io/articles/three-statements-cashflow/",
+    "inLanguage": "zh-Hant",
+    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+  }
+  </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三張表看清現金流｜進階文章</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Tailwind Config & Custom Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-bg': '#FDFBF7',
+                        'sage-green': '#A3B18A',
+                        'terra-cotta': '#E07A5F',
+                        'sand-gold': '#D4A373',
+                        'dark-olive': '#3A5A40',
+                        'light-beige': '#EDEDE9'
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+
+        body {
+            background-color: #FDFBF7;
+            color: #3A5A40;
+            font-family: 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FDFBF7; }
+        ::-webkit-scrollbar-thumb { background: #D4A373; border-radius: 4px; }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        .tab-btn:hover {
+            transform: translateY(-2px);
+        }
+        .tab-btn.active {
+            background-color: #3A5A40;
+            color: #FDFBF7;
+            border-color: #3A5A40;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chevron-down {
+            width: 32px;
+            height: 32px;
+            border-right: 8px solid;
+            border-bottom: 8px solid;
+            transform: rotate(45deg);
+            margin-bottom: -10px;
+            border-radius: 4px;
+        }
+
+        /* 模擬器滑桿樣式 */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #3A5A40;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: transform 0.1s;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #E5E7EB;
+            border-radius: 3px;
+        }
+        input[type=range]:focus {
+            outline: none;
+        }
+
+        .number-update {
+            animation: pop 0.3s ease-out;
+        }
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); color: #D4A373; }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col items-center">
+  <div class="migrate-bar">
+    <a href="/">複利行動家 陳證安</a>
+    <nav>
+      <a href="/tools/">入門小工具</a>
+      <a href="/articles/">進階文章</a>
+      <a href="/papers/">學術研究</a>
+      <a href="/articles/">返回進階文章</a>
+    </nav>
+  </div>
+  <div class="disclaimer" style="margin:16px">本頁僅供教育與自我檢視參考，內容建立在簡化假設之上，不構成投資、保險或稅務建議。實際結果會因個人情境、市場波動與制度條件而異。</div>
+
+
+    <div class="w-full max-w-6xl px-4 py-8 md:py-12">
+        
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-6xl font-black text-dark-olive mb-4 tracking-wide">拒絕憑感覺理財！</h1>
+            <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
+                三張表看清現金流，告別假富裕，打造專屬你的財富底氣。
+            </p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="flex flex-wrap justify-center gap-2 mb-8 bg-light-beige p-2 rounded-2xl shadow-inner">
+            <button class="tab-btn active px-5 py-2.5 rounded-xl font-medium text-dark-olive border border-transparent hover:bg-white" onclick="switchTab(this, 'cashflow')">💸 現金流量表</button>
+            <button class="tab-btn px-5 py-2.5 rounded-xl font-medium text-dark-olive border border-transparent hover:bg-white" onclick="switchTab(this, 'income')">📊 損益表</button>
+            <button class="tab-btn px-5 py-2.5 rounded-xl font-medium text-dark-olive border border-transparent hover:bg-white" onclick="switchTab(this, 'balance')">⚖️ 資產負債表</button>
+            <button class="tab-btn px-5 py-2.5 rounded-xl font-medium text-dark-olive border border-transparent hover:bg-white" onclick="switchTab(this, 'system')">⬇️ 直線三表檢視</button>
+            <button class="tab-btn px-5 py-2.5 rounded-xl font-medium text-dark-olive border border-transparent hover:bg-white" onclick="switchTab(this, 'circulation')">🔄 三大財務狀態</button>
+            <button class="tab-btn px-5 py-2.5 rounded-xl font-bold text-white bg-sand-gold hover:bg-yellow-600 shadow-md" onclick="switchTab(this, 'simulator')">🎮 專屬模擬器</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="bg-white rounded-3xl shadow-lg p-6 md:p-10 border border-gray-100">
+
+            <!-- Section 1: Cash Flow Statement (Default Active) -->
+            <section id="cashflow" class="tab-content active">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-dark-olive mb-2 border-l-4 border-blue-400 pl-3">現金流量表 (Cash Flow)：掌握資金的真實脈動</h2>
+                    <p class="text-gray-600">損益表有時會騙人（例如刷卡消費當下計入支出，但現金還沒付）。現金流量表只關注「真實的現金進出」。個人理財中，我們將其簡化為三大現金流活動。</p>
+                </div>
+
+                <div class="mb-8 bg-yellow-50 border border-yellow-200 rounded-2xl p-6 shadow-sm">
+                    <h3 class="text-lg font-bold text-yellow-800 mb-4 flex items-center"><span class="text-2xl mr-2">💡</span> 秒懂差異：損益表 vs 現金流量表</h3>
+                    <div class="bg-white rounded-xl p-4 border border-gray-200 mb-4">
+                        <p class="font-bold text-gray-800 text-center mb-2">情境：用信用卡刷了 3 萬元的機票（下個月才繳卡費）</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div class="bg-sage-green/10 p-4 rounded-lg border-l-4 border-sage-green">
+                                <h4 class="font-bold text-dark-olive mb-1">在「損益表」中：</h4>
+                                <p class="text-sm text-gray-600">記在<strong class="text-terra-cotta">這個月</strong>的「支出」。因為消費事實已發生。</p>
+                            </div>
+                            <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-400">
+                                <h4 class="font-bold text-blue-900 mb-1">在「現金流量表」中：</h4>
+                                <p class="text-sm text-gray-600">記在<strong class="text-terra-cotta">下個月</strong>的「現金流出」。因為戶頭的錢下個月才變少。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm relative overflow-hidden transition hover:shadow-md">
+                        <div class="absolute top-0 left-0 w-full h-2 bg-blue-400"></div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">1. 營業現金流<br><span class="text-sm font-normal text-gray-500">(日常營運)</span></h3>
+                        <p class="text-sm text-gray-600 mb-4">你的日常生活運作產生的現金進出。</p>
+                        <ul class="text-sm space-y-2 font-mono">
+                            <li class="text-sage-green">+ 薪水入帳</li><li class="text-terra-cotta">- 繳納水電房租</li><li class="text-terra-cotta">- 日常餐飲消費</li>
+                        </ul>
+                        <div class="mt-4 pt-4 border-t border-gray-100 text-right font-bold text-sage-green">小計: 正向 (理想狀態)</div>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm relative overflow-hidden transition hover:shadow-md">
+                        <div class="absolute top-0 left-0 w-full h-2 bg-purple-400"></div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">2. 投資現金流<br><span class="text-sm font-normal text-gray-500">(資產買賣)</span></h3>
+                        <p class="text-sm text-gray-600 mb-4">購買資產或賣出資產所產生的現金流動。</p>
+                        <ul class="text-sm space-y-2 font-mono">
+                            <li class="text-terra-cotta">- 買入股票/ETF (流出)</li><li class="text-sage-green">+ 收到股息派發 (流入)</li><li class="text-sage-green">+ 賣出獲利資產 (流入)</li>
+                        </ul>
+                        <div class="mt-4 pt-4 border-t border-gray-100 text-right font-bold text-terra-cotta">小計: 負向 (累積資產期)</div>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm relative overflow-hidden transition hover:shadow-md">
+                        <div class="absolute top-0 left-0 w-full h-2 bg-orange-400"></div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">3. 籌資現金流<br><span class="text-sm font-normal text-gray-500">(借貸還款)</span></h3>
+                        <p class="text-sm text-gray-600 mb-4">向別人借錢或還錢給別人的流動。</p>
+                        <ul class="text-sm space-y-2 font-mono">
+                            <li class="text-sage-green">+ 申請房貸撥款 (流入)</li><li class="text-terra-cotta">- 每月償還車貸 (流出)</li><li class="text-terra-cotta">- 繳納信用卡費 (流出)</li>
+                        </ul>
+                        <div class="mt-4 pt-4 border-t border-gray-100 text-right font-bold text-terra-cotta">小計: 負向 (穩定還款期)</div>
+                    </div>
+                </div>
+
+                <div class="mt-10 bg-gray-50 rounded-2xl p-6 border border-gray-200">
+                    <h3 class="text-center font-bold text-lg text-gray-700 mb-2">📊 每月資金流向視覺化</h3>
+                    <p class="text-center text-sm text-gray-500 mb-6">左側對比「總流入」與「總流出」，一眼看出是否有現金結餘；右側展開細項明細。</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="flex flex-col items-center w-full">
+                            <h4 class="text-sm font-semibold text-gray-600 mb-2">⚖️ 總體檢：流入與流出總量</h4>
+                            <div class="chart-container h-64 md:h-80 max-w-sm"><canvas id="inOutChart"></canvas></div>
+                        </div>
+                        <div class="flex flex-col items-center w-full">
+                            <h4 class="text-sm font-semibold text-gray-600 mb-2">📝 明細拆解：資金動態</h4>
+                            <div class="chart-container h-64 md:h-80 max-w-lg"><canvas id="cashflowDetailChart"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Income Statement -->
+            <section id="income" class="tab-content">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-dark-olive mb-2 border-l-4 border-sage-green pl-3">損益表 (Income Statement)：你賺了多少，花了多少？</h2>
+                    <p class="text-gray-600">損益表紀錄了你在「一段特定期間」（例如一個月或一年）內的收入與支出狀況。它的核心公式是：<strong>總收入 - 總支出 = 淨結餘（儲蓄）</strong>。目的是檢視你的賺錢能力與控管開銷的能力。</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start max-w-4xl mx-auto mb-8">
+                    <div class="bg-sage-green/10 p-5 rounded-2xl border border-sage-green/30 shadow-sm">
+                        <h3 class="text-xl font-semibold mb-3 flex items-center"><span class="text-2xl mr-2">📈</span> 收入 (Income)</h3>
+                        <ul class="space-y-2">
+                            <li class="flex justify-between border-b border-gray-200 pb-1"><span class="font-medium">主動收入</span><span class="text-gray-600 text-sm">薪資、獎金 (需付出時間與勞力)</span></li>
+                            <li class="flex justify-between pt-1"><span class="font-medium text-sage-green">被動收入</span><span class="text-gray-600 text-sm">利息、股息、租金 (資產帶來的錢)</span></li>
+                        </ul>
+                    </div>
+                    <div class="bg-terra-cotta/10 p-5 rounded-2xl border border-terra-cotta/30 shadow-sm">
+                        <h3 class="text-xl font-semibold mb-3 flex items-center"><span class="text-2xl mr-2">📉</span> 支出 (Expenses)</h3>
+                        <ul class="space-y-2">
+                            <li class="flex justify-between border-b border-gray-200 pb-1"><span class="font-medium">消費</span><span class="text-gray-600 text-sm">食衣住行育樂等日常開銷</span></li>
+                            <li class="flex justify-between border-b border-gray-200 pb-1 pt-1"><span class="font-medium">保險</span><span class="text-gray-600 text-sm">轉嫁未知的財務風險</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-gray-50 rounded-2xl p-6 border border-gray-200 max-w-3xl mx-auto">
+                    <h3 class="text-center font-bold text-lg text-gray-700 mb-2">📊 損益結餘視覺化</h3>
+                    <p class="text-center text-sm text-gray-500 mb-6">透過長條圖對比「總收入」與「總支出」，直接算出每個月真正留下來的「淨結餘」。</p>
+                    <div class="chart-container h-64 md:h-80"><canvas id="incomeStatementChart"></canvas></div>
+                </div>
+            </section>
+
+            <!-- Section 3: Balance Sheet -->
+            <section id="balance" class="tab-content">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-dark-olive mb-2 border-l-4 border-sand-gold pl-3">資產負債表 (Balance Sheet)：你的身價有多少？</h2>
+                    <p class="text-gray-600">這是一張反映你在「某個特定時間點」（例如年底）財務體質的快照。它的核心恆等式是：<strong>資產 = 負債 + 淨值</strong>。淨值才是你真正的財富。</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="bg-gray-50 rounded-2xl p-6">
+                        <h3 class="text-center font-bold text-lg text-gray-700 mb-4">財務體質快照 (單位：萬)</h3>
+                        <div class="chart-container h-64 md:h-80"><canvas id="balanceChart"></canvas></div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-white p-5 rounded-xl border-l-4 border-sage-green shadow-sm">
+                            <h3 class="text-xl font-bold text-sage-green mb-2">🌟 資產 (Assets)</h3>
+                            <p class="text-sm text-gray-600 mb-3">能把錢放進你口袋裡的東西，或具備變現價值的物品。</p>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                <span class="px-3 py-1 bg-sage-green/10 text-sage-green rounded-full text-sm font-medium">💵 現金與活定存</span>
+                                <span class="px-3 py-1 bg-sage-green/10 text-sage-green rounded-full text-sm font-medium">📈 股票 / ETF / 基金</span>
+                                <span class="px-3 py-1 bg-sage-green/10 text-sage-green rounded-full text-sm font-medium">🏠 房地產 (市價)</span>
+                                <span class="px-3 py-1 bg-sage-green/10 text-sage-green rounded-full text-sm font-medium">🛡️ 儲蓄險 / 保單價值</span>
+                            </div>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border-l-4 border-terra-cotta shadow-sm">
+                            <h3 class="text-xl font-bold text-terra-cotta mb-2">⚠️ 負債 (Liabilities)</h3>
+                            <p class="text-sm text-gray-600 mb-3">會把錢從你口袋裡拿走的東西，你欠別人的錢。</p>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                <span class="px-3 py-1 bg-terra-cotta/10 text-terra-cotta rounded-full text-sm font-medium">🏦 房屋貸款餘額</span>
+                                <span class="px-3 py-1 bg-terra-cotta/10 text-terra-cotta rounded-full text-sm font-medium">🚙 汽車貸款</span>
+                                <span class="px-3 py-1 bg-terra-cotta/10 text-terra-cotta rounded-full text-sm font-medium">💳 信用卡未繳卡債</span>
+                                <span class="px-3 py-1 bg-terra-cotta/10 text-terra-cotta rounded-full text-sm font-medium">🎓 學貸 / 信用貸款</span>
+                            </div>
+                        </div>
+                        <div class="bg-sand-gold/10 p-5 rounded-xl border border-sand-gold/30">
+                            <div class="flex justify-between items-center">
+                                <div><h3 class="text-xl font-bold text-dark-olive">💎 淨值 (Net Worth)</h3><p class="text-sm text-gray-600">資產 減去 負債 = 你真正的財富</p></div>
+                                <div class="text-3xl font-black text-sand-gold">+</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Linear Downward System -->
+            <section id="system" class="tab-content">
+                <div class="mb-12">
+                    <h2 class="text-2xl font-bold text-dark-olive mb-2 border-l-4 border-gray-500 pl-3">三表檢視法：直線向下的財務診斷</h2>
+                    <p class="text-gray-600">檢視財務是按照「活得下來、活得久、活得好」的順序，進行<strong class="text-dark-olive">直線往下的三階段診斷</strong>。</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4 items-start justify-center max-w-5xl mx-auto">
+                    <div class="flex flex-col items-center text-center group cursor-pointer" onclick="switchTab(null, 'cashflow')">
+                        <div class="bg-blue-100 text-blue-800 px-5 py-1.5 rounded-full font-bold mb-6 shadow-sm">第一：活得下來</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-8 h-10 flex items-center justify-center">有多少錢進來？</h3>
+                        <div class="flex flex-col items-center mb-8 opacity-70 group-hover:opacity-100 group-hover:translate-y-2 transition-all duration-300">
+                            <div class="chevron-down border-blue-300"></div><div class="chevron-down border-blue-300"></div><div class="chevron-down border-blue-300"></div>
+                        </div>
+                        <div class="bg-white border-t-4 border-blue-400 p-6 rounded-2xl shadow-md w-full transition-all group-hover:shadow-lg">
+                            <h4 class="font-bold text-xl text-dark-olive mb-3">現金流量表</h4>
+                            <p class="text-sm text-gray-600 text-left">每個月真實進出的現金。確保「營業現金流」為正向。</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center text-center group cursor-pointer mt-8 md:mt-0" onclick="switchTab(null, 'income')">
+                        <div class="bg-sage-green/20 text-dark-olive px-5 py-1.5 rounded-full font-bold mb-6 shadow-sm">第二：活得久</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-8 h-10 flex items-center justify-center">有超支？</h3>
+                        <div class="flex flex-col items-center mb-8 opacity-70 group-hover:opacity-100 group-hover:translate-y-2 transition-all duration-300">
+                            <div class="chevron-down border-sage-green"></div><div class="chevron-down border-sage-green"></div><div class="chevron-down border-sage-green"></div>
+                        </div>
+                        <div class="bg-white border-t-4 border-sage-green p-6 rounded-2xl shadow-md w-full transition-all group-hover:shadow-lg">
+                            <h4 class="font-bold text-xl text-dark-olive mb-3">損益表</h4>
+                            <p class="text-sm text-gray-600 text-left">每個月有多少淨收入？檢視賺錢能力與開銷控管。</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center text-center group cursor-pointer mt-8 md:mt-0" onclick="switchTab(null, 'balance')">
+                        <div class="bg-sand-gold/30 text-yellow-800 px-5 py-1.5 rounded-full font-bold mb-6 shadow-sm">第三：活得好</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-8 h-10 flex items-center justify-center leading-tight">資產淨額多少？</h3>
+                        <div class="flex flex-col items-center mb-8 opacity-70 group-hover:opacity-100 group-hover:translate-y-2 transition-all duration-300">
+                            <div class="chevron-down border-sand-gold"></div><div class="chevron-down border-sand-gold"></div><div class="chevron-down border-sand-gold"></div>
+                        </div>
+                        <div class="bg-white border-t-4 border-sand-gold p-6 rounded-2xl shadow-md w-full transition-all group-hover:shadow-lg">
+                            <h4 class="font-bold text-xl text-dark-olive mb-3">資產負債表</h4>
+                            <p class="text-sm text-gray-600 text-left">檢視實質資產，以及扣除負債後的「淨資產」是否成長。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: The Wealth Circulation System (Updated Names) -->
+            <section id="circulation" class="tab-content">
+                <div class="mb-10 text-center">
+                    <h2 class="text-2xl md:text-3xl font-bold text-dark-olive mb-4">財富循環系統：三種財務狀態的現金流圖鑑</h2>
+                    <p class="text-gray-600 max-w-3xl mx-auto">
+                        決定你財務狀態的不是你賺多少錢，而是你的<strong>「現金流向」</strong>。<br>
+                        觀察以下三種模式，看看你的資金是直接流出、被負債綁架，還是正在為你建立資產？
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- 1. 月光族 -->
+                    <div class="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm flex flex-col items-center">
+                        <h3 class="text-xl font-black text-gray-700 mb-1 border-b-2 border-blue-400 pb-1">月光族的現金流</h3>
+                        <p class="text-sm font-bold text-blue-600 mb-6">月光族只有支出</p>
+                        <div class="w-[280px] h-[450px] relative font-sans text-sm scale-95 sm:scale-100 origin-top">
+                            <div class="absolute top-[20px] w-full text-center text-gray-400 font-bold tracking-widest">損益表</div>
+                            <div class="absolute top-[40px] left-[10px] right-[10px] h-[55px] border-2 border-gray-200 bg-gray-50/50 rounded-xl flex items-center justify-end pr-4 text-gray-400 font-bold">收入</div>
+                            <div class="absolute top-[105px] left-[10px] right-[10px] h-[55px] border-2 border-gray-200 bg-gray-50/50 rounded-xl flex items-center justify-end pr-4 text-gray-400 font-bold">支出</div>
+                            <div class="absolute top-[180px] w-full text-center text-gray-400 font-bold tracking-widest">資產負債表</div>
+                            <div class="absolute bottom-[40px] left-[10px] right-[10px] h-[200px] flex items-end justify-between">
+                                <div class="w-[125px] h-[120px] border-2 border-dashed border-gray-300 rounded-lg flex items-end justify-center pb-2 text-gray-400 font-bold bg-white">資產</div>
+                                <div class="w-[125px] h-[120px] border-2 border-dashed border-gray-300 rounded-lg flex items-end justify-center pb-2 text-gray-400 font-bold bg-white">負債</div>
+                            </div>
+                            <div class="absolute top-[67px] left-[60px] w-[50px] h-[65px] border-b-2 border-l-2 border-blue-400 rounded-bl-3xl z-0"></div>
+                            <div class="absolute top-[130px] left-[110px] w-[130px] border-t-2 border-blue-400 z-0"></div>
+                            <div class="absolute top-[118px] right-[30px] text-blue-400 font-bold text-xl z-0">▶</div>
+                            <div class="absolute top-[55px] left-[25px] flex items-center text-blue-700 font-bold bg-white px-2 py-1 rounded-full border border-blue-200 shadow-sm z-10 text-xs">
+                                <div class="w-2.5 h-2.5 rounded-full border-2 border-blue-500 mr-1"></div>薪水
+                            </div>
+                            <div class="absolute top-[118px] left-[120px] flex items-center text-blue-700 font-bold bg-white px-2 py-1 rounded-full border border-blue-200 shadow-sm z-10 text-xs">
+                                <div class="w-2.5 h-2.5 rounded-full border-2 border-blue-500 mr-1"></div>消費
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. 假富裕族 -->
+                    <div class="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm flex flex-col items-center">
+                        <h3 class="text-xl font-black text-gray-700 mb-1 border-b-2 border-teal-500 pb-1">假富裕族的現金流</h3>
+                        <p class="text-sm font-bold text-teal-600 mb-6 text-center leading-tight">尚未財富自由的人<br>買入以為是資產的負債</p>
+                        <div class="w-[280px] h-[450px] relative font-sans text-sm scale-95 sm:scale-100 origin-top">
+                            <div class="absolute top-[20px] w-full text-center text-gray-400 font-bold tracking-widest">損益表</div>
+                            <div class="absolute top-[40px] left-[10px] right-[10px] h-[55px] border-2 border-gray-200 bg-gray-50/50 rounded-xl flex items-center justify-end pr-4 text-gray-400 font-bold">收入</div>
+                            <div class="absolute top-[105px] left-[10px] right-[10px] h-[55px] border-2 border-gray-200 bg-gray-50/50 rounded-xl flex items-center justify-end pr-4 text-gray-400 font-bold">支出</div>
+                            <div class="absolute top-[180px] w-full text-center text-gray-400 font-bold tracking-widest">資產負債表</div>
+                            <div class="absolute bottom-[40px] left-[10px] right-[10px] h-[200px] flex items-end justify-between">
+                                <div class="w-[125px] h-[70px] border-2 border-sage-green bg-sage-green/20 rounded-lg flex items-end justify-center pb-2 text-dark-olive font-bold">資產</div>
+                                <div class="w-[125px] h-[190px] border-2 border-terra-cotta bg-terra-cotta/20 rounded-lg flex items-end justify-center pb-2 text-red-800 font-bold">負債</div>
+                            </div>
+                            <div class="absolute top-[67px] left-[55px] w-[105px] h-[233px] border-b-2 border-l-2 border-blue-400 rounded-bl-3xl z-0"></div>
+                            <div class="absolute top-[130px] left-[160px] w-[15px] h-[170px] border-t-2 border-l-2 border-blue-400 rounded-tl-3xl z-0"></div>
+                            <div class="absolute top-[130px] left-[175px] w-[65px] border-t-2 border-blue-400 z-0"></div>
+                            <div class="absolute top-[118px] right-[30px] text-blue-400 font-bold text-xl z-0">▶</div>
+                            <div class="absolute top-[55px] left-[20px] flex items-center text-blue-700 font-bold bg-white px-2 py-1 rounded-full border border-blue-200 shadow-sm z-10 text-xs">
+                                <div class="w-2.5 h-2.5 rounded-full border-2 border-blue-500 mr-1"></div>薪水
+                            </div>
+                            <div class="absolute top-[288px] left-[135px] flex items-center text-blue-700 font-bold bg-white px-2 py-1 rounded-full border border-blue-200 shadow-sm z-10 text-xs">
+                                <div class="w-2.5 h-2.5 rounded-full border-2 border-blue-500 mr-1"></div>繳貸
+                            </div>
+                            <div class="absolute top-[118px] left-[175px] flex items-center text-blue-700 font-bold bg-white px-2 py-1 rounded-full border border-blue-200 shadow-sm z-10 text-xs">
+                                <div class="w-2.5 h-2.5 rounded-full border-2 border-blue-500 mr-1"></div>消費
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. 財富自由的人 -->
+                    <div class="bg-white rounded-3xl p-6 border-2 border-sand-gold shadow-md flex flex-col items-center relative overflow-hidden bg-sand-gold/5">
+                        <div class="absolute top-0 right-0 bg-sand-gold text-white font-bold px-4 py-1 rounded-bl-xl text-xs shadow-sm">理想狀態</div>
+                        <h3 class="text-xl font-black text-gray-700 mb-1 border-b-2 border-sand-gold pb-1">財富自由的現金流</h3>
+                        <p class="text-sm font-bold text-sage-green mb-6">財富自由的人買入資產</p>
+                        <div class="w-[280px] h-[450px] relative font-sans text-sm scale-95 sm:scale-100 origin-top">
+                            <div class="absolute top-[20px] w-full text-center text-gray-400 font-bold tracking-widest">損益表</div>
+                            <div class="absolute top-[40px] left-[10px] right-[10px] h-[55px] border-2 border-gray-200 bg-gray-50/50 rounded-xl flex items-center justify-end pr-4 text-gray-400 font-bold">收入</div>
+                            <div class="absolute top-[105px] left-[10px] right-[10px] h-[55px] border-2 border-gray-200 bg-gray-50/50 rounded-xl flex items-center justify-end pr-4 text-gray-400 font-bold">支出</div>
+                            <div class="absolute top-[180px] w-full text-center text-gray-400 font-bold tracking-widest">資產負債表</div>
+                            <div class="absolute bottom-[40px] left-[10px] right-[10px] h-[200px] flex items-end justify-between">
+                                <div class="w-[125px] h-[190px] border-2 border-sage-green bg-sage-green/20 rounded-lg flex items-end justify-center pb-2 text-dark-olive font-bold">資產</div>
+                                <div class="w-[125px] h-[70px] border-2 border-terra-cotta bg-terra-cotta/10 rounded-lg flex items-end justify-center pb-2 text-red-800 font-bold">負債</div>
+                            </div>
+                            <div class="absolute top-[67px] left-[55px] w-[50px] h-[235px] border-2 border-blue-400 rounded-full z-0"></div>
+                            <div class="absolute top-[170px] left-[45px] text-blue-500 bg-white font-black text-lg leading-none z-10 py-1">▲</div>
+                            <div class="absolute top-[170px] left-[96px] text-blue-500 bg-white font-black text-lg leading-none z-10 py-1">▼</div>
+                            <div class="absolute top-[55px] left-[25px] flex items-center text-blue-700 font-bold bg-white px-2 py-1 rounded-full border border-blue-200 shadow-sm z-10 text-xs whitespace-nowrap">
+                                <div class="w-2.5 h-2.5 rounded-full border-2 border-blue-500 mr-1"></div>利息收入
+                            </div>
+                            <div class="absolute top-[288px] left-[25px] flex items-center text-blue-700 font-bold bg-white px-2 py-1 rounded-full border border-blue-200 shadow-sm z-10 text-xs whitespace-nowrap">
+                                <div class="w-2.5 h-2.5 rounded-full border-2 border-blue-500 mr-1"></div>購入資產
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- Section 6: 新增 互動式專屬模擬器 -->
+            <!-- ========================================== -->
+            <section id="simulator" class="tab-content">
+                <div class="mb-8 text-center">
+                    <h2 class="text-2xl md:text-4xl font-bold text-dark-olive mb-4">🎮 30年專屬財務沙盤推演</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">
+                        知識看再多，不如自己動手算一次！<br>
+                        請拉動下方的滑桿設定您的財務現況。系統會自動扣除您的<strong>生活支出</strong>與<strong>貸款還款</strong>，將結餘自動投入資產中，並推演您 <strong>未來 30 年</strong> 的完整財富增長軌跡。
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-gray-50 p-6 md:p-8 rounded-3xl border border-gray-200 shadow-inner">
+                    
+                    <!-- 左側控制面板 -->
+                    <div class="lg:col-span-5 space-y-6">
+                        
+                        <!-- 1. 每月收入設定 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <h3 class="font-bold text-lg text-[#2A3B66] mb-4 border-b pb-3 flex items-center">
+                                <span class="mr-2">💼</span> 每月收入設定
+                            </h3>
+                            
+                            <div class="mb-6">
+                                <div class="flex justify-between items-center mb-3">
+                                    <label class="font-bold text-[#3A5A40]">主動收入 (萬)</label>
+                                    <span class="font-bold text-[#3A5A40]" id="val-income">12 萬</span>
+                                </div>
+                                <input type="range" id="sim-income" min="0" max="50" value="12" step="1" oninput="updateSim()">
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between items-center mb-3">
+                                    <label class="font-bold text-[#3A5A40]">被動收入 (萬)</label>
+                                    <span class="font-bold text-[#3A5A40]" id="val-passive">9 萬</span>
+                                </div>
+                                <input type="range" id="sim-passive" min="0" max="50" value="9" step="1" oninput="updateSim()">
+                            </div>
+                        </div>
+
+                        <!-- 2. 每月支出設定 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <h3 class="font-bold text-lg text-[#7C2D2D] mb-4 border-b pb-3 flex items-center">
+                                <span class="mr-2">🛒</span> 每月支出設定
+                            </h3>
+                            
+                            <div class="mb-6">
+                                <div class="flex justify-between items-center mb-3">
+                                    <label class="font-bold text-[#3A5A40]">生活花費 (萬)</label>
+                                    <span class="font-bold text-[#3A5A40]" id="val-expense">5 萬</span>
+                                </div>
+                                <input type="range" id="sim-expense" min="0" max="50" value="5" step="0.5" oninput="updateSim()">
+                            </div>
+
+                            <div class="bg-red-50 p-4 rounded-xl border border-red-100 flex justify-between items-center">
+                                <label class="font-bold text-[#7C2D2D] text-sm flex items-center">
+                                    <span class="mr-2">💳</span> 貸款還款金額 (由下方負債算得)
+                                </label>
+                                <span class="font-bold text-[#7C2D2D]" id="calc-loan-pmt">52,990 元</span>
+                            </div>
+                        </div>
+
+                        <!-- 3. 負債設定 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <h3 class="font-bold text-lg text-[#D27E5F] mb-4 border-b pb-3 flex items-center">
+                                <span class="mr-2">⚠️</span> 負債設定
+                            </h3>
+                            
+                            <div class="mb-6">
+                                <div class="flex justify-between items-center mb-3">
+                                    <label class="font-bold text-[#3A5A40]">起始負債 (萬)</label>
+                                    <span class="font-bold text-[#3A5A40]" id="val-debt">1000 萬</span>
+                                </div>
+                                <input type="range" id="sim-debt" min="0" max="3000" value="1000" step="10" oninput="updateSim()">
+                            </div>
+
+                            <div class="mb-6">
+                                <div class="flex justify-between items-center mb-3">
+                                    <label class="font-bold text-[#3A5A40]">還款年限 (年)</label>
+                                    <span class="font-bold text-[#3A5A40]" id="val-loan-years">20 年</span>
+                                </div>
+                                <input type="range" id="sim-loan-years" min="0" max="30" value="20" step="1" oninput="updateSim()">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-3">
+                                    <label class="font-bold text-[#3A5A40]">貸款利率 (%)</label>
+                                    <span class="font-bold text-[#3A5A40]" id="val-loan-rate">2.5 %</span>
+                                </div>
+                                <input type="range" id="sim-loan-rate" min="0" max="10" value="2.5" step="0.1" oninput="updateSim()">
+                            </div>
+                        </div>
+
+                        <!-- 4. 投資設定 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <h3 class="font-bold text-lg text-sage-green mb-4 border-b pb-3 flex items-center">
+                                <span class="mr-2">📈</span> 投資與資產設定
+                            </h3>
+                            
+                            <div class="mb-6">
+                                <div class="flex justify-between items-center mb-3">
+                                    <label class="font-bold text-[#3A5A40]">起始資產 (萬)</label>
+                                    <span class="font-bold text-[#3A5A40]" id="val-asset">200 萬</span>
+                                </div>
+                                <input type="range" id="sim-asset" min="0" max="3000" value="200" step="10" oninput="updateSim()">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-3">
+                                    <label class="font-bold text-[#3A5A40]">投資年化報酬率 (%)</label>
+                                    <span class="font-bold text-[#3A5A40]" id="val-roi">6.0 %</span>
+                                </div>
+                                <input type="range" id="sim-roi" min="0" max="15" value="6.0" step="0.1" oninput="updateSim()">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- 右側結果面板 -->
+                    <div class="lg:col-span-7 flex flex-col gap-6">
+                        
+                        <!-- Block 1: 每月月結餘運算 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-lg">
+                            <h4 class="font-bold text-[#2A3B66] mb-5 flex items-center">
+                                <span class="bg-[#5B8DEF] text-white w-6 h-6 rounded flex items-center justify-center text-sm mr-3">1</span> 
+                                每月月結餘運算
+                            </h4>
+                            <div class="space-y-3 font-medium text-gray-700">
+                                <div class="flex justify-between items-center text-[#3A5A40]">
+                                    <span id="c1-inc">+ 12.0 萬</span>
+                                    <span class="text-gray-400 font-normal">(主動收入)</span>
+                                </div>
+                                <div class="flex justify-between items-center text-[#3A5A40]">
+                                    <span id="c1-pas">+ 9.0 萬</span>
+                                    <span class="text-gray-400 font-normal">(被動收入)</span>
+                                </div>
+                                <div class="flex justify-between items-center text-[#E06565]">
+                                    <span id="c1-exp">- 5.0 萬</span>
+                                    <span class="text-gray-400 font-normal">(生活支出)</span>
+                                </div>
+                                <div class="flex justify-between items-center text-[#E06565]">
+                                    <span id="c1-pmt">- 5.30 萬</span>
+                                    <span class="text-gray-400 font-normal">(貸款還款)</span>
+                                </div>
+                                <div class="flex justify-between items-center border-t border-gray-200 pt-4 mt-2">
+                                    <strong class="text-xl text-[#3A5A40]" id="c1-bal">= 10.70 萬</strong>
+                                    <strong class="text-[#3A5A40]">/ 每月初結餘</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Block 2: 30年資產增值過程 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-lg">
+                            <h4 class="font-bold text-[#2A3B66] mb-5 flex items-center">
+                                <span class="bg-[#3A60C8] text-white w-6 h-6 rounded flex items-center justify-center text-sm mr-3">2</span> 
+                                30年資產增值過程
+                            </h4>
+                            <div class="space-y-3 font-medium text-[#3A5A40]">
+                                <div class="flex justify-between items-center">
+                                    <span id="c2-init">+ 1,144 萬</span>
+                                    <span class="text-gray-400 font-normal">(起始本金複利)</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span id="c2-bal">+ 10,803 萬</span>
+                                    <span class="text-gray-400 font-normal">(每月結餘複利)</span>
+                                </div>
+                                <div class="flex justify-between items-center text-[#2A9E58]">
+                                    <span id="c2-extra">+ 873 萬</span>
+                                    <span class="text-gray-400 font-normal">(還清後資金再投入)</span>
+                                </div>
+                                <div class="flex justify-between items-center border-t border-gray-200 pt-4 mt-2">
+                                    <strong class="text-2xl text-[#2A3B66]" id="c2-total">= 12,810 萬</strong>
+                                    <strong class="text-[#2A3B66]">/ 預估總資產</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Block 3: 最終淨值對帳單 -->
+                        <div class="bg-[#FBF8F3] p-6 rounded-2xl shadow-sm border border-[#EBE3D5] text-lg">
+                            <h4 class="font-bold text-[#3A5A40] mb-5 flex items-center">
+                                <span class="bg-[#D29E6F] text-white w-6 h-6 rounded flex items-center justify-center text-sm mr-3">3</span> 
+                                最終淨值對帳單
+                            </h4>
+                            <div class="space-y-4 font-medium text-[#3A5A40]">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xl font-bold" id="c3-asset">+ 12,810 萬</span>
+                                    <span class="text-gray-500 font-normal">(預估總資產)</span>
+                                </div>
+                                <div class="flex justify-between items-center text-[#E06565]">
+                                    <span id="c3-debt">- 0 萬</span>
+                                    <span class="text-gray-500 font-normal">(30年後剩餘負債)</span>
+                                </div>
+                                <div class="flex justify-between items-center border-t border-[#EBE3D5] pt-4 mt-2">
+                                    <div class="flex items-center text-3xl text-[#D29E6F] font-bold">
+                                        <span class="text-2xl mr-2">🎯</span>
+                                        <span id="c3-net">12,810 萬</span>
+                                    </div>
+                                    <strong class="text-2xl text-[#D29E6F]">/ 最終預估淨值</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 30年趨勢圖 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col h-[320px]">
+                            <h4 class="font-bold text-gray-700 mb-2 text-center">📈 30 年淨值成長曲線</h4>
+                            <div class="chart-container flex-1 w-full h-full">
+                                <canvas id="projectionChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- AI 分析建議 -->
+                        <div id="ai-analysis-banner" class="bg-[#F6F9F5] py-4 px-6 rounded-full border border-[#E5ECE3] text-center shadow-sm transition-all duration-300">
+                            <p class="flex items-center justify-center">
+                                <span id="ai-icon" class="text-xl mr-2">✨</span> 
+                                <span id="ai-text" class="text-[#3A5A40] font-bold text-base md:text-lg">AI 分析：財務穩定成長！複利效應正帶領您邁向財務自由。</span>
+                            </p>
+                        </div>
+
+                    </div>
+                    
+                    <!-- 警語 -->
+                    <div class="lg:col-span-12 mt-4 border-t border-gray-200 pt-6">
+                        <p class="text-center text-gray-400 text-xs md:text-sm leading-relaxed">
+                            ※ 警語：本模擬器之計算結果僅供教學與參考之用，不構成任何實質投資理財建議。<br>
+                            實際投資將受通貨膨脹、稅制變動、市場波動及個人突發狀況等不可預測因素影響，投資前請審慎評估自身風險承受能力。
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        let currentTab = 'cashflow';
+        let charts = {}; 
+
+        // --- Basic Data (Tabs 1-3) ---
+        const cashInOutData = { labels: ['總流入', '總流出'], datasets: [{ data: [83, 80], backgroundColor: ['#A3B18A', '#E07A5F'], borderRadius: 6 }] };
+        const cashflowDetailData = { labels: ['薪水', '股息', '消費', '買資產', '還貸款'], datasets: [{ data: [80, 3, -40, -30, -10], backgroundColor: ['#A3B18A', '#A3B18A', '#E07A5F', '#E07A5F', '#E07A5F'], borderRadius: 4 }] };
+        const incomeStatementData = { labels: ['總收入', '總支出', '結餘'], datasets: [{ data: [83, 50, 33], backgroundColor: ['#A3B18A', '#E07A5F', '#D4A373'], borderRadius: 6 }] };
+        const balanceData = { labels: ['財務'], datasets: [{ label: '資產', data: [1000], backgroundColor: '#A3B18A', stack: '0' }, { label: '負債', data: [400], backgroundColor: '#E07A5F', stack: '1' }, { label: '淨值', data: [600], backgroundColor: '#D4A373', stack: '1' }] };
+
+        function switchTab(btnElement, tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.classList.contains('bg-sand-gold')) btn.classList.remove('bg-yellow-700'); 
+            });
+            
+            if(btnElement) {
+                btnElement.classList.add('active');
+                if(tabId === 'simulator') btnElement.classList.add('bg-yellow-700');
+            }
+
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            if (tabId === 'cashflow') { renderBasicChart('inOutChart', 'bar', cashInOutData); renderBasicChart('cashflowDetailChart', 'bar', cashflowDetailData, {indexAxis: 'y'}); }
+            if (tabId === 'income') renderBasicChart('incomeStatementChart', 'bar', incomeStatementData);
+            if (tabId === 'balance') renderBasicChart('balanceChart', 'bar', balanceData, { scales: { x: { stacked: true }, y: { stacked: true } } });
+            if (tabId === 'simulator') initSimulator(); 
+        }
+
+        Chart.defaults.font.family = "'Noto Sans TC', sans-serif";
+
+        function renderBasicChart(id, type, data, extraOptions = {}) {
+            if(charts[id]) charts[id].destroy();
+            charts[id] = new Chart(document.getElementById(id).getContext('2d'), {
+                type: type, data: data,
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, ...extraOptions }
+            });
+        }
+
+        // --- 模擬器核心邏輯 (Simulator Engine) 30 Years ---
+        function initSimulator() {
+            if(charts['projectionChart']) charts['projectionChart'].destroy();
+            
+            // 動態產生 0 到 30 年的標籤
+            const labels30 = ['現在'];
+            for(let i=1; i<=30; i++) {
+                labels30.push(`第${i}年`);
+            }
+
+            charts['projectionChart'] = new Chart(document.getElementById('projectionChart').getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: labels30,
+                    datasets: [{
+                        label: '預估淨值 (萬)',
+                        data: Array(31).fill(0),
+                        borderColor: '#D4A373',
+                        backgroundColor: 'rgba(212, 163, 115, 0.2)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#3A5A40',
+                        pointRadius: 4,
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { title: { display: true, text: '淨值 (萬元)' }, grid: { color: '#F3F4F6' } }, x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } } }
+                }
+            });
+            updateSim(); 
+        }
+
+        function updateSim() {
+            // 1. 取得滑桿數值
+            const activeInc = parseFloat(document.getElementById('sim-income').value); // 萬
+            const passiveInc = parseFloat(document.getElementById('sim-passive').value); // 萬
+            const livingExp = parseFloat(document.getElementById('sim-expense').value); // 萬
+            const initDebt = parseFloat(document.getElementById('sim-debt').value); // 萬
+            const loanYears = parseInt(document.getElementById('sim-loan-years').value);
+            const loanRate = parseFloat(document.getElementById('sim-loan-rate').value) / 100;
+            const initAsset = parseFloat(document.getElementById('sim-asset').value); // 萬
+            const roi = parseFloat(document.getElementById('sim-roi').value) / 100;
+
+            // 2. 計算每月貸款本息攤還 (PMT)
+            const nLoan = loanYears * 12; // 總還款期數(月)
+            const rLoanM = loanRate / 12; // 月利率
+            let pmt = 0; // 萬
+            if (initDebt > 0 && nLoan > 0) {
+                if (rLoanM > 0) {
+                    pmt = initDebt * (rLoanM * Math.pow(1 + rLoanM, nLoan)) / (Math.pow(1 + rLoanM, nLoan) - 1);
+                } else {
+                    pmt = initDebt / nLoan;
+                }
+            }
+
+            // 更新左側 UI 文字
+            updateValueText('val-income', activeInc + ' 萬');
+            updateValueText('val-passive', passiveInc + ' 萬');
+            updateValueText('val-expense', livingExp + ' 萬');
+            updateValueText('calc-loan-pmt', Math.round(pmt * 10000).toLocaleString() + ' 元');
+            
+            updateValueText('val-debt', initDebt + ' 萬');
+            updateValueText('val-loan-years', loanYears + ' 年');
+            updateValueText('val-loan-rate', (loanRate * 100).toFixed(1) + ' %');
+            
+            updateValueText('val-asset', initAsset + ' 萬');
+            updateValueText('val-roi', (roi * 100).toFixed(1) + ' %');
+
+            // 3. 處理 Block 1: 每月月結餘
+            const monthlyBalance = activeInc + passiveInc - livingExp - pmt;
+
+            document.getElementById('c1-inc').innerText = '+ ' + activeInc.toFixed(1) + ' 萬';
+            document.getElementById('c1-pas').innerText = '+ ' + passiveInc.toFixed(1) + ' 萬';
+            document.getElementById('c1-exp').innerText = '- ' + livingExp.toFixed(1) + ' 萬';
+            document.getElementById('c1-pmt').innerText = '- ' + pmt.toFixed(2) + ' 萬';
+            document.getElementById('c1-bal').innerText = '= ' + monthlyBalance.toFixed(2) + ' 萬';
+
+            // 顏色與符號切換
+            document.getElementById('c1-bal').className = `text-xl font-bold ${monthlyBalance >= 0 ? 'text-[#3A5A40]' : 'text-[#E06565]'}`;
+
+            // 4. 處理 30 年趨勢陣列與計算 (月複利)
+            const rM = roi / 12; // 投資月利率
+            let netWorthData = [];
+
+            for (let y = 0; y <= 30; y++) {
+                let m = y * 12;
+                
+                // 總資產累積
+                let fvInitAsset = initAsset * Math.pow(1 + rM, m);
+                
+                let fvMonthlyBal = 0;
+                if (rM > 0 && m > 0) {
+                    fvMonthlyBal = monthlyBalance * ((Math.pow(1 + rM, m) - 1) / rM);
+                } else if (m > 0) {
+                    fvMonthlyBal = monthlyBalance * m;
+                }
+
+                let fvExtraPmt = 0;
+                if (m > nLoan) {
+                    let extraMonths = m - nLoan; // 還清貸款後，將多出的額度(pmt)繼續投資
+                    if (rM > 0) {
+                        fvExtraPmt = pmt * ((Math.pow(1 + rM, extraMonths) - 1) / rM);
+                    } else {
+                        fvExtraPmt = pmt * extraMonths;
+                    }
+                }
+
+                let currentAsset = fvInitAsset + fvMonthlyBal + fvExtraPmt;
+
+                // 剩餘負債
+                let currentDebt = 0;
+                if (m < nLoan) {
+                    let remainingMonths = nLoan - m;
+                    if (rLoanM > 0) {
+                        currentDebt = pmt * ((Math.pow(1 + rLoanM, remainingMonths) - 1) / (rLoanM * Math.pow(1 + rLoanM, remainingMonths)));
+                    } else {
+                        currentDebt = initDebt - (pmt * m);
+                    }
+                }
+
+                netWorthData.push(Math.round(currentAsset - currentDebt));
+            }
+
+            // 5. 處理 Block 2: 30年資產增值過程 (y=30, m=360)
+            let fvInitAsset30 = initAsset * Math.pow(1 + rM, 360);
+            let fvMonthlyBal30 = rM > 0 ? monthlyBalance * ((Math.pow(1 + rM, 360) - 1) / rM) : monthlyBalance * 360;
+            
+            let extraMonths30 = Math.max(0, 360 - nLoan);
+            let fvExtraPmt30 = 0;
+            if (extraMonths30 > 0) {
+                fvExtraPmt30 = rM > 0 ? pmt * ((Math.pow(1 + rM, extraMonths30) - 1) / rM) : pmt * extraMonths30;
+            }
+            let totalAsset30 = fvInitAsset30 + fvMonthlyBal30 + fvExtraPmt30;
+
+            document.getElementById('c2-init').innerText = '+ ' + Math.round(fvInitAsset30).toLocaleString() + ' 萬';
+            document.getElementById('c2-bal').innerText = (fvMonthlyBal30 >= 0 ? '+ ' : '') + Math.round(fvMonthlyBal30).toLocaleString() + ' 萬';
+            document.getElementById('c2-bal').className = fvMonthlyBal30 >= 0 ? 'text-[#3A5A40]' : 'text-[#E06565]';
+            document.getElementById('c2-extra').innerText = '+ ' + Math.round(fvExtraPmt30).toLocaleString() + ' 萬';
+            document.getElementById('c2-total').innerText = '= ' + Math.round(totalAsset30).toLocaleString() + ' 萬';
+
+            // 6. 處理 Block 3: 最終淨值對帳單 (y=30)
+            let totalDebt30 = 0;
+            if (nLoan > 360) {
+                 let remainingMonths = nLoan - 360;
+                 totalDebt30 = pmt * ((Math.pow(1 + rLoanM, remainingMonths) - 1) / (rLoanM * Math.pow(1 + rLoanM, remainingMonths)));
+            }
+            let netWorth30 = totalAsset30 - totalDebt30;
+
+            document.getElementById('c3-asset').innerText = '+ ' + Math.round(totalAsset30).toLocaleString() + ' 萬';
+            document.getElementById('c3-debt').innerText = '- ' + Math.round(totalDebt30).toLocaleString() + ' 萬';
+            document.getElementById('c3-net').innerText = Math.round(netWorth30).toLocaleString() + ' 萬';
+
+            // 7. 更新 Chart.js 資料
+            if(charts['projectionChart']) {
+                charts['projectionChart'].data.datasets[0].data = netWorthData;
+                if(netWorth30 < 0) {
+                    charts['projectionChart'].data.datasets[0].borderColor = '#E07A5F';
+                    charts['projectionChart'].data.datasets[0].backgroundColor = 'rgba(224, 122, 95, 0.2)';
+                } else {
+                    charts['projectionChart'].data.datasets[0].borderColor = '#D4A373';
+                    charts['projectionChart'].data.datasets[0].backgroundColor = 'rgba(212, 163, 115, 0.2)';
+                }
+                charts['projectionChart'].update();
+            }
+
+            // 8. 更新 AI 分析與評語
+            const aiBanner = document.getElementById('ai-analysis-banner');
+            const aiIcon = document.getElementById('ai-icon');
+            const aiText = document.getElementById('ai-text');
+            
+            if (monthlyBalance < 0) {
+                aiBanner.className = 'bg-red-50 py-4 px-6 rounded-full border border-red-100 text-center shadow-sm transition-all duration-300';
+                aiIcon.innerText = '⚠️';
+                aiText.innerText = 'AI 分析：每月入不敷出！財務水庫正在漏水，請立即檢視生活支出或增加收入。';
+                aiText.className = 'text-red-700 font-bold text-base md:text-lg';
+            } else if (netWorth30 < 0) {
+                aiBanner.className = 'bg-orange-50 py-4 px-6 rounded-full border border-orange-100 text-center shadow-sm transition-all duration-300';
+                aiIcon.innerText = '🚨';
+                aiText.innerText = 'AI 分析：負債增長超過資產累積！建議優先償還高利負債，並重新調整理財規劃。';
+                aiText.className = 'text-orange-700 font-bold text-base md:text-lg';
+            } else if (netWorth30 > 3000) {
+                aiBanner.className = 'bg-[#F6F9F5] py-4 px-6 rounded-full border border-[#E5ECE3] text-center shadow-sm transition-all duration-300';
+                aiIcon.innerText = '✨';
+                aiText.innerText = 'AI 分析：財務穩定成長！複利效應正帶領您邁向財務自由。';
+                aiText.className = 'text-[#3A5A40] font-bold text-base md:text-lg';
+            } else {
+                aiBanner.className = 'bg-blue-50 py-4 px-6 rounded-full border border-blue-100 text-center shadow-sm transition-all duration-300';
+                aiIcon.innerText = '💡';
+                aiText.innerText = 'AI 分析：財務狀況健康。可考慮適度提高投資比例，加速資產累積。';
+                aiText.className = 'text-blue-700 font-bold text-base md:text-lg';
+            }
+        }
+
+        function updateValueText(elementId, newText) {
+            const el = document.getElementById(elementId);
+            if(el && el.innerText !== newText) {
+                el.innerText = newText;
+                el.classList.remove('number-update');
+                void el.offsetWidth;
+                el.classList.add('number-update');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => { switchTab(document.querySelector('.tab-btn'), 'cashflow'); });
+
+    </script>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ・ 原文遷自 GO GO BRIAN Google Sites</div>
+    </div>
+  </footer>
+</body>
+</html>

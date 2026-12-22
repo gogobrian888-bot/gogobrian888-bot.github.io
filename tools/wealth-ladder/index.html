@@ -1,0 +1,2746 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <link rel="canonical" href="https://gogobrian888-bot.github.io/tools/wealth-ladder/" />
+  <meta name="description" content="財務盤點、階梯定位、抓漏診斷與情境推演的全景系統。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="財富階梯｜入門小工具" />
+  <meta property="og:description" content="財務盤點、階梯定位、抓漏診斷與情境推演的全景系統。" />
+  <meta property="og:url" content="https://gogobrian888-bot.github.io/tools/wealth-ladder/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "headline": "財富階梯｜入門小工具",
+    "name": "財富階梯｜入門小工具",
+    "author": {"@type": "Person", "name": "陳證安", "alternateName": "複利行動家 陳證安"},
+    "url": "https://gogobrian888-bot.github.io/tools/wealth-ladder/",
+    "inLanguage": "zh-Hant",
+    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+  }
+  </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>財富階梯｜入門小工具</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            font-size: 17px; /* 預設即採用舒適閱讀字級 */
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Noto Sans TC', 'Inter', sans-serif;
+            background-color: #F4F7FA;
+            color: #1E293B;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        /* Clean Card Styling */
+        .clean-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.05);
+        }
+        .clean-card-active {
+            background: #EFF6FF;
+            border: 2px solid #2563EB;
+            box-shadow: 0 8px 24px -6px rgba(37, 99, 235, 0.16);
+        }
+        /* Senior-Friendly Large Range Sliders */
+        input[type="range"] {
+            accent-color: #2563EB;
+            height: 8px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .ladder-step {
+            transition: all 0.25s ease;
+        }
+        .ladder-step:hover {
+            transform: translateY(-2px);
+            border-color: #93C5FD;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
+  <div class="migrate-bar">
+    <a href="/">複利行動家 陳證安</a>
+    <nav>
+      <a href="/tools/">入門小工具</a>
+      <a href="/articles/">進階文章</a>
+      <a href="/papers/">學術研究</a>
+      <a href="/tools/">返回入門小工具</a>
+    </nav>
+  </div>
+  <div class="disclaimer" style="margin:16px">本頁僅供教育與自我檢視參考，內容建立在簡化假設之上，不構成投資、保險或稅務建議。實際結果會因個人情境、市場波動與制度條件而異。</div>
+
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Top Header: Brand + Font Size Switcher + Step Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+            <!-- Top Row: Title & Elder-Friendly Font Size Switcher -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-blue-700 flex items-center justify-center text-white shadow-md shrink-0">
+                        <i class="fa-solid fa-stairs text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="font-black text-xl sm:text-2xl text-slate-900 tracking-tight">
+                                全景財富導航系統
+                            </h1>
+                        </div>
+                        <p class="text-sm text-slate-600">《財富階梯》× 經典理財 × 財務心理學 × 財務工程 × AI 破階層</p>
+                    </div>
+                </div>
+
+                <!-- Accessibility Font Size Controls -->
+                <div class="flex items-center gap-2 self-start sm:self-auto bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+                    <span class="text-xs font-bold text-slate-600 px-2"><i class="fa-solid fa-text-height mr-1"></i>字體大小：</span>
+                    <button onclick="setFontSize('normal')" id="font-btn-normal" class="px-3 py-1 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm border border-slate-200 transition">
+                        標準
+                    </button>
+                    <button onclick="setFontSize('large')" id="font-btn-large" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition">
+                        大字 (推薦長輩)
+                    </button>
+                    <button onclick="setFontSize('xlarge')" id="font-btn-xlarge" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition">
+                        特大字
+                    </button>
+                </div>
+            </div>
+
+            <!-- Second Row: 8 Independent Concept Pages Navigation -->
+            <nav class="flex items-center gap-1.5 pt-3 overflow-x-auto pb-1" aria-label="主要功能分頁">
+                <button onclick="switchTab('guide')" id="tab-btn-guide" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-bold transition-all bg-blue-700 text-white shadow-sm whitespace-nowrap">
+                    🧭 0. 使用邏輯導覽
+                </button>
+                <button onclick="switchTab('input')" id="tab-btn-input" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">
+                    📝 1. 財務盤點與小錢法則
+                </button>
+                <button onclick="switchTab('ladder')" id="tab-btn-ladder" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">
+                    🪜 2. 財富六階梯定位
+                </button>
+                <button onclick="switchTab('fire')" id="tab-btn-fire" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">
+                    🔥 3. FIRE 退休與資金順序
+                </button>
+                <button onclick="switchTab('leaks')" id="tab-btn-leaks" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">
+                    🔍 4. 財務抓漏診斷
+                    <span id="leak-badge" class="ml-1 px-2 py-0.5 bg-rose-100 text-rose-700 border border-rose-300 rounded-full text-xs font-extrabold">0</span>
+                </button>
+                <button onclick="switchTab('psychology')" id="tab-btn-psychology" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">
+                    🧠 5. 財務心理學
+                </button>
+                <button onclick="switchTab('simulator')" id="tab-btn-simulator" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">
+                    📈 6. 財務工程與蒙地卡羅
+                </button>
+                <button onclick="switchTab('ai-breakthrough')" id="tab-btn-ai-breakthrough" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">
+                    🤖 7. AI 破階層藍圖
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- Persistent Clean Summary Bar (Always visible so users know their current numbers without clutter) -->
+        <section class="clean-card rounded-2xl p-4 sm:p-5 bg-white">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-100">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-sm font-bold text-slate-700 mr-1"><i class="fa-solid fa-user-check text-blue-600 mr-1.5"></i>快速套用範例家庭：</span>
+                    <button onclick="loadPersona('fresh')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 border border-slate-200 transition">
+                        🌱 職場新鮮人
+                    </button>
+                    <button onclick="loadPersona('office')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 border border-slate-200 transition">
+                        ☕ 雙薪小資族
+                    </button>
+                    <button onclick="loadPersona('taiwanMedian')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 transition">
+                        🏠 台灣中位數有房家庭 (894萬)
+                    </button>
+                    <button onclick="loadPersona('techLead')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 border border-slate-200 transition">
+                        💻 科技業主管
+                    </button>
+                    <button onclick="loadPersona('affluent')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 border border-slate-200 transition">
+                        ✈️ 準退休熟齡族
+                    </button>
+                </div>
+                <button onclick="switchTab('input')" class="text-xs font-bold text-blue-700 hover:text-blue-900 underline self-start md:self-auto shrink-0">
+                    <i class="fa-solid fa-pen-to-square mr-1"></i>修改我的財務數字
+                </button>
+            </div>
+
+            <!-- 4 Clean Summary KPIs -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs font-bold text-slate-600">家庭總淨資產 (含自住房)</span>
+                        <span id="kpi-level-badge" class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-blue-100 text-blue-800">第 3 階</span>
+                    </div>
+                    <div id="kpi-networth" class="text-2xl font-black text-slate-900 mt-1">894 萬</div>
+                    <div class="mt-2 flex items-center justify-between text-xs font-medium">
+                        <span id="kpi-freedom-name" class="text-blue-700 font-bold">🍽️ 餐廳自由</span>
+                        <span id="kpi-tw-percentile" class="text-slate-600">台灣 PR50 中位數</span>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs font-bold text-slate-700">可動用投資淨值 (扣自住房)</span>
+                        <span id="kpi-real-level-badge" class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-emerald-100 text-emerald-800">體感第 2 階</span>
+                    </div>
+                    <div id="kpi-liquid" class="text-2xl font-black text-emerald-800 mt-1">194 萬</div>
+                    <div class="mt-2 flex items-center justify-between text-xs font-medium">
+                        <span id="kpi-real-gap-msg" class="text-amber-700 font-bold">⚠️ 體感落後帳面 1 階</span>
+                        <span id="kpi-property-ratio" class="text-slate-600">房產佔 78%</span>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs font-bold text-slate-700">0.01% 無痛花錢門檻</span>
+                        <span class="px-2 py-0.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-800">萬分之一法則</span>
+                    </div>
+                    <div id="kpi-001-rule" class="text-2xl font-black text-amber-800 mt-1">NT$ 894</div>
+                    <div class="mt-2 flex items-center justify-between text-xs font-medium text-slate-600">
+                        <span>流動現金流無痛額：<strong id="kpi-001-liquid" class="text-emerald-800">NT$ 194</strong></span>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="flex justify-between items-center text-xs font-bold text-slate-600">
+                        <span>距離 <span id="kpi-next-level-name">第 4 階</span></span>
+                        <span id="kpi-progress-pct" class="text-blue-700">21%</span>
+                    </div>
+                    <div id="kpi-next-gap" class="text-2xl font-black text-slate-900 mt-1">還差 2,206 萬</div>
+                    <div class="w-full bg-slate-200 h-2.5 rounded-full mt-2.5 overflow-hidden">
+                        <div id="kpi-progress-bar" class="bg-blue-600 h-full rounded-full transition-all duration-500" style="width: 21%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secondary Summary Strip -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-3 pt-3 border-t border-slate-200/80 text-xs">
+                <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
+                    <span class="text-slate-600 font-medium">🔥 4% 退休目標達成率</span>
+                    <span id="strip-fire-pct" class="font-bold text-slate-900">9.2%</span>
+                </div>
+                <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
+                    <span class="text-slate-600 font-medium">⛵ Coast FIRE 滑行退休</span>
+                    <span id="strip-coast-status" class="font-bold text-blue-700">尚差 142 萬</span>
+                </div>
+                <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
+                    <span class="text-slate-600 font-medium">🧠 心理偏誤每年損耗</span>
+                    <span id="strip-psych-drag" class="font-bold text-rose-700">-1.4% / 年</span>
+                </div>
+                <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
+                    <span class="text-slate-600 font-medium">📈 夏普值 / 破階勝率</span>
+                    <span id="strip-sharpe-prob" class="font-bold text-emerald-700">0.45 / 68%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- PAGE 0: 🧭 使用邏輯與系統導覽 (INDEPENDENT USAGE LOGIC PAGE)             -->
+        <!-- ========================================================================= -->
+        <div id="tab-content-guide" class="tab-content space-y-6">
+            <div class="clean-card rounded-3xl p-6 sm:p-8">
+                <div class="max-w-3xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold mb-2">
+                        為什麼需要這套系統？
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
+                        理財最怕「拿錯地圖」！先定位，再抓漏，最後用科學與 AI 破階
+                    </h2>
+                    <p class="text-base text-slate-700 mt-3 leading-relaxed">
+                        《持續買進》作者尼克．馬朱利（Nick Maggiulli）研究數萬戶家庭資料發現：<strong>「能幫你從第 1 階爬到第 3 階的方法，往往無法帶你去第 4 階。」</strong>
+                        為了讓您毫無負擔地使用，我們將整套系統拆解為 <strong>7 個清爽獨立的步驟頁面</strong>，請依照下方順序一步步體驗：
+                    </p>
+                </div>
+
+                <!-- 7-Step Logical Flow Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
+                    <!-- Step 1 -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between hover:border-blue-400 transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-9 h-9 rounded-xl bg-blue-700 text-white font-black flex items-center justify-center">1</span>
+                                <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200">基礎盤點</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-2">📝 步驟一：財務盤點與小錢法則</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                輸入您的存款、投資、自住房市值與收支。系統會自動幫您算出<strong>「萬分之一（0.01%）無痛花錢門檻」</strong>，買東西不再糾結！
+                            </p>
+                        </div>
+                        <button onclick="switchTab('input')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold transition flex items-center justify-center gap-2">
+                            開始第 1 步盤點 <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between hover:border-blue-400 transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-9 h-9 rounded-xl bg-blue-700 text-white font-black flex items-center justify-center">2</span>
+                                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">雙軌定位</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-2">🪜 步驟二：財富六階梯定位</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                台灣許多家庭「有房卻沒現金流」。我們獨創<strong>「帳面階級 vs. 體感現金流階級」雙軌對照</strong>，看清您目前站在第幾階，以及該階層的致富重點。
+                            </p>
+                        </div>
+                        <button onclick="switchTab('ladder')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-sm font-bold transition flex items-center justify-center gap-2">
+                            查看我的財富階梯 <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between hover:border-blue-400 transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-9 h-9 rounded-xl bg-blue-700 text-white font-black flex items-center justify-center">3</span>
+                                <span class="text-xs font-bold text-orange-700 bg-orange-50 px-2.5 py-1 rounded-lg border border-orange-200">經典理財</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-2">🔥 步驟三：FIRE 退休與資金順序</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                用經典「4% 法則」算出您的<strong>滑行退休（Coast FIRE）與完全退休門檻</strong>，並透過 FOO 財務順序告訴您「手上多出一塊錢，最該先放哪裡」。
+                            </p>
+                        </div>
+                        <button onclick="switchTab('fire')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-sm font-bold transition flex items-center justify-center gap-2">
+                            查看退休進度與順序 <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between hover:border-blue-400 transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-9 h-9 rounded-xl bg-blue-700 text-white font-black flex items-center justify-center">4</span>
+                                <span class="text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200">止血抓漏</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-2">🔍 步驟四：全方位財務抓漏</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                自動幫您檢查五大財務破口：<strong>高利負債、房產鎖死、越級消費、策略錯位（如本金少卻天天看盤）與閒置現金被通膨吃掉</strong>。
+                            </p>
+                        </div>
+                        <button onclick="switchTab('leaks')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-sm font-bold transition flex items-center justify-center gap-2">
+                            查看抓漏診斷報告 <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between hover:border-blue-400 transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-9 h-9 rounded-xl bg-blue-700 text-white font-black flex items-center justify-center">5</span>
+                                <span class="text-xs font-bold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-lg border border-purple-200">行為心理</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-2">🧠 步驟五：財務心理學與人生體驗</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                檢測「賺一點就跑、賠錢死抱」等心理偏誤，並結合<strong>《別把錢留到死》</strong>算出您的黃金健康期與「無罪惡感旅遊體驗基金」，不讓自己變成守財奴。
+                            </p>
+                        </div>
+                        <button onclick="switchTab('psychology')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-sm font-bold transition flex items-center justify-center gap-2">
+                            檢測我的金錢心理 <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Step 6 & 7 -->
+                    <div class="p-5 rounded-2xl bg-blue-50/70 border-2 border-blue-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-9 h-9 rounded-xl bg-amber-600 text-white font-black flex items-center justify-center">6~7</span>
+                                <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg border border-amber-300">量化模擬與 AI 破階</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-2">📈 蒙地卡羅模擬 & 🤖 AI 破階層</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                用 500 次隨機市場模擬測試遇到股災時的資產表現，最後透過 <strong>AI 私人戰略顧問</strong>，為您量身打造跨入下一階的具體行動方案！
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mt-4">
+                            <button onclick="switchTab('simulator')" class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold transition">
+                                📈 6. 量化模擬
+                            </button>
+                            <button onclick="switchTab('ai-breakthrough')" class="py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">
+                                🤖 7. AI 破階層
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- PAGE 1: 📝 步驟一：財務盤點與 0.01% 小錢法則 (CLEAN FULL-PAGE INPUT)       -->
+        <!-- ========================================================================= -->
+        <div id="tab-content-input" class="tab-content hidden space-y-6">
+            <div class="clean-card rounded-3xl p-6 sm:p-8">
+                <div class="border-b border-slate-200 pb-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-extrabold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">步驟 1 / 7</span>
+                        <h2 class="text-2xl font-black text-slate-900 mt-2">📝 家庭財務盤點與「0.01% 無痛消費秒測」</h2>
+                        <p class="text-sm text-slate-600 mt-1">請拉動滑桿或直接輸入數字（單位：萬元台幣），所有報表將自動即時更新。</p>
+                    </div>
+                </div>
+
+                <!-- 3 Clean Columns for Assets, Liabilities, and Monthly Cashflow -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Column 1: Assets -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                            <h3 class="font-extrabold text-base text-blue-800 flex items-center gap-2">
+                                <i class="fa-solid fa-vault"></i> 一、家庭資產 (萬元)
+                            </h3>
+                            <span id="total-assets-label" class="text-sm font-black text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-lg">總計 1,494 萬</span>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-bold text-slate-800 mb-1.5">
+                                <label for="num-cash">1. 現金與活定存 (緊急預備金)</label>
+                                <span class="text-blue-700"><span id="val-cash">54</span> 萬</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <input type="range" id="slider-cash" min="0" max="500" step="1" value="54" oninput="syncInput('cash', this.value)" class="w-full">
+                                <input type="number" id="num-cash" value="54" oninput="syncInput('cash', this.value)" class="w-24 bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-right text-slate-900">
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-bold text-slate-800 mb-1.5">
+                                <label for="num-invest">2. 投資部位 (股票/ETF/基金/債券)</label>
+                                <span class="text-blue-700"><span id="val-invest">160</span> 萬</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <input type="range" id="slider-invest" min="0" max="5000" step="5" value="160" oninput="syncInput('invest', this.value)" class="w-full">
+                                <input type="number" id="num-invest" value="160" oninput="syncInput('invest', this.value)" class="w-24 bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-right text-slate-900">
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-bold text-slate-800 mb-1.5">
+                                <label for="num-home">3. 自住房產目前市值</label>
+                                <span class="text-blue-700"><span id="val-home">1280</span> 萬</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <input type="range" id="slider-home" min="0" max="6000" step="10" value="1280" oninput="syncInput('home', this.value)" class="w-full">
+                                <input type="number" id="num-home" value="1280" oninput="syncInput('home', this.value)" class="w-24 bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-right text-slate-900">
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-bold text-slate-800 mb-1.5">
+                                <label for="num-business">4. 事業股權 / 收租房產 / 其他</label>
+                                <span class="text-blue-700"><span id="val-business">0</span> 萬</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <input type="range" id="slider-business" min="0" max="10000" step="10" value="0" oninput="syncInput('business', this.value)" class="w-full">
+                                <input type="number" id="num-business" value="0" oninput="syncInput('business', this.value)" class="w-24 bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-right text-slate-900">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Liabilities & Age -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                            <h3 class="font-extrabold text-base text-rose-800 flex items-center gap-2">
+                                <i class="fa-solid fa-file-invoice-dollar"></i> 二、負債與年齡設定
+                            </h3>
+                            <span id="total-debt-label" class="text-sm font-black text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-lg">總計 600 萬</span>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-bold text-slate-800 mb-1.5">
+                                <label for="num-mortgage">1. 房貸剩餘本金 (低利負債)</label>
+                                <span class="text-rose-700"><span id="val-mortgage">580</span> 萬</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <input type="range" id="slider-mortgage" min="0" max="4500" step="10" value="580" oninput="syncInput('mortgage', this.value)" class="w-full">
+                                <input type="number" id="num-mortgage" value="580" oninput="syncInput('mortgage', this.value)" class="w-24 bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-right text-slate-900">
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-bold text-slate-800 mb-1.5">
+                                <label for="num-baddebt">2. 信貸 / 車貸 / 卡債 (高利負債)</label>
+                                <span class="text-rose-700"><span id="val-baddebt">20</span> 萬</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <input type="range" id="slider-baddebt" min="0" max="500" step="1" value="20" oninput="syncInput('baddebt', this.value)" class="w-full">
+                                <input type="number" id="num-baddebt" value="20" oninput="syncInput('baddebt', this.value)" class="w-24 bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-right text-slate-900">
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-200 grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-xs font-bold text-slate-700 block mb-1.5">目前年齡 (歲)</label>
+                                <input type="number" id="num-age" value="35" step="1" min="18" max="85" oninput="updateModel()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-base font-bold text-slate-900">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-700 block mb-1.5">預計退休年齡 (歲)</label>
+                                <input type="number" id="num-retire-age" value="60" step="1" min="30" max="90" oninput="updateModel()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-base font-bold text-slate-900">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 3: Monthly Cashflow & Habit -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                            <h3 class="font-extrabold text-base text-emerald-800 flex items-center gap-2">
+                                <i class="fa-solid fa-money-bill-transfer"></i> 三、每月收支與習慣
+                            </h3>
+                            <span id="savings-rate-label" class="text-sm font-black text-emerald-700">儲蓄率 22%</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-xs font-bold text-slate-700 block mb-1">本業月收入 (萬元)</label>
+                                <input type="number" id="num-income" value="8.5" step="0.5" min="0" oninput="updateModel()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-base font-bold text-slate-900">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-700 block mb-1">副業/被動收入 (萬元)</label>
+                                <input type="number" id="num-side-income" value="0.5" step="0.5" min="0" oninput="updateModel()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-base font-bold text-slate-900">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-700 block mb-1">必要生活與房貸 (萬元)</label>
+                                <input type="number" id="num-essential-exp" value="4.8" step="0.5" min="0" oninput="updateModel()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-base font-bold text-slate-900">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-700 block mb-1">休閒聚餐與旅遊 (萬元)</label>
+                                <input type="number" id="num-fun-exp" value="2.2" step="0.2" min="0" oninput="updateModel()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-base font-bold text-slate-900">
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <label class="text-xs font-bold text-slate-700 block mb-1.5">您平時花最多心力的理財方式：</label>
+                            <select id="select-focus-habit" onchange="updateModel()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900">
+                                <option value="stock_picking">每天看盤選股、研究短線價差或配息</option>
+                                <option value="extreme_frugality">極度省錢比價、記小帳卻很少投資自己</option>
+                                <option value="index_dca" selected>定期定額買指數 ETF，但本業薪資停滯</option>
+                                <option value="overwork">靠加班換取收入，沒時間發展副業或系統</option>
+                                <option value="ai_leverage">善用 AI 工具提升效率、建立多元收入</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 0.01% Spending Decision Tester (Full Width Card) -->
+                <div class="mt-6 p-6 rounded-2xl bg-amber-50/70 border border-amber-200">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        <div class="md:col-span-5 space-y-2">
+                            <h3 class="font-extrabold text-lg text-amber-900 flex items-center gap-2">
+                                <i class="fa-solid fa-scale-balanced text-amber-600"></i>
+                                買這個會太貴嗎？0.01% 消費秒測儀
+                            </h3>
+                            <p class="text-sm text-slate-700">
+                                《財富階梯》黃金法則：只要單筆消費低於您淨資產的 <strong>0.01%（萬分之一，即 1 萬元資產對應 1 元台幣）</strong>，對長期財富毫無影響，可放心購買不必糾結！
+                            </p>
+                            <div class="flex gap-3 pt-2">
+                                <input type="text" id="test-item-name" placeholder="輸入想買的物品或大餐" value="米其林餐廳雙人晚餐" class="flex-1 bg-white border border-amber-300 rounded-xl px-3.5 py-2 text-sm font-medium text-slate-900">
+                                <div class="relative w-36">
+                                    <span class="absolute left-3 top-2 text-sm font-bold text-slate-500">$</span>
+                                    <input type="number" id="test-item-price" value="3600" oninput="evaluatePurchase()" class="w-full bg-white border border-amber-300 rounded-xl pl-7 pr-3 py-2 text-sm font-bold text-slate-900">
+                                </div>
+                            </div>
+                        </div>
+                        <div id="purchase-verdict-box" class="md:col-span-7 rounded-2xl p-5 bg-white border border-amber-200 text-sm space-y-2 shadow-sm">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- PAGE 2: 🪜 步驟二：財富六階梯定位 (INDEPENDENT WEALTH LADDER PAGE)         -->
+        <!-- ========================================================================= -->
+        <div id="tab-content-ladder" class="tab-content hidden space-y-6">
+            <div class="clean-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200">
+                    <div>
+                        <span class="text-xs font-extrabold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">步驟 2 / 7</span>
+                        <h2 class="text-2xl font-black text-slate-900 mt-2">
+                            🪜 《財富階梯》六階層全景定位（點擊任一階查看攻略）
+                        </h2>
+                        <p class="text-sm text-slate-600 mt-1">每一階的淨資產都是上一階的 10 倍。請同時留意您的「帳面階級」與扣除自住房後的「體感現金流階級」。</p>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm font-bold bg-slate-100 px-4 py-2 rounded-xl">
+                        <span class="flex items-center gap-2 text-blue-700"><span class="w-3 h-3 rounded-full bg-blue-600 inline-block"></span>帳面階級</span>
+                        <span class="flex items-center gap-2 text-emerald-700"><span class="w-3 h-3 rounded-full bg-emerald-600 inline-block"></span>體感現金流階級</span>
+                    </div>
+                </div>
+
+                <!-- 6 Steps Container -->
+                <div id="ladder-steps-container" class="space-y-3.5">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Selected Level Deep Dive & Strategy Card -->
+            <div id="level-detail-panel" class="clean-card rounded-3xl p-6 sm:p-8 border-2 border-blue-200 bg-blue-50/30">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- PAGE 3: 🔥 步驟三：FIRE 退休光譜與 FOO 資金順序 (INDEPENDENT PAGE)         -->
+        <!-- ========================================================================= -->
+        <div id="tab-content-fire" class="tab-content hidden space-y-6">
+            <div class="clean-card rounded-3xl p-6 sm:p-8">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <span class="text-xs font-extrabold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">步驟 3 / 7</span>
+                    <h2 class="text-2xl font-black text-slate-900 mt-2">🔥 FIRE 財務自由四大光譜 & FOO 資金最佳順序</h2>
+                    <p class="text-sm text-slate-600 mt-1">解答兩大核心問題：「我存多少錢才能安心退休？」以及「手邊多存下一塊錢，最優先該放哪裡？」</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- FIRE Spectrum Analyzer -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-lg text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-fire-flame-curved text-orange-600"></i>
+                                一、FIRE 財務自由四大光譜 (4% 法則)
+                            </h3>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-orange-100 text-orange-800">25 倍年支出基準</span>
+                        </div>
+                        <p class="text-sm text-slate-600">
+                            依據經典「4% 安全提領率」，只要可投資流動資產達到年支出的 25 倍，每年提領 4% 即可大機率支應 30 年以上退休生活：
+                        </p>
+                        <div id="fire-spectrum-container" class="space-y-3.5">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- FOO (Financial Order of Operations) -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-lg text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-list-ol text-emerald-700"></i>
+                                二、FOO 財務操作順序：下一塊錢去哪？
+                            </h3>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">數學最優解</span>
+                        </div>
+                        <p class="text-sm text-slate-600">
+                            許多人還沒還清高利信貸或沒存夠緊急預備金就急著買股票。系統已根據您的數字，標出您目前的<strong>「第一優先資金任務」</strong>：
+                        </p>
+                        <div id="foo-steps-container" class="space-y-3">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- PAGE 4: 🔍 步驟四：全方位財務抓漏診斷報告 (INDEPENDENT LEAK PAGE)          -->
+        <!-- ========================================================================= -->
+        <div id="tab-content-leaks" class="tab-content hidden space-y-6">
+            <div class="clean-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
+                    <div>
+                        <span class="text-xs font-extrabold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">步驟 4 / 7</span>
+                        <h2 class="text-2xl font-black text-slate-900 mt-2">
+                            🔍 全方位財務抓漏診斷報告
+                        </h2>
+                        <p class="text-sm text-slate-600 mt-1">自動掃描您的「惡性負債」、「房產鎖死」、「越級消費」與「策略錯位」漏洞</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-emerald-50 px-5 py-3 rounded-2xl border border-emerald-200">
+                        <div>
+                            <span class="text-xs font-bold text-emerald-800 block">抓漏可釋放潛在年化效益</span>
+                            <span id="leak-annual-saved" class="text-xl font-black text-emerald-700">+ 24.5 萬 / 年</span>
+                        </div>
+                        <i class="fa-solid fa-piggy-bank text-emerald-600 text-2xl"></i>
+                    </div>
+                </div>
+
+                <!-- Radar Chart + Core Diagnosis Summary -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center mb-8 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <div class="md:col-span-5 h-72 flex items-center justify-center">
+                        <canvas id="healthRadarChart"></canvas>
+                    </div>
+                    <div class="md:col-span-7 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">五維度財務健康度評分</span>
+                            <span id="health-score-badge" class="px-3.5 py-1 rounded-full text-sm font-black bg-amber-100 text-amber-800 border border-amber-300">72 / 100 分</span>
+                        </div>
+                        <h3 id="leak-headline" class="text-xl font-black text-slate-900">診斷結果：典型的「帳面第 3 階、現金流第 2 階」結構</h3>
+                        <p id="leak-summary-text" class="text-sm text-slate-700 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Detected Leaks List -->
+                <h3 class="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-clipboard-check text-rose-600"></i>
+                    系統偵測到的具體財務漏洞與改善建議：
+                </h3>
+                <div id="leaks-cards-container" class="space-y-4">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- PAGE 5: 🧠 步驟五：財務心理學與記憶股息 (INDEPENDENT PSYCHOLOGY PAGE)      -->
+        <!-- ========================================================================= -->
+        <div id="tab-content-psychology" class="tab-content hidden space-y-6">
+            <div class="clean-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
+                    <div>
+                        <span class="text-xs font-extrabold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">步驟 5 / 7</span>
+                        <h2 class="text-2xl font-black text-slate-900 mt-2">🧠 財務心理學診斷室 &《別把錢留到死》</h2>
+                        <p class="text-sm text-slate-600 mt-1">
+                            投資理財有 80% 是心理戰！勾選您曾有過的投資心理習慣，找出情緒造成的隱形虧損，並規劃無罪惡感的「人生記憶股息」。
+                        </p>
+                    </div>
+                    <div class="bg-rose-50 px-5 py-3 rounded-2xl border border-rose-200 text-right shrink-0">
+                        <span class="text-xs font-bold text-rose-800 block">預估每年行為偏誤損耗</span>
+                        <span id="psych-annual-loss" class="text-xl font-black text-rose-700">- 2.7 萬 / 年 (-1.4%)</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Behavioral Bias Self-Check -->
+                <div class="mb-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-hand-pointer text-blue-600"></i>
+                            一、點擊卡片勾選您曾出現過的金錢心理反應（系統將給出矯正處方）：
+                        </h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="psych-biases-grid">
+                        <!-- Populated dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Money Script Archetype & Die With Zero Balance -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pt-2">
+                    <div class="md:col-span-7 bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">金錢性格腳本診斷</span>
+                            <span id="psych-archetype-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800">分析中</span>
+                        </div>
+                        <h4 id="psych-archetype-title" class="text-lg font-black text-slate-900">--</h4>
+                        <p id="psych-archetype-desc" class="text-sm text-slate-700 leading-relaxed"></p>
+                        <div class="p-4 rounded-xl bg-white border border-blue-200 text-sm space-y-1.5">
+                            <div class="font-extrabold text-blue-800 flex items-center gap-1.5">
+                                <i class="fa-solid fa-shield-heart"></i> 專屬「自動化防呆契約」建議：
+                            </div>
+                            <p id="psych-ulysses-prescription" class="text-slate-700 leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <!-- Die With Zero & 5 Types of Wealth Balance -->
+                    <div class="md:col-span-5 bg-amber-50/70 rounded-2xl p-6 border border-amber-200 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900">《別把錢留到死》記憶股息</span>
+                                <i class="fa-solid fa-sun text-amber-600 text-lg"></i>
+                            </div>
+                            <h4 id="dwz-headline" class="font-extrabold text-lg text-slate-900 mb-2">別只顧存錢，忘了在體力最好時體驗人生</h4>
+                            <p id="dwz-desc" class="text-sm text-slate-700 leading-relaxed"></p>
+                        </div>
+
+                        <div class="space-y-2.5 pt-3 border-t border-amber-200 text-sm">
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-700 font-medium">健康黃金體力期（至 75 歲）</span>
+                                <span id="dwz-healthy-years" class="font-black text-emerald-700">約 40 年黃金期</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-700 font-medium">建議每月「無罪惡感體驗基金」</span>
+                                <span id="dwz-memory-fund" class="font-black text-amber-800">NT$ 10,800 / 月</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- PAGE 6: 📈 步驟六：財務工程與蒙地卡羅模擬 (INDEPENDENT QUANT PAGE)         -->
+        <!-- ========================================================================= -->
+        <div id="tab-content-simulator" class="tab-content hidden space-y-6">
+            <div class="clean-card rounded-3xl p-6 sm:p-8">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <span class="text-xs font-extrabold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">步驟 6 / 7</span>
+                    <h2 class="text-2xl font-black text-slate-900 mt-2">
+                        📈 財務工程實驗室：500 次蒙地卡羅市場模擬
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-1">
+                        真實股市不會每年固定漲 8%，而是有漲有跌！我們用電腦模擬 500 種未來市場好壞情境，幫您算出「就算遇到股災」的真實爬階時間。
+                    </p>
+                </div>
+
+                <!-- Sliders -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 p-5 rounded-2xl bg-slate-50 border border-slate-200 mb-6">
+                    <div>
+                        <div class="flex justify-between text-sm font-bold text-slate-800 mb-1.5">
+                            <span>預期年化報酬率</span>
+                            <span class="text-blue-700"><span id="sim-roi-val">8.0</span>%</span>
+                        </div>
+                        <input type="range" id="sim-roi" min="3" max="15" step="0.5" value="8.0" oninput="updateSimulator()" class="w-full">
+                        <span class="text-xs text-slate-500">全球股債配置約 7%~8.5%</span>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-sm font-bold text-slate-800 mb-1.5">
+                            <span>市場每年波動幅度</span>
+                            <span class="text-rose-700"><span id="sim-vol-val">14.0</span>%</span>
+                        </div>
+                        <input type="range" id="sim-vol" min="4" max="35" step="1" value="14" oninput="updateSimulator()" class="w-full">
+                        <span class="text-xs text-slate-500">指數ETF約14%｜個股>25%</span>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-sm font-bold text-slate-800 mb-1.5">
+                            <span>AI 輔助每月多存金額</span>
+                            <span class="text-amber-700">+<span id="sim-ai-boost-val">3.5</span> 萬/月</span>
+                        </div>
+                        <input type="range" id="sim-ai-boost" min="0" max="30" step="0.5" value="3.5" oninput="updateSimulator()" class="w-full">
+                        <span class="text-xs text-slate-500">本業升遷或副業增收</span>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-sm font-bold text-slate-800 mb-1.5">
+                            <span>模擬未來年數</span>
+                            <span class="text-emerald-700"><span id="sim-years-val">20</span> 年</span>
+                        </div>
+                        <input type="range" id="sim-years" min="5" max="35" step="1" value="20" oninput="updateSimulator()" class="w-full">
+                        <button onclick="updateSimulator()" class="mt-1 text-xs font-bold text-blue-700 hover:underline"><i class="fa-solid fa-dice mr-1"></i>重抽 500 次市場路徑</button>
+                    </div>
+                </div>
+
+                <!-- 4 Quant Metrics in Plain Language -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="p-4 rounded-2xl bg-white border border-slate-200">
+                        <div class="text-xs font-bold text-slate-500">夏普比率 (投資CP值)</div>
+                        <div id="quant-sharpe" class="text-xl font-black text-slate-900 mt-1">0.45</div>
+                        <p id="quant-sharpe-desc" class="text-xs text-slate-600 mt-1">每承受1分風險換來的回報</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-slate-200">
+                        <div class="text-xs font-bold text-slate-500">遇到大股災可能最大縮水</div>
+                        <div id="quant-mdd" class="text-xl font-black text-rose-700 mt-1">-27%</div>
+                        <p id="quant-mdd-amt" class="text-xs text-slate-600 mt-1">帳面可能暫時波動金額</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-slate-200">
+                        <div class="text-xs font-bold text-slate-500">半凱利安全股票比例</div>
+                        <div id="quant-kelly" class="text-xl font-black text-amber-700 mt-1">82%</div>
+                        <p id="quant-kelly-desc" class="text-xs text-slate-600 mt-1">兼顧資產成長與安心睡眠</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-slate-200">
+                        <div class="text-xs font-bold text-slate-500">房貸利差與未來工作價值</div>
+                        <div id="quant-leverage" class="text-xl font-black text-emerald-700 mt-1">利差 +5.8%</div>
+                        <p id="quant-leverage-desc" class="text-xs text-slate-600 mt-1">不用急著提前還低利房貸</p>
+                    </div>
+                </div>
+
+                <!-- 3 Scenarios Comparison -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+                        <span class="text-xs font-extrabold text-rose-800">🌧️ 運氣差情境 (最差10%市場)</span>
+                        <h4 id="sim-card-a-years" class="text-xl font-black text-slate-900 mt-1">-- 年後破階</h4>
+                        <p id="sim-card-a-final" class="text-xs text-slate-700 mt-1">期末資產：-- 萬</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-extrabold text-blue-800">⚖️ 一般正常市場 (維持現狀)</span>
+                            <span id="mc-win-rate-badge" class="text-xs px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold">破階勝率 --%</span>
+                        </div>
+                        <h4 id="sim-card-b-years" class="text-xl font-black text-blue-900 mt-1">-- 年後破階</h4>
+                        <p id="sim-card-b-final" class="text-xs text-slate-700 mt-1">期末資產：-- 萬</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300">
+                        <span class="text-xs font-extrabold text-amber-900">🚀 抓漏止血 + AI 增收加速</span>
+                        <h4 id="sim-card-c-years" class="text-xl font-black text-amber-800 mt-1">-- 年後破階</h4>
+                        <p id="sim-card-c-final" class="text-xs text-slate-800 mt-1">期末資產：-- 萬</p>
+                    </div>
+                </div>
+
+                <!-- Trajectory Line Chart -->
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 h-80 sm:h-96">
+                    <canvas id="trajectoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- PAGE 7: 🤖 步驟七：AI 應用破階層藍圖 (INDEPENDENT AI STRATEGY PAGE)        -->
+        <!-- ========================================================================= -->
+        <div id="tab-content-ai-breakthrough" class="tab-content hidden space-y-6">
+            <div class="clean-card rounded-3xl p-6 sm:p-8">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <span class="text-xs font-extrabold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">步驟 7 / 7</span>
+                    <h2 class="text-2xl font-black text-slate-900 mt-2">
+                        🤖 AI 應用破階層藍圖：擺脫「用時間換錢」的天花板
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-1">
+                        結合內森．巴里（Nathan Barry）《財富創造四階梯》與 AI 工具，幫助您在不離職的前提下打造第二成長引擎。
+                    </p>
+                </div>
+
+                <!-- 4 Leverage Modes Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center text-xs font-bold text-slate-500 mb-1">
+                                <span>創造階梯 L1</span>
+                                <span class="text-rose-700">1倍槓桿</span>
+                            </div>
+                            <h4 class="font-extrabold text-base text-slate-900 mb-1">⏳ 出賣時間換薪水</h4>
+                            <p class="text-xs text-slate-600">按月領固定薪水或按時計酬，受限於每天 24 小時體力上限。</p>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-slate-200 text-xs text-blue-800">
+                            <strong>AI 破局：</strong>用 AI 處理文書與報表，每天省下 2 小時進修高價值技能。
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center text-xs font-bold text-slate-500 mb-1">
+                                <span>創造階梯 L2</span>
+                                <span class="text-amber-700">3~5倍槓桿</span>
+                            </div>
+                            <h4 class="font-extrabold text-base text-slate-900 mb-1">🛠️ 專業專案服務</h4>
+                            <p class="text-xs text-slate-600">接案顧問、專業外包，按「解決問題的成果」計價而非工時。</p>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-slate-200 text-xs text-blue-800">
+                            <strong>AI 破局：</strong>一人配備 AI 繪圖/寫作/程式助手，過去 2 週的案子 2 天完成。
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center text-xs font-bold text-blue-800 mb-1">
+                                <span>創造階梯 L3</span>
+                                <span class="text-emerald-700">10倍槓桿</span>
+                            </div>
+                            <h4 class="font-extrabold text-base text-slate-900 mb-1">📦 產品化標準服務</h4>
+                            <p class="text-xs text-slate-700">將服務做成固定規格、固定月費的套餐（如商家 AI 自動客服導入包）。</p>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-blue-200 text-xs text-blue-900">
+                            <strong>AI 破局：</strong>由自動化流程替客戶執行，穩定邁向財富第 3~4 階。
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center text-xs font-bold text-amber-900 mb-1">
+                                <span>創造階梯 L4</span>
+                                <span class="text-amber-800 font-extrabold">百倍槓桿</span>
+                            </div>
+                            <h4 class="font-extrabold text-base text-slate-900 mb-1">🚀 數位資產與股權</h4>
+                            <p class="text-xs text-slate-700">線上工具、數位教材、自動化自媒體或企業股權。</p>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-amber-200 text-xs text-amber-950">
+                            <strong>AI 破局：</strong>製作一次即可重複銷售，連睡覺時都有被動現金流。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Level-Specific AI Playbook Recommendations -->
+                <div id="ai-tier-playbook" class="bg-slate-50 rounded-2xl p-6 border border-slate-200 mb-6">
+                    <!-- Dynamically generated based on user's current level -->
+                </div>
+
+                <!-- Interactive Gemini AI Strategist Section -->
+                <div class="bg-blue-50/50 rounded-2xl p-6 border-2 border-blue-200 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-black text-xl text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-robot text-blue-700"></i>
+                                AI 破階層私人戰略顧問（量身訂做 90 天行動計畫）
+                            </h3>
+                            <p class="text-sm text-slate-600 mt-0.5">結合您的資產階級、抓漏報告與本業背景，為您規劃具體可執行的下一步</p>
+                        </div>
+                        <button id="btn-generate-ai" onclick="generateAIPlan()" class="px-5 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold shadow-md transition flex items-center gap-2 shrink-0">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> 產生我的專屬破階層計畫
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="text-xs font-bold text-slate-700 block mb-1.5">您的本業工作或專長經驗</label>
+                            <input type="text" id="ai-user-role" value="行銷企劃 / 專案管理" oninput="renderDefaultAIBlueprint()" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-700 block mb-1.5">每週可投入時間</label>
+                            <select id="ai-user-hours" onchange="renderDefaultAIBlueprint()" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900">
+                                <option value="3~5 小時">每週 3~5 小時（輕鬆起步）</option>
+                                <option value="8~12 小時" selected>每週 8~12 小時（穩定投入）</option>
+                                <option value="15 小時以上">每週 15 小時以上（全力衝刺）</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-700 block mb-1.5">最希望達成的目標</label>
+                            <select id="ai-user-goal" onchange="renderDefaultAIBlueprint()" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900">
+                                <option value="打造每月 +3 萬的 AI 產品化服務" selected>打造每月 +3 萬的 AI 副業收入</option>
+                                <option value="用 AI 壓縮工時並跳槽加薪 30%">用 AI 提升工作效率並加薪 30%</option>
+                                <option value="建立自動化自媒體與數位產品被動收入">建立退休後的被動收入與數位資產</option>
+                                <option value="最佳化資產配置與跨階層風險控管">穩健守成、抗通膨與資產配置最佳化</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <input type="text" id="ai-custom-prompt" placeholder="選填：輸入您的具體問題（例如：我已經 55 歲準備退休，該如何安全運用 AI 與配置資產？）" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900">
+                    </div>
+
+                    <div id="ai-response-container" data-custom-generated="false" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-4">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step-by-Step Bottom Pager Bar (Helps Seniors & All Users Navigate Effortlessly) -->
+        <div class="clean-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white">
+            <button id="btn-prev-step" onclick="stepNavigate(-1)" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> 上一頁
+            </button>
+            <div id="pager-status-text" class="text-sm font-extrabold text-slate-700 text-center">
+                目前在：🧭 0. 使用邏輯導覽（共 8 頁）
+            </div>
+            <button id="btn-next-step" onclick="stepNavigate(1)" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
+                下一步：📝 1. 財務盤點 <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white mt-12 py-6 text-center text-xs text-slate-600">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>理論基礎：Nick Maggiulli《財富階梯》&《持續買進》｜Morgan Housel《致富心態》｜Bill Perkins《別把錢留到死》｜主計總處家庭財富統計</p>
+            <p class="font-medium text-slate-500">⚠️ 本工具僅供理財觀念教育與試算模擬，不構成任何具體金融商品建議。</p>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // ============================================================================
+        // 0. PAGE NAVIGATION & FONT SIZE ACCESSIBILITY CONTROLLER
+        // ============================================================================
+        const TAB_ORDER = [
+            { id: 'guide', title: '🧭 0. 使用邏輯導覽' },
+            { id: 'input', title: '📝 1. 財務盤點與小錢法則' },
+            { id: 'ladder', title: '🪜 2. 財富六階梯定位' },
+            { id: 'fire', title: '🔥 3. FIRE 退休與資金順序' },
+            { id: 'leaks', title: '🔍 4. 財務抓漏診斷' },
+            { id: 'psychology', title: '🧠 5. 財務心理學' },
+            { id: 'simulator', title: '📈 6. 財務工程與蒙地卡羅' },
+            { id: 'ai-breakthrough', title: '🤖 7. AI 破階層藍圖' }
+        ];
+        let currentTabIndex = 0;
+
+        function setFontSize(mode) {
+            const sizes = {
+                normal: '16.5px',
+                large: '19px',
+                xlarge: '21.5px'
+            };
+            document.documentElement.style.fontSize = sizes[mode] || '16.5px';
+
+            ['normal', 'large', 'xlarge'].forEach(key => {
+                const btn = document.getElementById(`font-btn-${key}`);
+                if (!btn) return;
+                if (key === mode) {
+                    btn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm border border-slate-300 transition';
+                } else {
+                    btn.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition';
+                }
+            });
+            showToast(`已切換為「${mode === 'xlarge' ? '特大字' : (mode === 'large' ? '大字舒適版' : '標準字體')}」閱讀模式`, 'info');
+        }
+
+        function stepNavigate(direction) {
+            const nextIdx = Math.min(TAB_ORDER.length - 1, Math.max(0, currentTabIndex + direction));
+            switchTab(TAB_ORDER[nextIdx].id);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateBottomPager() {
+            const currentObj = TAB_ORDER[currentTabIndex];
+            const prevBtn = document.getElementById('btn-prev-step');
+            const nextBtn = document.getElementById('btn-next-step');
+            const statusText = document.getElementById('pager-status-text');
+
+            statusText.textContent = `目前在：${currentObj.title}（第 ${currentTabIndex + 1} / ${TAB_ORDER.length} 頁）`;
+
+            if (currentTabIndex === 0) {
+                prevBtn.disabled = true;
+                prevBtn.className = 'w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-100 text-slate-400 text-sm font-bold cursor-not-allowed flex items-center justify-center gap-2';
+                prevBtn.innerHTML = `<i class="fa-solid fa-arrow-left"></i> 已是第一頁`;
+            } else {
+                const prevObj = TAB_ORDER[currentTabIndex - 1];
+                prevBtn.disabled = false;
+                prevBtn.className = 'w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold transition flex items-center justify-center gap-2';
+                prevBtn.innerHTML = `<i class="fa-solid fa-arrow-left"></i> 上一步：${prevObj.title}`;
+            }
+
+            if (currentTabIndex === TAB_ORDER.length - 1) {
+                nextBtn.onclick = () => { switchTab('guide'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+                nextBtn.innerHTML = `回到導覽首頁 <i class="fa-solid fa-rotate-left"></i>`;
+            } else {
+                const nextObj = TAB_ORDER[currentTabIndex + 1];
+                nextBtn.onclick = () => stepNavigate(1);
+                nextBtn.innerHTML = `下一步：${nextObj.title} <i class="fa-solid fa-arrow-right"></i>`;
+            }
+        }
+
+        // ============================================================================
+        // 1. WEALTH LADDER 6 LEVELS DATA DEFINITION (Taiwan TWD localized: 1 USD = 31 TWD)
+        // ============================================================================
+        const WEALTH_LEVELS = [
+            {
+                level: 1,
+                name: "第 1 階：月光生存期",
+                freedom: "生存優先模式 (Paycheck-to-Paycheck)",
+                icon: "fa-life-ring",
+                color: "rose",
+                minTWD: -99999,
+                maxTWD: 31,
+                rangeText: "不到 31 萬台幣 (< $1 萬美元)",
+                rule001Text: "NT$ 0 ~ 30 元",
+                usDist: "約 20%",
+                twNote: "多數剛出社會新鮮人或背負學貸/信貸者",
+                coreFocus: "增加收入、建立緊急預備金、清償高利惡性負債",
+                trap: "誤以為靠「每天省幾十塊記帳」或「本金 5 萬玩當沖」能翻身。第 1 階最大的問題不是花費，而是收入太低且缺乏安全墊，一次意外就會陷入債務螺旋。",
+                strategy: "別花時間研究複雜選股！立刻把所有精力放在「免費或低成本的高變現技能」與增加工時/兼職，先存滿 10～30 萬緊急預備金。",
+                aiBreakthrough: {
+                    title: "Lv.1 → Lv.2 AI 生存破局：零成本技能習得與快速變現",
+                    desc: "不用背負高昂學費，把免費 AI 當作 24 小時私人導師與接案助手，3 個月內打造第一筆副業現金流。",
+                    actions: [
+                        "【AI 技能速成】利用 ChatGPT / Gemini 學習高需求數位技能（如短影音腳本、自動化表單設計、社群圖文產製）。",
+                        "【AI 履歷與面試倍增】用 AI 針對高薪職缺重構履歷與模擬面試，優先將本業月薪從 3.5 萬拉升至 5 萬以上。",
+                        "【微任務快速變現】利用 AI 輔助接案（翻譯潤稿、簡報美化、電商商品圖生成），每月多賺 1～1.5 萬元迅速跨過 31 萬門檻。"
+                    ]
+                }
+            },
+            {
+                level: 2,
+                name: "第 2 階：超市/超商自由",
+                freedom: "買菜與日用品不用看標價 (Grocery Freedom)",
+                icon: "fa-cart-shopping",
+                color: "amber",
+                minTWD: 31,
+                maxTWD: 310,
+                rangeText: "31 萬 ～ 310 萬台幣 ($1 萬～$10 萬美元)",
+                rule001Text: "NT$ 31 ~ 310 元",
+                usDist: "約 20%",
+                twNote: "台灣最低 20% 家庭平均約 77 萬落在此階",
+                coreFocus: "投資大腦與職涯教育、拉高儲蓄率（本金決定一切）",
+                trap: "沉迷研究股市技術分析或高股息配息。當你只有 100 萬本金，多賺 5% 報酬也才 5 萬元，還不如本業加薪或副業多賺 2 萬來得快！",
+                strategy: "這是「投資自己回報率最高」的階段！找出專長與市場高薪需求的交集，拉高每月可存下的絕對金額，並開始定期定額買進指數 ETF。",
+                aiBreakthrough: {
+                    title: "Lv.2 → Lv.3 AI 職涯躍遷：成為「一人抵三人」的高薪人才",
+                    desc: "從第 2 階爬到第 3 階（310 萬），月存 1 萬要 13 年，月存 5 萬只要 5 年！AI 是你拉高本業收入與儲蓄率的最強幫手。",
+                    actions: [
+                        "【工作流 AI 自動化】將本業重複性報表、會議紀錄、企劃初稿交給 AI，省下 50% 時間用來承接高價值專案。",
+                        "【從時間換錢轉向專案計價】開啟下班後的「AI 賦能顧問/接案」，以專案成果收費（單案 2～5 萬）。",
+                        "【1% 篩選法則】淨資產 100 萬時，能帶來 1 萬以上收益或長期加薪的技能證照才值得投入心力。"
+                    ]
+                }
+            },
+            {
+                level: 3,
+                name: "第 3 階：餐廳自由",
+                freedom: "進餐廳點菜不必看價格 (Restaurant Freedom)",
+                icon: "fa-utensils",
+                color: "blue",
+                minTWD: 310,
+                maxTWD: 3100,
+                rangeText: "310 萬 ～ 3,100 萬台幣 ($10 萬～$100 萬美元)",
+                rule001Text: "NT$ 310 ~ 3,100 元",
+                usDist: "約 40%",
+                twNote: "🔥 台灣家庭淨資產中位數 894 萬正位於此階！",
+                coreFocus: "《持續買進》制度化指數投資、嚴防生活方式膨脹與房產鎖死",
+                trap: "台灣最普遍的兩大陷阱：(1) 買了太貴的房子或名車，導致「帳面在第 3 階、現金流卡在第 2 階」；(2) 要從 310 萬爬到 3,100 萬，光靠死薪水月投 5 萬也要 19 年！",
+                strategy: "讓資產正式接手替你工作！維持多元化市值型指數投資（如 VT / VTI / 0050）絕不中斷複利；同時建立「不靠出賣時間」的第二成長引擎。",
+                aiBreakthrough: {
+                    title: "Lv.3 → Lv.4 AI 破階層引擎：打造「產品化服務」與「一人公司」",
+                    desc: "要跨越 3,100 萬大關，單靠薪水儲蓄太慢。運用 AI 建立邊際成本趨近於零的數位資產或標準化副業。",
+                    actions: [
+                        "【產品化服務】將您的行業經驗打包成固定價格、由 AI 輔助交付的標準服務（如每月訂閱制的 AI 行銷/財稅整理包）。",
+                        "【數位知識產品】利用 AI 整理您累積多年的實務經驗，出版線上課程、電子指南或專業模版庫。",
+                        "【活化房產死錢】檢視自住房佔比，避免過早換買超過負荷的豪宅，將現金流導向全球股權複利。"
+                    ]
+                }
+            },
+            {
+                level: 4,
+                name: "第 4 階：旅遊自由",
+                freedom: "隨時出遊、升等商務艙與五星飯店 (Travel Freedom)",
+                icon: "fa-plane-departure",
+                color: "emerald",
+                minTWD: 3100,
+                maxTWD: 31000,
+                rangeText: "3,100 萬 ～ 3.1 億台幣 ($100 萬～$1,000 萬美元)",
+                rule001Text: "NT$ 3,100 ~ 31,000 元",
+                usDist: "約 16% ~ 18%",
+                twNote: "台灣前 20% 富裕家庭平均 (5,133 萬) 落在此階",
+                coreFocus: "資產配置、稅務與退休提領控管；想清楚是否還需要冒險往上爬",
+                trap: "第 4 階有 64% 的家庭 20 年後仍停在第 4 階，因為高薪與分散投資能帶你到 3,100 萬，卻很難帶你到 3.1 億！或者還在像第 2 階一樣為小錢過度焦慮，不懂得享受人生。",
+                strategy: "3,100 萬～1 億的生活已經極度舒適！若選擇守成與退休，重在股債配置與抗通膨；若想破階，則需持有具規模化潛力的事業股權。",
+                aiBreakthrough: {
+                    title: "Lv.4 → Lv.5 AI 資產護城河與智慧家庭辦公室",
+                    desc: "善用 AI 進行跨國資產再平衡、稅務規劃，並用金錢買回健康與陪伴家人的高品質時間。",
+                    actions: [
+                        "【AI 私人財富管理】利用 AI 進行全球股債再平衡、退休安全提領率壓力測試與房產收租管理。",
+                        "【買回時間與健康】善用 0.01% 法則（單次數千元消費免糾結），將家務與瑣事外包，專注於健康養生與家庭回憶。",
+                        "【微型自動化事業】若想再創事業高峰，利用 AI 代理團隊打造精實高毛利的微型企業。"
+                    ]
+                }
+            },
+            {
+                level: 5,
+                name: "第 5 階：房屋/住宅自由",
+                freedom: "想住哪就買哪，房價高低已非考量 (House Freedom)",
+                icon: "fa-building-columns",
+                color: "purple",
+                minTWD: 31000,
+                maxTWD: 310000,
+                rangeText: "3.1 億 ～ 31 億台幣 ($1,000 萬～$1 億美元)",
+                rule001Text: "NT$ 3.1 萬 ~ 31 萬元",
+                usDist: "約 2%",
+                twNote: "台灣高淨值企業主、成功創業者與上市櫃大股東",
+                coreFocus: "保護財富（從集中轉回分散）、家族傳承與人際關係管理",
+                trap: "讓你致富的「高度集中單一事業」，現在反而可能帶來風險！此外，富裕帶來的孤獨感、親友借貸與下一代財商教育成為核心課題。",
+                strategy: "將部分企業股權變現並轉入全球分散的信託、債券與多元資產中，確保家族跨代穩健傳承。",
+                aiBreakthrough: {
+                    title: "Lv.5 AI 企業護城河與家族傳承治理",
+                    desc: "全面導入企業級 AI 轉型保護既有事業毛利，並建立跨代傳承架構。",
+                    actions: [
+                        "【既有企業 AI 轉型】在自家企業部署 AI 供應鏈與自動化研發，強化產業護城河。",
+                        "【家族信託與稅務模擬】結合專業家族辦公室與 AI 稅務法務分析，完成跨代資產保全。"
+                    ]
+                }
+            },
+            {
+                level: 6,
+                name: "第 6 階：影響力自由",
+                freedom: "金錢不再是目的，而是改變世界的工具 (Impact Freedom)",
+                icon: "fa-earth-asia",
+                color: "amber",
+                minTWD: 310000,
+                maxTWD: 9999999,
+                rangeText: "31 億台幣以上 (> $1 億美元)",
+                rule001Text: "NT$ 31 萬元以上 / 次",
+                usDist: "全美約 1.1 萬戶",
+                twNote: "頂尖集團創辦人與慈善家",
+                coreFocus: "社會影響力、公益慈善基金會、跨世代傳承",
+                trap: "失去健康、家庭關係疏離或陷入無止境的數字比較。在山頂上若沒有健康的身心與摯愛親友，風景將毫無意義。",
+                strategy: "運用資本與科技解決醫療、教育與環境課題，建立超越個人生命的制度化影響力。",
+                aiBreakthrough: {
+                    title: "Lv.6 AI 公益與系統性影響力放大",
+                    desc: "以資本結合前沿 AI 科學研究，推動教育平權、精準醫療與社會創新。",
+                    actions: [
+                        "【AI 慈善槓桿】資助開源 AI 教育與偏鄉醫療專案，讓每一分公益資金產生百倍社會回報。"
+                    ]
+                }
+            }
+        ];
+
+        const PERSONAS = {
+            fresh: {
+                name: "🌱 職場新鮮人 (Lv.1)",
+                cash: 8, invest: 10, home: 0, business: 0,
+                mortgage: 0, baddebt: 5,
+                income: 4.2, sideIncome: 0, essentialExp: 2.8, funExp: 1.2,
+                habit: "stock_picking",
+                role: "數位行銷 / 職場新鮮人"
+            },
+            office: {
+                name: "☕ 雙薪小資族 (Lv.2)",
+                cash: 45, invest: 120, home: 0, business: 0,
+                mortgage: 0, baddebt: 0,
+                income: 9.5, sideIncome: 0.5, essentialExp: 5.0, funExp: 2.5,
+                habit: "extreme_frugality",
+                role: "企業資深行政 / 專員"
+            },
+            taiwanMedian: {
+                name: "🏠 台灣中位數有房家庭 (894萬)",
+                cash: 54, invest: 160, home: 1280, business: 0,
+                mortgage: 580, baddebt: 20,
+                income: 8.5, sideIncome: 0.5, essentialExp: 4.8, funExp: 2.2,
+                habit: "index_dca",
+                role: "行銷企劃 / 專案管理"
+            },
+            techLead: {
+                name: "💻 科技業主管 (Lv.3 頂端)",
+                cash: 220, invest: 1450, home: 2400, business: 0,
+                mortgage: 1200, baddebt: 0,
+                income: 24.0, sideIncome: 2.0, essentialExp: 9.5, funExp: 5.5,
+                habit: "overwork",
+                role: "科技業部門主管 / 資深工程師"
+            },
+            affluent: {
+                name: "✈️ 準退休熟齡族 (Lv.4 旅遊自由)",
+                cash: 450, invest: 2800, home: 2600, business: 600,
+                mortgage: 650, baddebt: 0,
+                income: 18.0, sideIncome: 12.0, essentialExp: 8.0, funExp: 6.0,
+                habit: "ai_leverage",
+                role: "資深顧問 / 企業經營者"
+            }
+        };
+
+        const BEHAVIORAL_BIASES = [
+            {
+                id: "disposition",
+                name: "處置效應：賺一點就跑、套牢卻死抱",
+                theorist: "行為金融學經典偏誤",
+                desc: "股票小賺 10% 就急著賣掉入袋為安，遇到下跌 30% 的弱勢股卻捨不得停損「想等解套」，結果賣掉好資產、留住壞資產。",
+                dragPct: 0.8,
+                active: true,
+                remedy: "改用「全市場指數 ETF (如 0050 / VT)」取代自己挑個股，設定每年固定一天再平衡，避免情緒干擾買賣。"
+            },
+            {
+                id: "mental_accounting",
+                name: "心理帳戶：把配息或年終獎金隨手花掉",
+                theorist: "諾貝爾獎得主 Richard Thaler",
+                desc: "覺得「高股息配息、年終獎金」是額外多出來的錢，不自覺拿去買奢侈品或吃大餐，打斷了原本可以錢滾錢的複利效應。",
+                dragPct: 0.6,
+                active: true,
+                remedy: "建立「金錢無差別原則」：將配息設定為自動再投入，收到獎金當天先將 70% 自動轉入投資帳戶。"
+            },
+            {
+                id: "loss_aversion",
+                name: "損失趨避：害怕股市波動而放太多定存",
+                theorist: "諾貝爾獎得主 Kahneman 展望理論",
+                desc: "人類對賠錢的痛苦感是賺錢快樂的 2.5 倍！因為害怕帳面暫時下跌，把大筆資金長期放在 1.5% 定存，結果購買力被通膨慢慢吃掉。",
+                dragPct: 1.1,
+                active: false,
+                remedy: "留足 6 個月緊急預備金後，其餘資金採用「股債搭配（如 70% 指數股票 + 30% 公債）」，既能抗通膨又能降低波動。"
+            },
+            {
+                id: "hedonic_treadmill",
+                name: "比較心態：看別人曬出國名車而跟著衝動消費",
+                theorist: "《致富心態》Morgan Housel",
+                desc: "滑手機看到朋友出國或曬對帳單，心裡產生焦慮感，忍不住跟著報復性消費或追高熱門股票。",
+                dragPct: 0.7,
+                active: false,
+                remedy: "記住《致富心態》名言：「真正的財富，是你沒買的那台名車所留下的自由。」嚴格按照自己的 0.01% 法則消費。"
+            },
+            {
+                id: "anchoring",
+                name: "錨定效應：一直記著過去的買進價或最高點",
+                theorist: "決策心理學",
+                desc: "心裡一直卡在「以前這檔股票才多少錢」或「我買在最高點」，導致無法客觀評估現在該不該調整配置。",
+                dragPct: 0.5,
+                active: false,
+                remedy: "練習「歸零思考」：問自己『如果今天手上全部是現金，我還會買這個標的嗎？』如果不會，就分批換成指數 ETF。"
+            },
+            {
+                id: "hyperbolic_discounting",
+                name: "過度節儉：捨不得花錢體驗人生",
+                theorist: "《別把錢留到死》Bill Perkins",
+                desc: "年輕或身體健康時過度省吃儉用，等到 75 歲以後存了幾千萬，體力卻已經無法負荷長途旅行。",
+                dragPct: 0.4,
+                active: false,
+                remedy: "設立專門的「家庭旅遊與健康體驗基金」，在體力黃金期放心與家人創造美好回憶。"
+            }
+        ];
+
+        let appState = {
+            selectedInspectLevel: 3,
+            nominalLevel: 3,
+            liquidLevel: 2,
+            netWorth: 894,
+            liquidNetWorth: 194,
+            leaks: [],
+            potentialAnnualSavings: 0,
+            behavioralDragPct: 1.4,
+            mcWinProb: 68,
+            sharpeRatio: 0.45
+        };
+
+        let radarChartInstance = null;
+        let trajectoryChartInstance = null;
+
+        // ============================================================================
+        // 2. UI HELPER & TAB SWITCHING
+        // ============================================================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                info: 'bg-blue-900 text-white border-blue-700',
+                success: 'bg-emerald-800 text-white border-emerald-600',
+                warning: 'bg-amber-800 text-white border-amber-600'
+            };
+            toast.className = `px-5 py-3 rounded-2xl border shadow-lg text-sm font-bold flex items-center gap-2.5 transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const targetEl = document.getElementById(`tab-content-${tabId}`);
+            if (targetEl) targetEl.classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn px-3.5 py-2 rounded-xl text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap';
+            });
+            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = 'tab-btn px-3.5 py-2 rounded-xl text-sm font-bold transition-all bg-blue-700 text-white shadow-sm whitespace-nowrap';
+            }
+
+            const idx = TAB_ORDER.findIndex(t => t.id === tabId);
+            if (idx !== -1) {
+                currentTabIndex = idx;
+                updateBottomPager();
+            }
+
+            if (tabId === 'leaks') {
+                setTimeout(() => renderRadarChart(), 50);
+            } else if (tabId === 'simulator') {
+                setTimeout(() => updateSimulator(), 50);
+            } else if (tabId === 'psychology') {
+                renderPsychologyTab();
+            }
+        }
+
+        function syncInput(field, value) {
+            const numVal = parseFloat(value) || 0;
+            const slider = document.getElementById(`slider-${field}`);
+            const numInput = document.getElementById(`num-${field}`);
+            const label = document.getElementById(`val-${field}`);
+
+            if (slider && slider.value != numVal) slider.value = numVal;
+            if (numInput && numInput.value != numVal) numInput.value = numVal;
+            if (label) label.textContent = numVal.toLocaleString();
+
+            updateModel(true);
+        }
+
+        function loadPersona(key) {
+            const p = PERSONAS[key];
+            if (!p) return;
+
+            ['cash', 'invest', 'home', 'business', 'mortgage', 'baddebt'].forEach(field => {
+                const val = p[field];
+                const slider = document.getElementById(`slider-${field}`);
+                const num = document.getElementById(`num-${field}`);
+                const label = document.getElementById(`val-${field}`);
+                if (slider) slider.value = val;
+                if (num) num.value = val;
+                if (label) label.textContent = val.toLocaleString();
+            });
+
+            document.getElementById('num-income').value = p.income;
+            document.getElementById('num-side-income').value = p.sideIncome;
+            document.getElementById('num-essential-exp').value = p.essentialExp;
+            document.getElementById('num-fun-exp').value = p.funExp;
+            document.getElementById('select-focus-habit').value = p.habit;
+            document.getElementById('ai-user-role').value = p.role;
+
+            updateModel(true);
+            showToast(`已套用「${p.name}」範例資料！`, 'success');
+        }
+
+        // ============================================================================
+        // 3. CORE FINANCIAL ENGINE & WEALTH LEVEL DETERMINATION
+        // ============================================================================
+        function getLevelByNetWorth(nwInWan) {
+            if (nwInWan < 31) return 1;
+            if (nwInWan < 310) return 2;
+            if (nwInWan < 3100) return 3;
+            if (nwInWan < 31000) return 4;
+            if (nwInWan < 310000) return 5;
+            return 6;
+        }
+
+        function getTaiwanPercentileText(nwInWan) {
+            if (nwInWan < 31) return "低於台灣後 15% 家庭";
+            if (nwInWan < 77) return "約台灣 PR15 ~ PR20";
+            if (nwInWan < 310) return "約台灣 PR20 ~ PR35";
+            if (nwInWan < 894) return "約台灣 PR35 ~ PR50";
+            if (nwInWan === 894) return "🎯 台灣家庭財富中位數 (PR50)";
+            if (nwInWan < 1638) return "高於中位數 (PR50 ~ PR70)";
+            if (nwInWan < 5133) return "台灣前 25% 富裕家庭 (PR75+)";
+            return "👑 台灣前 10% 富裕層 (PR90+)";
+        }
+
+        function formatWanToReadable(wan) {
+            if (Math.abs(wan) >= 10000) {
+                return `${(wan / 10000).toFixed(2)} 億`;
+            }
+            return `${Math.round(wan).toLocaleString()} 萬`;
+        }
+
+        function updateModel(autoSwitchLevel = false) {
+            const cash = parseFloat(document.getElementById('num-cash').value) || 0;
+            const invest = parseFloat(document.getElementById('num-invest').value) || 0;
+            const home = parseFloat(document.getElementById('num-home').value) || 0;
+            const business = parseFloat(document.getElementById('num-business').value) || 0;
+
+            const mortgage = parseFloat(document.getElementById('num-mortgage').value) || 0;
+            const baddebt = parseFloat(document.getElementById('num-baddebt').value) || 0;
+
+            const income = parseFloat(document.getElementById('num-income').value) || 0;
+            const sideIncome = parseFloat(document.getElementById('num-side-income').value) || 0;
+            const essentialExp = parseFloat(document.getElementById('num-essential-exp').value) || 0;
+            const funExp = parseFloat(document.getElementById('num-fun-exp').value) || 0;
+            const habit = document.getElementById('select-focus-habit').value;
+
+            const totalAssets = cash + invest + home + business;
+            const totalDebt = mortgage + baddebt;
+            const netWorth = totalAssets - totalDebt;
+
+            const homeEquity = Math.max(0, home - mortgage);
+            const liquidNetWorth = netWorth - homeEquity;
+
+            const totalMonthlyIncome = income + sideIncome;
+            const totalMonthlyExp = essentialExp + funExp;
+            const monthlySavings = totalMonthlyIncome - totalMonthlyExp;
+            const savingsRate = totalMonthlyIncome > 0 ? Math.round((monthlySavings / totalMonthlyIncome) * 100) : 0;
+
+            const nominalLevel = getLevelByNetWorth(netWorth);
+            const liquidLevel = getLevelByNetWorth(liquidNetWorth);
+
+            appState.netWorth = netWorth;
+            appState.liquidNetWorth = liquidNetWorth;
+            appState.nominalLevel = nominalLevel;
+            appState.liquidLevel = liquidLevel;
+            if (autoSwitchLevel) {
+                appState.selectedInspectLevel = nominalLevel;
+            }
+
+            document.getElementById('total-assets-label').textContent = `總計 ${formatWanToReadable(totalAssets)}`;
+            document.getElementById('total-debt-label').textContent = `總計 ${formatWanToReadable(totalDebt)}`;
+            const srEl = document.getElementById('savings-rate-label');
+            srEl.textContent = `月結餘 ${monthlySavings.toFixed(1)}萬 (儲蓄率 ${savingsRate}%)`;
+            srEl.className = savingsRate >= 25 ? 'text-emerald-700 font-black text-sm' : (savingsRate >= 10 ? 'text-amber-700 font-black text-sm' : 'text-rose-700 font-black text-sm');
+
+            const levelObj = WEALTH_LEVELS[nominalLevel - 1];
+
+            document.getElementById('kpi-networth').textContent = formatWanToReadable(netWorth);
+            document.getElementById('kpi-level-badge').textContent = `第 ${nominalLevel} 階`;
+            document.getElementById('kpi-freedom-name').textContent = levelObj.name.split('：')[1];
+            document.getElementById('kpi-tw-percentile').textContent = getTaiwanPercentileText(netWorth);
+
+            document.getElementById('kpi-liquid').textContent = formatWanToReadable(liquidNetWorth);
+            document.getElementById('kpi-real-level-badge').textContent = `體感第 ${liquidLevel} 階`;
+
+            const homeRatio = netWorth > 0 ? Math.round((homeEquity / netWorth) * 100) : 0;
+            document.getElementById('kpi-property-ratio').textContent = `房產佔 ${Math.max(0, homeRatio)}%`;
+
+            const gapMsgEl = document.getElementById('kpi-real-gap-msg');
+            if (nominalLevel > liquidLevel) {
+                gapMsgEl.textContent = `⚠️ 房產佔比高：體感落後帳面 ${nominalLevel - liquidLevel} 階`;
+                gapMsgEl.className = 'text-amber-800 font-bold';
+            } else {
+                gapMsgEl.textContent = `✅ 現金流充沛，帳面與體感一致`;
+                gapMsgEl.className = 'text-emerald-800 font-bold';
+            }
+
+            const rule001Nominal = Math.max(0, Math.round(netWorth));
+            const rule001Liquid = Math.max(0, Math.round(liquidNetWorth));
+            document.getElementById('kpi-001-rule').textContent = `NT$ ${rule001Nominal.toLocaleString()}`;
+            document.getElementById('kpi-001-liquid').textContent = `NT$ ${rule001Liquid.toLocaleString()}`;
+
+            if (nominalLevel < 6) {
+                const nextLevelObj = WEALTH_LEVELS[nominalLevel];
+                const currentMin = Math.max(0, levelObj.minTWD);
+                const nextTarget = levelObj.maxTWD;
+                const needed = Math.max(0, nextTarget - netWorth);
+                const progress = Math.min(100, Math.max(2, Math.round(((netWorth - currentMin) / (nextTarget - currentMin)) * 100)));
+
+                document.getElementById('kpi-next-level-name').textContent = nextLevelObj.name;
+                document.getElementById('kpi-progress-pct').textContent = `${progress}%`;
+                document.getElementById('kpi-next-gap').textContent = `還差 ${formatWanToReadable(needed)}`;
+                document.getElementById('kpi-progress-bar').style.width = `${progress}%`;
+            } else {
+                document.getElementById('kpi-next-level-name').textContent = "已達最高第 6 階";
+                document.getElementById('kpi-progress-pct').textContent = `100%`;
+                document.getElementById('kpi-next-gap').textContent = `已登頂影響力自由`;
+                document.getElementById('kpi-progress-bar').style.width = `100%`;
+            }
+
+            evaluatePurchase();
+            renderLadderSteps();
+            renderSelectedLevelDetail(appState.selectedInspectLevel);
+            renderFIREAndFOO({
+                cash, invest, home, business, mortgage, baddebt,
+                income, sideIncome, essentialExp, funExp,
+                netWorth, liquidNetWorth, totalMonthlyIncome, totalMonthlyExp, monthlySavings, savingsRate
+            });
+            renderPsychologyTab();
+            runLeakDetection({
+                cash, invest, home, business, mortgage, baddebt,
+                income, sideIncome, essentialExp, funExp,
+                netWorth, liquidNetWorth, homeEquity, homeRatio,
+                totalMonthlyIncome, totalMonthlyExp, monthlySavings, savingsRate,
+                nominalLevel, liquidLevel, habit
+            });
+            renderAITierPlaybook();
+            renderDefaultAIBlueprint();
+            updateSimulator();
+        }
+
+        // ============================================================================
+        // 4B. CLASSIC FINANCE FRAMEWORKS: FIRE SPECTRUM & FOO ORDER OF OPERATIONS
+        // ============================================================================
+        function renderFIREAndFOO(data) {
+            const age = parseInt(document.getElementById('num-age')?.value) || 35;
+            const retireAge = parseInt(document.getElementById('num-retire-age')?.value) || 60;
+            const yearsToRetire = Math.max(1, retireAge - age);
+
+            const annualExp = data.totalMonthlyExp * 12;
+            const annualEssential = data.essentialExp * 12;
+
+            const leanFireTarget = Math.max(300, Math.round(annualEssential * 25));
+            const regularFireTarget = Math.max(500, Math.round(annualExp * 25));
+            const fatFireTarget = Math.max(1000, Math.round(annualExp * 1.5 * 25));
+
+            const realReturn = 0.05;
+            const coastFireTarget = Math.round(regularFireTarget / Math.pow(1 + realReturn, yearsToRetire));
+
+            const firePct = Math.min(100, Math.max(0, ((data.liquidNetWorth / regularFireTarget) * 100))).toFixed(1);
+            document.getElementById('strip-fire-pct').textContent = `${firePct}% (目標 ${formatWanToReadable(regularFireTarget)})`;
+
+            const coastDiff = coastFireTarget - data.liquidNetWorth;
+            const stripCoastEl = document.getElementById('strip-coast-status');
+            if (coastDiff <= 0) {
+                stripCoastEl.textContent = `✅ 已達成滑行退休！`;
+                stripCoastEl.className = "font-bold text-emerald-700";
+            } else {
+                stripCoastEl.textContent = `尚差 ${formatWanToReadable(coastDiff)}`;
+                stripCoastEl.className = "font-bold text-blue-700";
+            }
+
+            const fireLevels = [
+                {
+                    name: "⛵ Coast FIRE (滑行退休門檻)",
+                    target: coastFireTarget,
+                    desc: `只要在 ${age} 歲存夠這筆流動資金，未來就算不再多存錢，靠每年 5% 複利也能在 ${retireAge} 歲自然長大到退休目標！`
+                },
+                {
+                    name: "🌱 Lean FIRE (基本安心退休)",
+                    target: leanFireTarget,
+                    desc: `25 倍必要生活費 (${annualEssential.toFixed(0)}萬/年)，每年提領 4% 即可保障基本生活無虞。`
+                },
+                {
+                    name: "🔥 Regular FIRE (標準財務自由)",
+                    target: regularFireTarget,
+                    desc: `25 倍目前總支出 (${annualExp.toFixed(0)}萬/年)，維持現有生活品質安心退休。`
+                },
+                {
+                    name: "👑 Fat FIRE (寬裕豐盛退休)",
+                    target: fatFireTarget,
+                    desc: `1.5 倍現有生活品質之 25 倍本金，實現《財富階梯》第 4 階旅遊自由。`
+                }
+            ];
+
+            const fireContainer = document.getElementById('fire-spectrum-container');
+            if (fireContainer) {
+                fireContainer.innerHTML = fireLevels.map(f => {
+                    const pct = Math.min(100, Math.max(0, Math.round((data.liquidNetWorth / f.target) * 100)));
+                    const isDone = data.liquidNetWorth >= f.target;
+                    return `
+                        <div class="p-4 rounded-2xl bg-slate-50 border ${isDone ? 'border-emerald-400 bg-emerald-50/40' : 'border-slate-200'}">
+                            <div class="flex justify-between items-center text-sm mb-1.5">
+                                <span class="font-extrabold ${isDone ? 'text-emerald-800' : 'text-slate-900'}">${f.name}</span>
+                                <span class="font-bold ${isDone ? 'text-emerald-700' : 'text-blue-700'}">${formatWanToReadable(data.liquidNetWorth)} / ${formatWanToReadable(f.target)} (${pct}%)</span>
+                            </div>
+                            <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden mb-2">
+                                <div class="${isDone ? 'bg-emerald-600' : 'bg-blue-600'} h-full rounded-full" style="width: ${pct}%"></div>
+                            </div>
+                            <p class="text-xs text-slate-600">${f.desc}</p>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const emergencyMin = +(data.totalMonthlyExp * 3).toFixed(1);
+            const emergencyFull = +(data.totalMonthlyExp * 6).toFixed(1);
+            const fooSteps = [
+                {
+                    step: 1,
+                    title: "第一步：存滿 3 個月基礎備用金 & 勞退自提節稅",
+                    done: data.cash >= emergencyMin,
+                    detail: data.cash >= emergencyMin ? `已完成（目前現金 ${data.cash} 萬 ≥ ${emergencyMin} 萬）` : `請優先存到 ${emergencyMin} 萬，保護家庭不受突發意外影響`
+                },
+                {
+                    step: 2,
+                    title: "第二步：還清高利貸款（信貸／卡債／高利車貸）",
+                    done: data.baddebt <= 0,
+                    detail: data.baddebt <= 0 ? `已完成（無高利貸款）` : `尚有 ${data.baddebt} 萬高利負債，請最優先還清，等於現賺利息節省`
+                },
+                {
+                    step: 3,
+                    title: "第三步：存滿 6 個月完整緊急預備金",
+                    done: data.cash >= emergencyFull,
+                    detail: data.cash >= emergencyFull ? `已完成（備用金 ${data.cash} 萬非常充裕）` : `建議繼續補齊至 ${emergencyFull} 萬高利活存或定存`
+                },
+                {
+                    step: 4,
+                    title: "第四步：將儲蓄投資率提高到 25% 定期買進指數 ETF",
+                    done: data.savingsRate >= 25,
+                    detail: `目前儲蓄率為 ${data.savingsRate}%（建議拉高至 25% 以上讓資產穩健複利）`
+                },
+                {
+                    step: 5,
+                    title: "第五步：發展 AI 多元收入與享受無罪惡感家庭旅遊",
+                    done: data.sideIncome >= data.income * 0.3 && data.savingsRate >= 25,
+                    detail: `目前副業與被動收入 ${data.sideIncome} 萬/月，可逐步打造多元現金流`
+                }
+            ];
+
+            let activeFound = false;
+            const fooContainer = document.getElementById('foo-steps-container');
+            if (fooContainer) {
+                fooContainer.innerHTML = fooSteps.map(s => {
+                    let isCurrentFocus = false;
+                    if (!s.done && !activeFound) {
+                        isCurrentFocus = true;
+                        activeFound = true;
+                    }
+                    return `
+                        <div class="p-4 rounded-2xl border flex items-start gap-3 text-sm ${
+                            isCurrentFocus
+                                ? 'bg-blue-50 border-2 border-blue-600 text-slate-900 shadow-sm'
+                                : (s.done ? 'bg-slate-50 border-slate-200 text-slate-500' : 'bg-white border-slate-200 text-slate-700')
+                        }">
+                            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-black shrink-0 mt-0.5 ${
+                                s.done ? 'bg-emerald-100 text-emerald-700 border border-emerald-300' : (isCurrentFocus ? 'bg-blue-700 text-white' : 'bg-slate-200 text-slate-700')
+                            }">
+                                ${s.done ? '<i class="fa-solid fa-check"></i>' : s.step}
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center justify-between gap-1">
+                                    <span class="font-extrabold ${s.done ? 'line-through text-slate-500' : 'text-slate-900'}">${s.title}</span>
+                                    ${isCurrentFocus ? '<span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-extrabold">👉 您目前的第一優先</span>' : ''}
+                                </div>
+                                <p class="text-xs ${isCurrentFocus ? 'text-blue-900 font-medium' : 'text-slate-600'} mt-1">${s.detail}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // ============================================================================
+        // 4C. FINANCIAL PSYCHOLOGY & BEHAVIORAL FINANCE ENGINE
+        // ============================================================================
+        function toggleBias(id) {
+            const b = BEHAVIORAL_BIASES.find(x => x.id === id);
+            if (b) {
+                b.active = !b.active;
+                updateModel(false);
+            }
+        }
+
+        function renderPsychologyTab() {
+            const grid = document.getElementById('psych-biases-grid');
+            if (!grid) return;
+
+            let totalDragPct = 0;
+            BEHAVIORAL_BIASES.forEach(b => {
+                if (b.active) totalDragPct += b.dragPct;
+            });
+            appState.behavioralDragPct = +totalDragPct.toFixed(1);
+
+            const investableBase = Math.max(100, appState.liquidNetWorth);
+            const annualPsychLossWan = +((investableBase * (totalDragPct / 100))).toFixed(1);
+
+            const dragStrip = document.getElementById('strip-psych-drag');
+            if (dragStrip) {
+                dragStrip.textContent = totalDragPct > 0 ? `-${totalDragPct}% (-${annualPsychLossWan}萬/年)` : `0% (非常理性)`;
+                dragStrip.className = totalDragPct > 1.5 ? 'font-bold text-rose-700' : 'font-bold text-slate-800';
+            }
+
+            const lossLabel = document.getElementById('psych-annual-loss');
+            if (lossLabel) {
+                lossLabel.textContent = `- ${annualPsychLossWan} 萬 / 年 (-${totalDragPct}% 報酬損耗)`;
+            }
+
+            grid.innerHTML = BEHAVIORAL_BIASES.map(b => `
+                <div onclick="toggleBias('${b.id}')" class="cursor-pointer p-5 rounded-2xl border transition-all ${
+                    b.active
+                        ? 'bg-rose-50/60 border-2 border-rose-400 shadow-sm'
+                        : 'bg-slate-50 border-slate-200 hover:border-blue-300'
+                }">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-lg flex items-center justify-center text-sm ${
+                                b.active ? 'bg-rose-600 text-white' : 'bg-white text-transparent border-2 border-slate-300'
+                            }">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-extrabold text-base text-slate-900">${b.name}</h5>
+                                <span class="text-xs text-slate-500 font-medium">${b.theorist}</span>
+                            </div>
+                        </div>
+                        <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0 ${
+                            b.active ? 'bg-rose-100 text-rose-800 border border-rose-300' : 'bg-slate-200 text-slate-600'
+                        }">
+                            -${b.dragPct}% / 年
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-700 mt-2.5 leading-relaxed">${b.desc}</p>
+                    ${b.active ? `
+                        <div class="mt-3 pt-2.5 border-t border-rose-200 text-xs text-slate-800 flex items-start gap-2 bg-white p-3 rounded-xl">
+                            <i class="fa-solid fa-lightbulb text-amber-600 mt-0.5 text-sm"></i>
+                            <span><strong>改善解方：</strong>${b.remedy}</span>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+
+            const habit = document.getElementById('select-focus-habit')?.value || 'index_dca';
+            const age = parseInt(document.getElementById('num-age')?.value) || 35;
+            const totalIncome = (parseFloat(document.getElementById('num-income')?.value) || 0) + (parseFloat(document.getElementById('num-side-income')?.value) || 0);
+            const funExp = parseFloat(document.getElementById('num-fun-exp')?.value) || 0;
+
+            let archetype = {
+                badge: "穩健警覺型",
+                title: "紀律守成型：有良好的存錢習慣，但別讓自己過度焦慮",
+                desc: "您具備良好的風險意識，但也容易陷入「明明已經在第 3 階，卻還帶著第 1 階的不安全感過日子」。根據《致富心態》，理財最大的成功不是帳面數字最大，而是擁有「對時間的掌控權」與「夜晚安穩入睡的平靜」。",
+                ulysses: "設定每月發薪日「自動轉帳投資」與「固定比例旅遊健康帳戶」，一旦自動扣款完成，剩下的錢請 100% 放心享用，不必有罪惡感。"
+            };
+
+            if (habit === 'stock_picking') {
+                archetype = {
+                    badge: "頻繁交易型",
+                    title: "短線操作型：容易被市場漲跌影響心情與睡眠",
+                    desc: "台灣股市研究資料顯示：散戶買賣頻率越高，扣除手續費與證交稅後，長期平均報酬反而比單純買進大盤指數低 3.8%！把時間花在陪伴家人或提升收入更划算。",
+                    ulysses: "將 85% 資金放進「全球或台灣市值型 ETF 定期定額」，只留 10%~15% 小資金當作看盤興趣，規定自己每季只調整一次。"
+                };
+            } else if (habit === 'extreme_frugality') {
+                archetype = {
+                    badge: "過度節儉型",
+                    title: "守財焦慮型：贏了銀行存摺數字，小心錯過黃金人生體驗",
+                    desc: "《別把錢留到死》提醒我們：健康與陪伴家人的「美好回憶股息」是有期限的。趁體力還好時與家人出遊的快樂，80 歲時有再多錢也買不到。",
+                    ulysses: "啟動「0.01% 無痛花費規則」（單筆 NT$" + Math.round(appState.netWorth) + " 元以下不比價超過 1 分鐘），安心享受當下。"
+                };
+            } else if (funExp > totalIncome * 0.35) {
+                archetype = {
+                    badge: "犒賞消費型",
+                    title: "壓力補償型：容易因為工作辛苦而衝動消費",
+                    desc: "高壓工作常讓人想透過買東西或吃大餐來紓壓，結果收入雖然高，卻很難累積出 10 倍跨度的資產。",
+                    ulysses: "採用「先存後花法」：加薪或領獎金時先切出 50% 自動買進 ETF，非必要購物先放購物車冷靜 3 天再決定。"
+                };
+            }
+
+            document.getElementById('psych-archetype-badge').textContent = archetype.badge;
+            document.getElementById('psych-archetype-title').textContent = archetype.title;
+            document.getElementById('psych-archetype-desc').textContent = archetype.desc;
+            document.getElementById('psych-ulysses-prescription').textContent = archetype.ulysses;
+
+            const healthyYearsLeft = Math.max(5, 75 - age);
+            const recommendedMemoryFund = Math.round(Math.max(0.5, totalIncome * 0.12) * 10000);
+            document.getElementById('dwz-healthy-years').textContent = `約 ${healthyYearsLeft} 年黃金期`;
+            document.getElementById('dwz-memory-fund').textContent = `NT$ ${recommendedMemoryFund.toLocaleString()} / 月`;
+            document.getElementById('dwz-desc').textContent = `您今年 ${age} 歲，距離 75 歲還有約 ${healthyYearsLeft} 個活動自如的黃金年華。除了累積資產，建議每月撥出 NT$${recommendedMemoryFund.toLocaleString()} 專款用在「健康檢查、運動養生與陪伴家人旅行」，這才是真正的富足人生。`;
+        }
+
+        // ============================================================================
+        // 4. 0.01% RULE SPENDING EVALUATOR
+        // ============================================================================
+        function evaluatePurchase() {
+            const itemName = document.getElementById('test-item-name').value || '這筆消費';
+            const price = parseFloat(document.getElementById('test-item-price').value) || 0;
+            const thresholdNominal = Math.max(0, Math.round(appState.netWorth));
+            const thresholdLiquid = Math.max(0, Math.round(appState.liquidNetWorth));
+            const box = document.getElementById('purchase-verdict-box');
+
+            const requiredNetWorthWan = price;
+
+            if (price <= thresholdLiquid) {
+                box.innerHTML = `
+                    <div class="flex items-center justify-between text-emerald-800 font-black text-base">
+                        <span>✅ 完全無痛小錢（低於流動門檻 $${thresholdLiquid.toLocaleString()}）</span>
+                        <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100">放心買！</span>
+                    </div>
+                    <p class="text-slate-700">「${itemName} ($${price.toLocaleString()})」佔您可動用淨資產不到萬分之一，完全不會影響財富累積，請放心享用！</p>
+                `;
+            } else if (price <= thresholdNominal) {
+                box.innerHTML = `
+                    <div class="flex items-center justify-between text-amber-800 font-black text-base">
+                        <span>⚠️ 總資產達標、但高於流動現金門檻 ($${thresholdLiquid.toLocaleString()})</span>
+                        <span class="px-2.5 py-0.5 rounded-lg bg-amber-100">偶爾犒賞</span>
+                    </div>
+                    <p class="text-slate-700">符合您總淨資產的 0.01% ($${thresholdNominal.toLocaleString()})，但因您的資產多數在自住房產，建議留在節日或紀念日享用。</p>
+                `;
+            } else {
+                const multiple = thresholdNominal > 0 ? (price / thresholdNominal).toFixed(1) : '∞';
+                box.innerHTML = `
+                    <div class="flex items-center justify-between text-rose-800 font-black text-base">
+                        <span>🚨 超出無痛門檻 ${multiple} 倍！</span>
+                        <span class="px-2.5 py-0.5 rounded-lg bg-rose-100">建議三思</span>
+                    </div>
+                    <p class="text-slate-700">要讓 $${price.toLocaleString()} 成為「不看標價的小錢」，需要 <strong class="text-slate-900">${formatWanToReadable(requiredNetWorthWan)}</strong> 淨資產。建議先放購物車冷靜 3 天。</p>
+                `;
+            }
+        }
+
+        // ============================================================================
+        // 5. RENDER 6-STEP INTERACTIVE LADDER & DETAIL PANEL
+        // ============================================================================
+        function selectInspectLevel(lvl) {
+            appState.selectedInspectLevel = lvl;
+            renderLadderSteps();
+            renderSelectedLevelDetail(lvl);
+        }
+
+        function renderLadderSteps() {
+            const container = document.getElementById('ladder-steps-container');
+            const reversed = [...WEALTH_LEVELS].reverse();
+
+            container.innerHTML = reversed.map(item => {
+                const isNominal = item.level === appState.nominalLevel;
+                const isLiquid = item.level === appState.liquidLevel;
+                const isSelected = item.level === appState.selectedInspectLevel;
+
+                const widthClass = {
+                    6: 'sm:w-[72%] sm:ml-auto',
+                    5: 'sm:w-[77%] sm:ml-auto',
+                    4: 'sm:w-[82%] sm:ml-auto',
+                    3: 'sm:w-[88%] sm:ml-auto',
+                    2: 'sm:w-[94%] sm:ml-auto',
+                    1: 'sm:w-full'
+                }[item.level];
+
+                let borderStyle = isSelected
+                    ? 'clean-card-active'
+                    : 'bg-slate-50 border-slate-200 hover:bg-white';
+
+                let badges = '';
+                if (isNominal) {
+                    badges += `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-700 text-white shadow-sm"><i class="fa-solid fa-location-dot mr-1"></i>目前帳面位置</span>`;
+                }
+                if (isLiquid && isLiquid !== isNominal) {
+                    badges += `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300"><i class="fa-solid fa-droplet mr-1"></i>體感現金流位置</span>`;
+                } else if (isLiquid && isLiquid === isNominal) {
+                    badges += `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">帳面與體感同步</span>`;
+                }
+
+                return `
+                    <div onclick="selectInspectLevel(${item.level})" class="ladder-step cursor-pointer rounded-2xl p-4 sm:p-5 border ${borderStyle} ${widthClass}">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl ${isSelected ? 'bg-blue-700 text-white' : 'bg-white border border-slate-300 text-blue-700'} flex items-center justify-center font-black text-base shrink-0">
+                                    L${item.level}
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h4 class="font-extrabold text-base sm:text-lg text-slate-900">${item.name}</h4>
+                                        ${badges}
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5">${item.rangeText} ｜ 0.01% 無痛小錢：<span class="text-amber-800 font-bold">${item.rule001Text}</span></p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between sm:justify-end gap-2 text-xs font-medium text-slate-600">
+                                <span class="hidden md:inline-block bg-white px-3 py-1 rounded-xl border border-slate-200">${item.twNote}</span>
+                                <i class="fa-solid fa-chevron-right ${isSelected ? 'text-blue-700 translate-x-0.5' : 'text-slate-400'}"></i>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSelectedLevelDetail(lvl) {
+            const item = WEALTH_LEVELS[lvl - 1];
+            const panel = document.getElementById('level-detail-panel');
+
+            panel.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-blue-200">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-700 flex items-center justify-center text-white text-xl">
+                            <i class="fa-solid ${item.icon}"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">您點選的階層詳細指南</span>
+                                <span class="text-xs text-slate-600 font-medium">家庭分佈佔比 ${item.usDist}</span>
+                            </div>
+                            <h3 class="text-xl font-black text-slate-900">${item.name} — ${item.freedom}</h3>
+                        </div>
+                    </div>
+                    <div class="text-left sm:text-right bg-white px-4 py-2 rounded-xl border border-blue-200">
+                        <span class="text-xs text-slate-600 block font-medium">單次無負擔消費 (0.01% 規則)</span>
+                        <span class="text-base font-black text-amber-800">${item.rule001Text}</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-5">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-sm font-extrabold text-emerald-800 mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-bullseye"></i> 這一階最該做的事
+                        </div>
+                        <p class="text-sm text-slate-900 font-bold mb-1.5">${item.coreFocus}</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">${item.strategy}</p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-rose-200 shadow-sm">
+                        <div class="text-sm font-extrabold text-rose-800 mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-triangle-exclamation"></i> 最常犯的「卡關錯誤」
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">${item.trap}</p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-blue-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="text-sm font-extrabold text-blue-800 mb-2 flex items-center gap-1.5">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> AI 破階層加速方法
+                            </div>
+                            <p class="text-sm text-slate-900 font-bold mb-1.5">${item.aiBreakthrough.title}</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">${item.aiBreakthrough.desc}</p>
+                        </div>
+                        <button onclick="switchTab('ai-breakthrough')" class="mt-3 text-sm font-extrabold text-blue-700 hover:text-blue-900 flex items-center gap-1">
+                            前往第 7 步查看完整 AI 計畫 <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============================================================================
+        // 6. FINANCIAL LEAK DETECTOR ENGINE
+        // ============================================================================
+        function runLeakDetection(data) {
+            const leaks = [];
+            let annualSavedWan = 0;
+
+            if (data.baddebt > 0) {
+                const estInterest = +(data.baddebt * 0.08).toFixed(1);
+                annualSavedWan += estInterest;
+                leaks.push({
+                    severity: "high",
+                    badge: "第一優先止血",
+                    title: `【高利負債漏水】目前有 ${data.baddebt} 萬信貸/車貸/卡債`,
+                    desc: `高利負債會嚴重吃掉您的投資成果。以平均利率 8% 計算，每年白白付出約 ${estInterest} 萬元利息。`,
+                    action: `請最優先還清這 ${data.baddebt} 萬元，相當於直接賺到 8% 以上的相對明確的利息節省！`,
+                    impactText: `每年省下利息 +${estInterest} 萬`
+                });
+            }
+
+            if (data.nominalLevel > data.liquidLevel || data.homeRatio > 65) {
+                const lockedEquity = data.homeEquity;
+                const opportunityCost = +(lockedEquity * 0.04).toFixed(1);
+                annualSavedWan += +(opportunityCost * 0.3).toFixed(1);
+                leaks.push({
+                    severity: "high",
+                    badge: "資產結構提醒",
+                    title: `【房產鎖死現金流】自住房佔總淨值達 ${data.homeRatio}%（帳面第 ${data.nominalLevel} 階 vs 體感第 ${data.liquidLevel} 階）`,
+                    desc: `台灣家庭最常見現象！您有 ${lockedEquity} 萬價值鎖在自住房裡，日常可動用的投資本金僅 ${data.liquidNetWorth} 萬，所以體感沒想像中寬裕。`,
+                    action: `現階段不用急著提前還低利房貸或換更大房子，請把每月結餘優先放進「隨時可動用的全球指數 ETF」來拉高現金流。`,
+                    impactText: `每年增加複利 +${(opportunityCost * 0.3).toFixed(1)} 萬`
+                });
+            }
+
+            const recommendedMaxFunWan = Math.max(0.8, +(data.liquidNetWorth * 0.004 + data.totalMonthlyIncome * 0.15).toFixed(1));
+            if (data.funExp > recommendedMaxFunWan) {
+                const excessMonthly = +(data.funExp - recommendedMaxFunWan).toFixed(1);
+                const excessAnnual = +(excessMonthly * 12).toFixed(1);
+                annualSavedWan += excessAnnual;
+                leaks.push({
+                    severity: "medium",
+                    badge: "消費超前提醒",
+                    title: `【越級消費】每月非必要娛樂支出 ${data.funExp} 萬，稍微超過目前流動資產比例`,
+                    desc: `《財富階梯》提醒：「請依照您的流動淨資產（${data.liquidNetWorth} 萬）過生活，而非只看月收入花錢。」`,
+                    action: `善用「0.01% 法則」，每月稍微調降 ${excessMonthly} 萬非必要花費轉入定期定額投資。`,
+                    impactText: `每年多存 +${excessAnnual} 萬`
+                });
+            }
+
+            if (data.liquidLevel <= 2 && data.habit === 'stock_picking') {
+                const boostPotential = +(data.income * 12 * 0.2).toFixed(1);
+                annualSavedWan += boostPotential;
+                leaks.push({
+                    severity: "high",
+                    badge: "力氣用錯地方",
+                    title: `【策略錯位】在體感第 ${data.liquidLevel} 階，卻花太多時間研究選股與短線看盤`,
+                    desc: `當本金還不大時，就算多賺 10% 報酬也無法讓生活跳一階。把看盤的時間拿去提升本業或用 AI 接案，存錢速度快 5 倍以上！`,
+                    action: `投資改為每月自動扣款指數 ETF（只花 5 分鐘），把時間拿去強化工作技能與開源。`,
+                    impactText: `潛在增收 +${boostPotential} 萬/年`
+                });
+            } else if (data.liquidLevel >= 3 && data.habit === 'extreme_frugality') {
+                const timeValue = +(data.totalMonthlyIncome * 12 * 0.15).toFixed(1);
+                annualSavedWan += timeValue;
+                leaks.push({
+                    severity: "medium",
+                    badge: "時間價值提醒",
+                    title: `【過度省小錢】已達第 ${data.liquidLevel} 階，不需再為幾十塊小錢耗費時間比價`,
+                    desc: `您的 0.01% 無痛消費門檻已達 NT$${Math.round(data.netWorth)} 元。這階段真正影響財富的是「資產配置」與「健康時間」。`,
+                    action: `小錢放心花，把精力放在長期股債配置與享受家庭健康生活。`,
+                    impactText: `時間價值 +${timeValue} 萬/年`
+                });
+            } else if (data.habit === 'overwork') {
+                const aiBoost = +(data.income * 12 * 0.18).toFixed(1);
+                annualSavedWan += aiBoost;
+                leaks.push({
+                    severity: "medium",
+                    badge: "健康與時間警訊",
+                    title: `【完全靠加班換錢】缺乏「不靠體力時間」的第二收入來源`,
+                    desc: `單靠加班領死薪水，一旦體力下滑或休息，收入就會中斷。`,
+                    action: `運用 AI 工具減輕日常工作負擔，逐步建立被動股息或標準化副業。`,
+                    impactText: `潛在多元增收 +${aiBoost} 萬/年`
+                });
+            }
+
+            const sixMonthsExp = +(data.totalMonthlyExp * 6).toFixed(1);
+            if (data.cash < data.totalMonthlyExp * 3) {
+                leaks.push({
+                    severity: "high",
+                    badge: "安全墊不足",
+                    title: `【緊急預備金偏低】目前現金 ${data.cash} 萬，低於 3 個月基本開銷 (${(data.totalMonthlyExp * 3).toFixed(1)} 萬)`,
+                    desc: `若遇到家庭急用或股市回檔，現金不足會讓人被迫在低點賣股票。`,
+                    action: `請先暫緩新增投資，把活存/定存備用金補滿至 ${sixMonthsExp} 萬（6 個月生活費）。`,
+                    impactText: `保障家庭財務安全`
+                });
+            } else if (data.cash > sixMonthsExp + 50 && data.liquidLevel >= 2) {
+                const idleCash = +(data.cash - sixMonthsExp).toFixed(1);
+                const missedReturn = +(idleCash * 0.055).toFixed(1);
+                annualSavedWan += missedReturn;
+                leaks.push({
+                    severity: "low",
+                    badge: "抗通膨提醒",
+                    title: `【閒置現金過多】扣除半年備用金 (${sixMonthsExp} 萬) 後，還有 ${idleCash} 萬現金放在低利帳戶`,
+                    desc: `過多現金長期放銀行，購買力會被每年 2%~3% 的物價通膨慢慢侵蝕。`,
+                    action: `保留半年備用金即可，多出來的 ${idleCash} 萬可分批買進穩健的全球股債 ETF。`,
+                    impactText: `每年抗通膨增值 +${missedReturn} 萬`
+                });
+            }
+
+            if (leaks.length === 0) {
+                annualSavedWan = 15.0;
+                leaks.push({
+                    severity: "low",
+                    badge: "體質極佳",
+                    title: `【財務體質非常健康】您的收支、備用金與資產結構都維持在最佳狀態！`,
+                    desc: `您沒有高利負債，且流動資產充足。接下來只需要讓時間與複利替您工作。`,
+                    action: `持續保持定期定額，並參考第 5 步與第 7 步，善用 AI 與記憶股息享受富足人生。`,
+                    impactText: `穩健增值 +15.0 萬/年`
+                });
+            }
+
+            appState.leaks = leaks;
+            appState.potentialAnnualSavings = +annualSavedWan.toFixed(1);
+
+            document.getElementById('leak-badge').textContent = leaks.length;
+            document.getElementById('leak-annual-saved').textContent = `+ ${appState.potentialAnnualSavings} 萬 / 年`;
+
+            const scoreSavings = Math.min(100, Math.max(15, data.savingsRate * 2.5));
+            const scoreLiquidity = Math.min(100, Math.max(20, 100 - Math.max(0, data.homeRatio - 35)));
+            const scoreDebt = data.baddebt > 0 ? Math.max(20, 75 - data.baddebt * 2) : (data.mortgage > data.home * 0.75 ? 65 : 95);
+            const scoreSpending = data.funExp <= recommendedMaxFunWan ? 92 : Math.max(30, 90 - (data.funExp - recommendedMaxFunWan) * 15);
+            const scoreLeverage = data.sideIncome > 0 ? Math.min(98, 60 + (data.sideIncome / Math.max(1, data.income)) * 80) : (data.habit === 'ai_leverage' ? 80 : 45);
+
+            const avgScore = Math.round((scoreSavings + scoreLiquidity + scoreDebt + scoreSpending + scoreLeverage) / 5);
+            const scoreBadge = document.getElementById('health-score-badge');
+            scoreBadge.textContent = `${avgScore} / 100 分`;
+            scoreBadge.className = avgScore >= 80
+                ? 'px-3.5 py-1 rounded-full text-sm font-black bg-emerald-100 text-emerald-800 border border-emerald-300'
+                : (avgScore >= 60 ? 'px-3.5 py-1 rounded-full text-sm font-black bg-amber-100 text-amber-800 border border-amber-300' : 'px-3.5 py-1 rounded-full text-sm font-black bg-rose-100 text-rose-800 border border-rose-300');
+
+            document.getElementById('leak-headline').textContent = data.nominalLevel !== data.liquidLevel
+                ? `診斷結果：帳面位於「第 ${data.nominalLevel} 階」，但日常可動用現金流處於「第 ${data.liquidLevel} 階」`
+                : `診斷結果：穩居「第 ${data.nominalLevel} 階」，共發現 ${leaks.length} 項財務最佳化建議`;
+
+            document.getElementById('leak-summary-text').innerHTML = `
+                您目前每月家庭總收入 <strong>${data.totalMonthlyIncome.toFixed(1)} 萬</strong>、每月可存下 <strong>${data.monthlySavings.toFixed(1)} 萬（儲蓄率 ${data.savingsRate}%）</strong>。
+                只要依照下方建議調整財務破口，每年預計可多累積約 <strong class="text-emerald-700">${appState.potentialAnnualSavings} 萬元</strong> 的財富動能！
+            `;
+
+            const container = document.getElementById('leaks-cards-container');
+            container.innerHTML = leaks.map(lk => {
+                const colorMap = {
+                    high: 'border-rose-300 bg-rose-50/60',
+                    medium: 'border-amber-300 bg-amber-50/60',
+                    low: 'border-emerald-300 bg-emerald-50/60'
+                };
+                const badgeMap = {
+                    high: 'bg-rose-700 text-white',
+                    medium: 'bg-amber-700 text-white',
+                    low: 'bg-emerald-700 text-white'
+                };
+                return `
+                    <div class="p-5 rounded-2xl border ${colorMap[lk.severity]} flex flex-col sm:flex-row justify-between gap-4">
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${badgeMap[lk.severity]}">${lk.badge}</span>
+                                <h4 class="font-extrabold text-base text-slate-900">${lk.title}</h4>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">${lk.desc}</p>
+                            <div class="pt-1 text-sm text-blue-900 flex items-start gap-2 bg-white/80 p-3 rounded-xl border border-slate-200/80">
+                                <i class="fa-solid fa-circle-check mt-1 text-blue-700"></i>
+                                <span><strong>具體改善做法：</strong>${lk.action}</span>
+                            </div>
+                        </div>
+                        <div class="sm:text-right shrink-0 flex sm:flex-col justify-between items-center sm:items-end border-t sm:border-t-0 border-slate-200 pt-3 sm:pt-0">
+                            <span class="text-xs font-bold text-slate-500">預估每年效益</span>
+                            <span class="text-base font-black text-emerald-700">${lk.impactText}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            appState.radarScores = [scoreSavings, scoreLiquidity, scoreDebt, scoreSpending, scoreLeverage];
+            if (!document.getElementById('tab-content-leaks').classList.contains('hidden')) {
+                renderRadarChart();
+            }
+        }
+
+        function renderRadarChart() {
+            const ctx = document.getElementById('healthRadarChart');
+            if (!ctx) return;
+            const scores = appState.radarScores || [70, 60, 80, 75, 50];
+
+            if (radarChartInstance) {
+                radarChartInstance.data.datasets[0].data = scores;
+                radarChartInstance.update();
+                return;
+            }
+
+            radarChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['儲蓄能力', '現金流靈活度', '負債健康度', '消費紀律', '多元收入槓桿'],
+                    datasets: [{
+                        label: '您的財務體質',
+                        data: scores,
+                        backgroundColor: 'rgba(37, 99, 235, 0.18)',
+                        borderColor: '#1D4ED8',
+                        pointBackgroundColor: '#D97706',
+                        pointBorderColor: '#fff',
+                        borderWidth: 2.5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 100,
+                            ticks: { display: false, stepSize: 25 },
+                            grid: { color: 'rgba(15, 23, 42, 0.12)' },
+                            angleLines: { color: 'rgba(15, 23, 42, 0.12)' },
+                            pointLabels: {
+                                color: '#1E293B',
+                                font: { size: 13, family: "'Noto Sans TC', sans-serif", weight: '700' }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        // ============================================================================
+        // 7. AI BREAKTHROUGH ENGINE
+        // ============================================================================
+        function renderAITierPlaybook() {
+            const lvl = appState.liquidLevel;
+            const item = WEALTH_LEVELS[lvl - 1];
+            const container = document.getElementById('ai-tier-playbook');
+
+            container.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+                    <div>
+                        <span class="text-xs font-extrabold text-amber-800 uppercase tracking-wider">
+                            <i class="fa-solid fa-star mr-1"></i>針對您目前體感階層（第 ${lvl} 階）的推薦行動
+                        </span>
+                        <h4 class="text-lg font-black text-slate-900 mt-0.5">${item.aiBreakthrough.title}</h4>
+                    </div>
+                    <span class="text-xs font-bold bg-blue-100 text-blue-800 px-3 py-1.5 rounded-xl">
+                        1% 值得投入門檻：<strong>${Math.max(0.5, +(appState.netWorth * 0.01).toFixed(1))} 萬元以上機會</strong>
+                    </span>
+                </div>
+                <p class="text-sm text-slate-700 mb-4">${item.aiBreakthrough.desc}</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    ${item.aiBreakthrough.actions.map((act, idx) => `
+                        <div class="p-4 rounded-xl bg-white border border-slate-200 text-sm text-slate-800 leading-relaxed flex items-start gap-2.5 shadow-sm">
+                            <span class="w-6 h-6 rounded-full bg-blue-700 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">${idx + 1}</span>
+                            <span>${act}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderDefaultAIBlueprint() {
+            const role = document.getElementById('ai-user-role')?.value || '專業工作者';
+            const hours = document.getElementById('ai-user-hours')?.value || '8~12 小時';
+            const goal = document.getElementById('ai-user-goal')?.value || '打造多元收入';
+            const container = document.getElementById('ai-response-container');
+            if (!container || container.dataset.customGenerated === 'true') return;
+
+            const nextLevel = Math.min(6, appState.nominalLevel + 1);
+            const nextLevelName = WEALTH_LEVELS[nextLevel - 1].name;
+            const topLeakTitle = appState.leaks[0]?.title || '資產結構最佳化';
+
+            container.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between border-b border-slate-200 pb-3 gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-emerald-600"></span>
+                        <span class="font-extrabold text-base text-slate-900">90 天破階層行動藍圖：從「第 ${appState.nominalLevel} 階 (體感 L${appState.liquidLevel})」邁向「${nextLevelName}」</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1 rounded-lg">專長背景：${role}</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h5 class="font-extrabold text-amber-800 text-sm mb-2">📅 第 1~30 天：財務止血與減輕負擔</h5>
+                        <ul class="space-y-2 text-sm text-slate-700 list-disc pl-4">
+                            <li><strong>優先抓漏：</strong>針對「${topLeakTitle}」調整收支，預計每年可多存 <strong>${appState.potentialAnnualSavings} 萬</strong>。</li>
+                            <li><strong>省下工作時間：</strong>將「${role}」日常重複性的文書整理交給 AI 助手，每週空出 ${hours}。</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h5 class="font-extrabold text-blue-800 text-sm mb-2">🚀 第 31~60 天：打造標準化副業/服務</h5>
+                        <ul class="space-y-2 text-sm text-slate-700 list-disc pl-4">
+                            <li><strong>經驗變現：</strong>將您的「${role}」實務經驗整理成<strong>標準化顧問包或數位教材</strong>。</li>
+                            <li><strong>1% 門檻原則：</strong>專注於能帶來至少 <strong>${Math.max(1, +(appState.netWorth * 0.01).toFixed(1))} 萬元</strong> 價值的專案。</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h5 class="font-extrabold text-emerald-800 text-sm mb-2">📈 第 61~90 天：啟動自動複利飛輪</h5>
+                        <ul class="space-y-2 text-sm text-slate-700 list-disc pl-4">
+                            <li><strong>達成目標：</strong>推進「${goal}」，並設定每月自動扣款買進全球或台灣市值型指數 ETF。</li>
+                            <li><strong>安心享受生活：</strong>單筆 NT$${Math.round(appState.netWorth).toLocaleString()} 以下花費免糾結，保持身心平衡。</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="text-xs font-bold text-blue-700 pt-1">💡 提示：您可以在上方輸入框填寫您的具體問題，再點擊「產生我的專屬破階層計畫」獲取客製化解答！</p>
+            `;
+        }
+
+        async function fetchGeminiWithBackoff(payload, maxRetries = 3) {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            let delay = 1000;
+
+            for (let attempt = 0; attempt < maxRetries; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    return await response.json();
+                } catch (err) {
+                    if (attempt === maxRetries - 1) throw err;
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        async function generateAIPlan() {
+            const btn = document.getElementById('btn-generate-ai');
+            const container = document.getElementById('ai-response-container');
+            const role = document.getElementById('ai-user-role').value || '上班族';
+            const hours = document.getElementById('ai-user-hours').value;
+            const goal = document.getElementById('ai-user-goal').value;
+            const customQ = document.getElementById('ai-custom-prompt').value;
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> AI 顧問正在為您規劃...`;
+            container.dataset.customGenerated = 'true';
+            container.innerHTML = `
+                <div class="py-8 text-center space-y-3">
+                    <i class="fa-solid fa-wand-magic-sparkles text-3xl text-blue-600 animate-bounce"></i>
+                    <p class="text-base font-bold text-slate-900">正在結合《財富階梯》與您的財務資料進行客製化分析...</p>
+                    <p class="text-sm text-slate-600">分析淨資產 ${appState.netWorth} 萬 (帳面第 ${appState.nominalLevel} 階 / 體感第 ${appState.liquidLevel} 階)</p>
+                </div>
+            `;
+
+            const leakSummary = appState.leaks.map(l => l.title).join('、');
+            const activeBiases = BEHAVIORAL_BIASES.filter(b => b.active).map(b => b.name).join('、') || '無明顯偏誤';
+            const systemPrompt = `你是一位親切、專業且善於用白話文解釋的台灣全維度財務顧問，精通尼克．馬朱利《財富階梯》、Morgan Housel《致富心態》、《別把錢留到死》與 AI 時代副業/資產配置。
+請用繁體中文（台灣習慣用語，語氣溫暖清晰，適合各年齡層與長輩閱讀），針對使用者的真實財務資料給出具體、好懂且能馬上執行的建議。
+請以結構化 JSON 格式回傳，包含：
+- diagnosis (字串：溫和且精準點出使用者目前的財務階梯位置與最需要注意的盲點)
+- leakFix (字串：針對財務漏洞與心理偏誤的具體改善做法與金額建議)
+- aiLeverageModel (字串：結合其工作經驗，給出一個簡單可行的 AI 增收或資產管理方案)
+- roadmap (陣列，3個元素，分別有 phase, title, action 三個欄位，代表第1個月、第2個月、第3個月的行動)
+- goldenRule (字串：給該使用者的一句溫暖理財格言)`;
+
+            const userQuery = `使用者財務資料：
+- 總淨資產：${appState.netWorth} 萬台幣（財富階梯第 ${appState.nominalLevel} 階）
+- 扣除自住房後的流動可投資淨資產：${appState.liquidNetWorth} 萬台幣（體感第 ${appState.liquidLevel} 階）
+- 0.01% 無痛消費門檻：NT$ ${Math.round(appState.netWorth)} 元
+- 財務抓漏發現：${leakSummary}（預計改善可年省 ${appState.potentialAnnualSavings} 萬）
+- 財務心理學勾選項目：${activeBiases}
+- 專長背景：${role}
+- 每週可投入時數：${hours}
+- 目標：${goal}
+- 使用者提問：${customQ || '請給我清晰好懂的跨階層理財與生活建議'}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            diagnosis: { type: "STRING" },
+                            leakFix: { type: "STRING" },
+                            aiLeverageModel: { type: "STRING" },
+                            roadmap: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        phase: { type: "STRING" },
+                                        title: { type: "STRING" },
+                                        action: { type: "STRING" }
+                                    },
+                                    propertyOrdering: ["phase", "title", "action"]
+                                }
+                            },
+                            goldenRule: { type: "STRING" }
+                        },
+                        propertyOrdering: ["diagnosis", "leakFix", "aiLeverageModel", "roadmap", "goldenRule"]
+                    }
+                }
+            };
+
+            try {
+                const res = await fetchGeminiWithBackoff(payload);
+                const rawJson = res?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!rawJson) throw new Error("Empty response");
+                const parsed = JSON.parse(rawJson);
+
+                container.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200">
+                            <h5 class="text-xs font-extrabold text-blue-800 uppercase mb-1"><i class="fa-solid fa-stethoscope mr-1"></i>一、整體財務定位診斷</h5>
+                            <p class="text-sm sm:text-base text-slate-900 leading-relaxed font-medium">${parsed.diagnosis}</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+                                <h5 class="text-xs font-extrabold text-rose-800 mb-1"><i class="fa-solid fa-faucet-drip mr-1"></i>二、精準抓漏與止血建議</h5>
+                                <p class="text-sm text-slate-800 leading-relaxed">${parsed.leakFix}</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+                                <h5 class="text-xs font-extrabold text-amber-900 mb-1"><i class="fa-solid fa-bolt mr-1"></i>三、專屬 AI 應用與增收方案（${role}）</h5>
+                                <p class="text-sm text-slate-800 leading-relaxed">${parsed.aiLeverageModel}</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            ${(parsed.roadmap || []).map(step => `
+                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                                    <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-blue-100 text-blue-800">${step.phase}</span>
+                                    <h6 class="font-extrabold text-sm text-slate-900 mt-2 mb-1">${step.title}</h6>
+                                    <p class="text-sm text-slate-700 leading-relaxed">${step.action}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-950 flex items-center gap-2.5">
+                            <i class="fa-solid fa-gem text-emerald-600 text-lg"></i>
+                            <span><strong>給您的財富智慧提醒：</strong>${parsed.goldenRule}</span>
+                        </div>
+                    </div>
+                `;
+                showToast('AI 專屬破階層計畫已完成！', 'success');
+            } catch (error) {
+                container.dataset.customGenerated = 'false';
+                renderDefaultAIBlueprint();
+                showToast('已使用內建專家系統為您產生行動藍圖', 'info');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> 產生我的專屬破階層計畫`;
+            }
+        }
+
+        // ============================================================================
+        // 8. QUANTITATIVE FINANCIAL ENGINEERING & 500-RUN MONTE CARLO SIMULATOR
+        // ============================================================================
+        function boxMullerRandom() {
+            let u = 0, v = 0;
+            while (u === 0) u = Math.random();
+            while (v === 0) v = Math.random();
+            return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+        }
+
+        function updateSimulator() {
+            const roi = parseFloat(document.getElementById('sim-roi')?.value) || 8.0;
+            const vol = parseFloat(document.getElementById('sim-vol')?.value) || 14.0;
+            const aiMonthlyBoost = parseFloat(document.getElementById('sim-ai-boost')?.value) || 3.5;
+            const years = parseInt(document.getElementById('sim-years')?.value) || 20;
+
+            if (document.getElementById('sim-roi-val')) document.getElementById('sim-roi-val').textContent = roi.toFixed(1);
+            if (document.getElementById('sim-vol-val')) document.getElementById('sim-vol-val').textContent = vol.toFixed(1);
+            if (document.getElementById('sim-ai-boost-val')) document.getElementById('sim-ai-boost-val').textContent = aiMonthlyBoost;
+            if (document.getElementById('sim-years-val')) document.getElementById('sim-years-val').textContent = years;
+
+            const income = parseFloat(document.getElementById('num-income')?.value) || 0;
+            const sideIncome = parseFloat(document.getElementById('num-side-income')?.value) || 0;
+            const essentialExp = parseFloat(document.getElementById('num-essential-exp')?.value) || 0;
+            const funExp = parseFloat(document.getElementById('num-fun-exp')?.value) || 0;
+            const age = parseInt(document.getElementById('num-age')?.value) || 35;
+            const retireAge = parseInt(document.getElementById('num-retire-age')?.value) || 60;
+
+            const currentAnnualSavings = (income + sideIncome - essentialExp - funExp) * 12;
+            const leakSavedAnnual = appState.potentialAnnualSavings || 15;
+            const aiBoostAnnual = aiMonthlyBoost * 12;
+
+            const rf = 1.7;
+            const mu = roi / 100;
+            const sigma = vol / 100;
+            const sharpe = +((roi - rf) / vol).toFixed(2);
+            appState.sharpeRatio = sharpe;
+
+            const estMDDPct = Math.min(85, Math.round(vol * 1.95));
+            const estMDDAmt = Math.round(Math.max(0, appState.liquidNetWorth) * (estMDDPct / 100));
+
+            const fullKelly = ((roi - rf) / 100) / Math.pow(sigma, 2);
+            const halfKellyPct = Math.min(100, Math.max(15, Math.round(fullKelly * 0.5 * 100)));
+
+            const workYearsLeft = Math.max(1, retireAge - age);
+            const humanCapitalPV = Math.round((income + sideIncome) * 12 * ((1 - Math.pow(1.04, -workYearsLeft)) / 0.04));
+            const mortgageRate = 2.2;
+            const arbSpread = +(roi - mortgageRate).toFixed(1);
+
+            if (document.getElementById('quant-sharpe')) {
+                document.getElementById('quant-sharpe').textContent = sharpe;
+                document.getElementById('quant-sharpe-desc').textContent = sharpe >= 0.5 ? '✅ 風險報酬比良好' : '⚠️ 波動偏大或報酬偏低';
+                document.getElementById('quant-mdd').textContent = `-${estMDDPct}%`;
+                document.getElementById('quant-mdd-amt').textContent = `股災可能暫時減少 ${formatWanToReadable(estMDDAmt)}`;
+                document.getElementById('quant-kelly').textContent = `建議 ${halfKellyPct}% 股票`;
+                document.getElementById('quant-kelly-desc').textContent = `搭配 ${100 - halfKellyPct}% 債券/現金最安心`;
+                document.getElementById('quant-leverage').textContent = `利差 +${arbSpread}%`;
+                document.getElementById('quant-leverage-desc').textContent = `未來工作總價值約 ${formatWanToReadable(humanCapitalPV)}`;
+            }
+
+            const currentLvl = appState.nominalLevel;
+            const targetNW = currentLvl < 6 ? WEALTH_LEVELS[currentLvl - 1].maxTWD : appState.netWorth * 2;
+            const targetLabel = currentLvl < 6 ? `第 ${currentLvl + 1} 階門檻 (${formatWanToReadable(targetNW)})` : `倍增目標 (${formatWanToReadable(targetNW)})`;
+
+            const NUM_SIMS = 500;
+            const mcMatrixBase = Array.from({ length: years + 1 }, () => []);
+            const mcMatrixAI = Array.from({ length: years + 1 }, () => []);
+            const behavDrag = (appState.behavioralDragPct || 0) / 100;
+
+            let successCount = 0;
+
+            for (let s = 0; s < NUM_SIMS; s++) {
+                let wBase = appState.netWorth;
+                let wAI = appState.netWorth;
+                mcMatrixBase[0].push(wBase);
+                mcMatrixAI[0].push(wAI);
+
+                for (let y = 1; y <= years; y++) {
+                    const z = boxMullerRandom();
+                    const annualReturnBase = Math.exp((mu - behavDrag * 0.5 - 0.5 * sigma * sigma) + sigma * z) - 1;
+                    const annualReturnOpt = Math.exp((mu - 0.5 * sigma * sigma) + sigma * 0.9 * z) - 1;
+
+                    wBase = wBase * (1 + annualReturnBase) + currentAnnualSavings;
+                    wAI = wAI * (1 + annualReturnOpt) + currentAnnualSavings + leakSavedAnnual + aiBoostAnnual;
+
+                    mcMatrixBase[y].push(wBase);
+                    mcMatrixAI[y].push(wAI);
+                }
+                if (wAI >= targetNW) successCount++;
+            }
+
+            const winProb = Math.round((successCount / NUM_SIMS) * 100);
+            appState.mcWinProb = winProb;
+
+            const stripSharpeEl = document.getElementById('strip-sharpe-prob');
+            if (stripSharpeEl) {
+                stripSharpeEl.textContent = `${sharpe} / 勝率 ${winProb}%`;
+            }
+            const winBadge = document.getElementById('mc-win-rate-badge');
+            if (winBadge) {
+                winBadge.textContent = `破階成功率 ${winProb}%`;
+            }
+
+            const labels = [];
+            const dataP10 = [];
+            const dataP50 = [];
+            const dataAIClimb = [];
+            const targetLine = [];
+
+            let reachYearP10 = null;
+            let reachYearP50 = null;
+            let reachYearAI = null;
+
+            for (let y = 0; y <= years; y++) {
+                labels.push(`第 ${y} 年`);
+                const sortedBase = mcMatrixBase[y].slice().sort((a, b) => a - b);
+                const sortedAI = mcMatrixAI[y].slice().sort((a, b) => a - b);
+
+                const p10Val = Math.round(sortedBase[Math.floor(NUM_SIMS * 0.10)]);
+                const p50Val = Math.round(sortedBase[Math.floor(NUM_SIMS * 0.50)]);
+                const aiVal = Math.round(sortedAI[Math.floor(NUM_SIMS * 0.65)]);
+
+                dataP10.push(p10Val);
+                dataP50.push(p50Val);
+                dataAIClimb.push(aiVal);
+                targetLine.push(targetNW);
+
+                if (reachYearP10 === null && p10Val >= targetNW) reachYearP10 = y;
+                if (reachYearP50 === null && p50Val >= targetNW) reachYearP50 = y;
+                if (reachYearAI === null && aiVal >= targetNW) reachYearAI = y;
+            }
+
+            if (document.getElementById('sim-card-a-years')) {
+                document.getElementById('sim-card-a-years').textContent = reachYearP10 !== null ? `${reachYearP10} 年後破階` : `需超過 ${years} 年`;
+                document.getElementById('sim-card-a-final').textContent = `${years} 年後資產：${formatWanToReadable(dataP10[dataP10.length - 1])}`;
+
+                document.getElementById('sim-card-b-years').textContent = reachYearP50 !== null ? `${reachYearP50} 年後破階` : `需超過 ${years} 年`;
+                document.getElementById('sim-card-b-final').textContent = `${years} 年後中位數：${formatWanToReadable(dataP50[dataP50.length - 1])}`;
+
+                document.getElementById('sim-card-c-years').textContent = reachYearAI !== null ? `⚡ ${reachYearAI} 年後破階` : `需超過 ${years} 年`;
+                document.getElementById('sim-card-c-final').textContent = `${years} 年後預計：${formatWanToReadable(dataAIClimb[dataAIClimb.length - 1])}`;
+            }
+
+            const ctx = document.getElementById('trajectoryChart');
+            if (!ctx) return;
+
+            if (trajectoryChartInstance) {
+                trajectoryChartInstance.data.labels = labels;
+                trajectoryChartInstance.data.datasets[0].data = dataP10;
+                trajectoryChartInstance.data.datasets[1].data = dataP50;
+                trajectoryChartInstance.data.datasets[2].data = dataAIClimb;
+                trajectoryChartInstance.data.datasets[3].data = targetLine;
+                trajectoryChartInstance.data.datasets[3].label = targetLabel;
+                trajectoryChartInstance.update();
+                return;
+            }
+
+            trajectoryChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: '運氣差情境 (遇到多次股災)',
+                            data: dataP10,
+                            borderColor: '#E11D48',
+                            backgroundColor: 'transparent',
+                            borderDash: [5, 5],
+                            tension: 0.3,
+                            borderWidth: 2
+                        },
+                        {
+                            label: '一般正常市場 (維持現狀)',
+                            data: dataP50,
+                            borderColor: '#2563EB',
+                            backgroundColor: 'rgba(37, 99, 235, 0.08)',
+                            fill: true,
+                            tension: 0.3,
+                            borderWidth: 2.5
+                        },
+                        {
+                            label: '抓漏止血 + AI 增收加速路徑',
+                            data: dataAIClimb,
+                            borderColor: '#D97706',
+                            backgroundColor: 'rgba(217, 119, 6, 0.12)',
+                            fill: true,
+                            tension: 0.3,
+                            borderWidth: 3.5
+                        },
+                        {
+                            label: targetLabel,
+                            data: targetLine,
+                            borderColor: '#059669',
+                            borderDash: [4, 4],
+                            pointRadius: 0,
+                            borderWidth: 2,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(15, 23, 42, 0.06)' },
+                            ticks: { color: '#334155', font: { size: 12, weight: '600' } }
+                        },
+                        y: {
+                            grid: { color: 'rgba(15, 23, 42, 0.08)' },
+                            ticks: {
+                                color: '#334155',
+                                font: { size: 12, weight: '600' },
+                                callback: function(val) {
+                                    return val >= 10000 ? (val / 10000).toFixed(1) + '億' : val + '萬';
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: { color: '#0F172A', font: { size: 13, weight: '700' } }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${formatWanToReadable(context.parsed.y)}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        window.onload = function() {
+            updateModel(true);
+            updateBottomPager();
+        };
+    </script>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ・ 原文遷自 GO GO BRIAN Google Sites</div>
+    </div>
+  </footer>
+</body>
+</html>

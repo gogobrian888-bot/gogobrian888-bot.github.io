@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>紫微斗數空宮借星機制的圖神經網路(GNN)類比:144 基礎命盤空宮分佈、對宮訊息傳遞與 Dirichlet Energy 特徵平滑化量化｜學術研究典藏</title>
+  <meta name="description" content="中文摘要: 【研究架構】在紫微斗數 14 主星安星規則下,十二宮經常出現不含任何主星的「空宮(零特徵節點)」,傳統實務以「借對宮主星、力道折減約兩成( &amp;gamma; &amp;asymp; 0.8 )」作為標準補值法則,惟歷來未曾從現代圖表徵學習視角檢驗其數學機制。本研究採「玄科合流雙層架構」,將 144" />
+  <link rel="canonical" href="https://gogobrian888-bot.github.io/papers/25515861/" />
+  <meta property="og:title" content="紫微斗數空宮借星機制的圖神經網路(GNN)類比:144 基礎命盤空宮分佈、對宮訊息傳遞與 Dirichlet Energy 特徵平滑化量化｜學術研究典藏" />
+  <meta property="og:description" content="中文摘要: 【研究架構】在紫微斗數 14 主星安星規則下,十二宮經常出現不含任何主星的「空宮(零特徵節點)」,傳統實務以「借對宮主星、力道折減約兩成( &amp;gamma; &amp;asymp; 0.8 )」作為標準補值法則,惟歷來未曾從現代圖表徵學習視角檢驗其數學機制。本研究採「玄科合流雙層架構」,將 144" />
+  <meta property="og:url" content="https://gogobrian888-bot.github.io/papers/25515861/" />
+  <meta property="og:locale" content="zh_TW" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  
+  <meta name="citation_title" content="紫微斗數空宮借星機制的圖神經網路(GNN)類比:144 基礎命盤空宮分佈、對宮訊息傳遞與 Dirichlet Energy 特徵平滑化量化" />
+  <meta name="citation_author" content="Chen, Cheng-An" />
+  <meta name="citation_publication_date" content="2026/12/22" />
+  <meta name="citation_online_date" content="2026/12/22" />
+  <meta name="citation_doi" content="10.5281/zenodo.25515861" />
+  <meta name="citation_abstract_html_url" content="https://gogobrian888-bot.github.io/papers/25515861/" />
+  <meta name="citation_technical_report_institution" content="Zenodo" />
+  <meta property="og:type" content="article" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"紫微斗數空宮借星機制的圖神經網路(GNN)類比:144 基礎命盤空宮分佈、對宮訊息傳遞與 Dirichlet Energy 特徵平滑化量化","name":"紫微斗數空宮借星機制的圖神經網路(GNN)類比:144 基礎命盤空宮分佈、對宮訊息傳遞與 Dirichlet Energy 特徵平滑化量化","author":{"@type":"Person","name":"陳證安","alternateName":"Chen, Cheng-An","identifier":"0009-0001-7776-8742","url":"https://gogobrian888-bot.github.io/"},"datePublished":"2026-12-22","publisher":{"@type":"Organization","name":"Zenodo"},"identifier":"https://doi.org/10.5281/zenodo.25515861","sameAs":["https://doi.org/10.5281/zenodo.25515861","https://doi.org/10.5281/zenodo.25515860"],"url":"https://gogobrian888-bot.github.io/papers/25515861/","description":"中文摘要: 【研究架構】在紫微斗數 14 主星安星規則下,十二宮經常出現不含任何主星的「空宮(零特徵節點)」,傳統實務以「借對宮主星、力道折減約兩成( &gamma; &asymp; 0.8 )」作為標準補值法則,惟歷來未曾從現代圖表徵學習視角檢驗其數學機制。本研究採「玄科合流雙層架構」,將 144 張基礎命盤表徵為節點特徵矩陣 X (0) &isin; {0, 1} 12 &times; 14 ,把空宮借星形式化為圖神經網路( GNN )之單步有掩碼對宮訊息傳遞算子( 1-Hop Masked Opposition Message Passing ),並以正規化 Dirichlet Energy 量化借星前後之圖特徵異質度與平滑化程度。【實證與模擬實驗】全窮舉 144 張基礎命盤並執行多層 GCN 過度平滑紅隊對照,結果證實:(一)每張基礎命盤平均恰好存在 2.000 個空宮,且命宮為空宮的精確機率為 16.67% ( 24 / 144 );(二)借星前 144 盤平均 Dirichlet Energy 精確為 3.0000 ,執行對宮單步借星後隨衰減係數 &gamma; 單調平滑下降: &gamma; = 0.6 時為 2.6980 (降幅 10.07% ), &gamma; = 0.8 時為 2.6308 (降幅 12.31% ), &gamma; = 1.0 時為 2.5825 (降幅 13.92% );(三)紅隊實驗顯示,若改採標準多層圖卷積( GCN )傳播, Dirichlet Energy 於 L = 1 即驟降至 1.0000 (降幅 66.67% ),至 L = 2, 3, 5 更指數崩塌至 0.1739 、 0.0346 與 0.0020 (流失 99.93% 辨識度)。【核心結論】傳統「僅借對宮、不遞迴借星、折減係數 &gamma; &asymp; 0.8 」之口訣,在數學上構成一種高度節制的抗過度平滑( Anti-Over-Smoothing )局部特徵插補正規化器,能有效修補缺失節點並保留 87.7% 之原始圖異質度。 關鍵詞: 紫微斗數、空宮借星、圖神經網路、訊息傳遞、 Dirichlet Energy 、過度平滑化","inLanguage":"zh-Hant"}</script>
+</head>
+<body>
+  
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <strong>複利行動家 陳證安</strong>
+        <span>Brian Chen ・ ORCID 0009-0001-7776-8742</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">目錄</button>
+      <nav class="site-nav" id="site-nav">
+        <a href="/">首頁</a>
+        <a href="/tools/">入門小工具</a>
+        <a href="/articles/">進階文章</a>
+        <a href="/papers/" aria-current="page">學術研究</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <nav class="breadcrumb">
+      <a href="/">首頁</a><span>／</span>
+      <a href="/papers/">學術研究</a><span>／</span>
+      <span>25515861</span>
+    </nav>
+    <article class="paper-hero">
+      <div class="badges">
+        
+        
+        <span class="badge teal">經典文化與身心</span>
+        <span class="badge">2026-12-22</span>
+        <span class="badge gold">Preprint</span>
+      </div>
+      <h1>紫微斗數空宮借星機制的圖神經網路(GNN)類比:144 基礎命盤空宮分佈、對宮訊息傳遞與 Dirichlet Energy 特徵平滑化量化</h1>
+      <p class="lead">複利行動家 陳證安 ・ Chen, Cheng-An ・ ORCID 0009-0001-7776-8742</p>
+      <div class="actions">
+        <a class="btn primary" href="https://doi.org/10.5281/zenodo.25515861" target="_blank" rel="noopener">開啟 Zenodo DOI</a>
+        <a class="btn" href="https://doi.org/10.5281/zenodo.25515860" target="_blank" rel="noopener">概念 DOI</a>
+        <button class="btn gold" type="button" data-copy="#apa-citation">複製 APA</button>
+        <button class="btn" type="button" data-copy="#bib-citation">複製 BibTeX</button>
+        <a class="btn" href="/papers/">返回典藏目錄</a>
+      </div>
+    </article>
+
+    <section class="meta-card">
+      <h2>摘要與書目資料</h2>
+      <dl class="meta-grid">
+        <dt>作者</dt><dd>複利行動家 陳證安（Chen, Cheng-An）</dd>
+        <dt>ORCID</dt><dd><a href="https://orcid.org/0009-0001-7776-8742">0009-0001-7776-8742</a></dd>
+        <dt>發布日期</dt><dd>2026-12-22</dd>
+        <dt>版本 DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25515861">10.5281/zenodo.25515861</a></dd>
+        <dt>概念 DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25515860">10.5281/zenodo.25515860</a></dd>
+        <dt>主題</dt><dd>經典文化與身心</dd>
+        <dt>類型</dt><dd>Zenodo Preprint</dd>
+      </dl>
+      <div class="prose" style="margin-top:18px">
+        <p>中文摘要: 【研究架構】在紫微斗數 14 主星安星規則下,十二宮經常出現不含任何主星的「空宮(零特徵節點)」,傳統實務以「借對宮主星、力道折減約兩成( &amp;gamma; &amp;asymp; 0.8 )」作為標準補值法則,惟歷來未曾從現代圖表徵學習視角檢驗其數學機制。本研究採「玄科合流雙層架構」,將 144 張基礎命盤表徵為節點特徵矩陣 X (0) &amp;isin; {0, 1} 12 &amp;times; 14 ,把空宮借星形式化為圖神經網路( GNN )之單步有掩碼對宮訊息傳遞算子( 1-Hop Masked Opposition Message Passing ),並以正規化 Dirichlet Energy 量化借星前後之圖特徵異質度與平滑化程度。【實證與模擬實驗】全窮舉 144 張基礎命盤並執行多層 GCN 過度平滑紅隊對照,結果證實:(一)每張基礎命盤平均恰好存在 2.000 個空宮,且命宮為空宮的精確機率為 16.67% ( 24 / 144 );(二)借星前 144 盤平均 Dirichlet Energy 精確為 3.0000 ,執行對宮單步借星後隨衰減係數 &amp;gamma; 單調平滑下降: &amp;gamma; = 0.6 時為 2.6980 (降幅 10.07% ), &amp;gamma; = 0.8 時為 2.6308 (降幅 12.31% ), &amp;gamma; = 1.0 時為 2.5825 (降幅 13.92% );(三)紅隊實驗顯示,若改採標準多層圖卷積( GCN )傳播, Dirichlet Energy 於 L = 1 即驟降至 1.0000 (降幅 66.67% ),至 L = 2, 3, 5 更指數崩塌至 0.1739 、 0.0346 與 0.0020 (流失 99.93% 辨識度)。【核心結論】傳統「僅借對宮、不遞迴借星、折減係數 &amp;gamma; &amp;asymp; 0.8 」之口訣,在數學上構成一種高度節制的抗過度平滑( Anti-Over-Smoothing )局部特徵插補正規化器,能有效修補缺失節點並保留 87.7% 之原始圖異質度。 關鍵詞: 紫微斗數、空宮借星、圖神經網路、訊息傳遞、 Dirichlet Energy 、過度平滑化</p>
+      </div>
+    </section>
+
+    <section class="meta-card">
+      <h2>引用格式</h2>
+      <p class="tag">APA</p>
+      <pre id="apa-citation" class="prose">Chen, Cheng-An (2026). 紫微斗數空宮借星機制的圖神經網路(GNN)類比:144 基礎命盤空宮分佈、對宮訊息傳遞與 Dirichlet Energy 特徵平滑化量化. Zenodo. https://doi.org/10.5281/zenodo.25515861</pre>
+      <p class="tag">BibTeX</p>
+      <pre id="bib-citation" class="prose">@article{chen2026zenodo25515861,
+  title={紫微斗數空宮借星機制的圖神經網路(GNN)類比:144 基礎命盤空宮分佈、對宮訊息傳遞與 Dirichlet Energy 特徵平滑化量化},
+  author={Chen, Cheng-An},
+  year={2026},
+  publisher={Zenodo},
+  doi={10.5281/zenodo.25515861},
+  url={https://doi.org/10.5281/zenodo.25515861}
+}</pre>
+    </section>
+    <p class="disclaimer">本頁為預印本典藏與引用輔助，內容以 Zenodo 正式紀錄為準。若主題涉及財務或決策，僅供研究與教育參考，不構成投資、保險或稅務建議。</p>
+  </main>
+  
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a></div>
+      <div>學術預印本每日自 ORCID 同步，僅收錄 preprint 並保留正式 DOI。</div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+</body>
+</html>

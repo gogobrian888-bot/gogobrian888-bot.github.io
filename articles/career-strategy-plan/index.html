@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <link rel="canonical" href="https://gogobrian888-bot.github.io/articles/career-strategy-plan/" />
+  <meta name="description" content="以生涯五事檢核，把長期方向、資源與下一步對齊。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="全方位生涯戰略規劃書" />
+  <meta property="og:description" content="以生涯五事檢核，把長期方向、資源與下一步對齊。" />
+  <meta property="og:url" content="https://gogobrian888-bot.github.io/articles/career-strategy-plan/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "全方位生涯戰略規劃書",
+    "name": "全方位生涯戰略規劃書",
+    "description": "以生涯五事檢核，把長期方向、資源與下一步對齊。",
+    "author": {
+      "@type": "Person",
+      "name": "複利行動家 陳證安",
+      "alternateName": "陳證安",
+      "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0001-7776-8742"},
+      "url": "https://orcid.org/0009-0001-7776-8742"
+    },
+    "url": "https://gogobrian888-bot.github.io/articles/career-strategy-plan/",
+    "inLanguage": "zh-Hant",
+    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+  }
+  </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全方位生涯戰略規劃書｜進階文章</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- JSZip & FileSaver for ZIP download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        military: {
+                            50: '#f4f6f8',
+                            100: '#e4e8eb',
+                            800: '#2c3e50',
+                            900: '#1a252f',
+                            gold: '#d4af37'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif; }
+        .toast {
+            transition: opacity 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+  <div class="migrate-bar">
+    <a href="/">複利行動家 陳證安</a>
+    <nav>
+      <a href="/">首頁</a>
+      <a href="/tools/">入門小工具</a>
+      <a href="/articles/">進階文章</a>
+      <a href="/papers/">學術研究</a>
+    </nav>
+  </div>
+  
+
+  <div class="migrate-page bg-military-50 text-slate-800 min-h-screen" style="width:100%">
+
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-5 right-5 bg-military-800 text-white px-6 py-3 rounded shadow-lg opacity-0 pointer-events-none z-50 flex items-center gap-2">
+        <i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i>
+        <span id="toast-message">已複製到剪貼簿！</span>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-military-900 text-white py-16 px-6 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
+        <div class="max-w-4xl mx-auto relative z-10 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-wider text-military-gold">全方位生涯戰略規劃書</h1>
+            <p class="text-xl md:text-2xl font-light mb-6">以《孫子兵法》「五事」為核心的人生檢核指南</p>
+            <blockquote class="italic text-slate-300 border-l-4 border-military-gold pl-4 inline-block text-left">
+                「故經之以五事，校之以計，而索其情：<br>
+                一曰道，二曰天，三曰地，四曰將，五曰法。」
+            </blockquote>
+            <p class="mt-8 text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                理想的生活，往往不是單一維度的局部戰場。這份規劃書希望能陪著你，從「五事」出發，溫和而全面地盤點你的幸福、職涯、財富、人際與健康，結合 AI 工具探索更適合自己的人生節奏。
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-16">
+        
+        <!-- Phase 1: 5 Dimensions -->
+        <section>
+            <h2 class="text-3xl font-bold text-center mb-10 text-military-800 flex items-center justify-center gap-3">
+                <i data-lucide="compass" class="w-8 h-8 text-military-gold"></i>
+                第一階段：五維度人生戰場診斷
+            </h2>
+            
+            <div class="grid gap-8 md:grid-cols-1">
+                
+                <!-- Dimension 1: Dao -->
+                <div class="bg-white rounded-xl shadow-md p-6 md:p-8 border-t-4 border-blue-500">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="bg-blue-100 p-3 rounded-full"><i data-lucide="heart" class="w-6 h-6 text-blue-600"></i></div>
+                        <h3 class="text-2xl font-bold">維度一：【道】幸福與意義</h3>
+                    </div>
+                    <p class="text-slate-600 font-semibold mb-4">你知道自己為什麼而努力嗎？「上下同欲者勝。」</p>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700 mb-6 ml-2">
+                        <li><strong class="text-slate-900">核心價值契合度：</strong> 你現在每天花最多時間做的事，有符合你的人生價值觀嗎？</li>
+                        <li><strong class="text-slate-900">成就感與快樂：</strong> 撇除別人的期待與金錢，做什麼事情能讓你感受到真正的平靜或熱情？</li>
+                        <li><strong class="text-slate-900">終極目標：</strong> 假設你已經擁有足夠的財富，你明天早上醒來最想去做什麼？</li>
+                    </ul>
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-200 relative group">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i data-lucide="bot" class="w-5 h-5 text-blue-600"></i>
+                            <span class="font-bold text-blue-800">AI 戰術輔助：人生意義導航儀</span>
+                        </div>
+                        <p id="prompt-1" class="text-slate-700 font-mono text-sm leading-relaxed">我常常覺得生活缺乏動力。我喜歡 [列出 3 件你喜歡的事]，討厭 [列出 3 件你討厭的事]。請扮演專業的人生教練，用『Ikigai (生存的意義)』模型幫我分析，我可能適合追尋什麼樣的長期人生目標？並給我 3 個探索方向。</p>
+                        <button onclick="copyText('prompt-1')" class="absolute top-4 right-4 bg-white border border-slate-300 p-2 rounded shadow-sm hover:bg-slate-50 transition flex items-center gap-1 text-sm text-slate-600">
+                            <i data-lucide="copy" class="w-4 h-4"></i> 複製
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dimension 2: Tian -->
+                <div class="bg-white rounded-xl shadow-md p-6 md:p-8 border-t-4 border-indigo-500">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="bg-indigo-100 p-3 rounded-full"><i data-lucide="cloud-lightning" class="w-6 h-6 text-indigo-600"></i></div>
+                        <h3 class="text-2xl font-bold">維度二：【天】職涯與前瞻</h3>
+                    </div>
+                    <p class="text-slate-600 font-semibold mb-4">你的戰場是順風還是逆風？「知天之機。」</p>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700 mb-6 ml-2">
+                        <li><strong class="text-slate-900">產業前瞻性：</strong> 你的產業 5-10 年後還會很需要人嗎？資源是往這裡流，還是正在慢慢減少？</li>
+                        <li><strong class="text-slate-900">公司發展性：</strong> 公司的方向清晰嗎？還是常常改變決策，讓你覺得心力被過度消耗？</li>
+                        <li><strong class="text-slate-900">自我成長空間：</strong> 你的工作能讓你持續累積新的經驗嗎？還是覺得每年都在重複做差不多的事？</li>
+                    </ul>
+                    <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-200 relative group">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i data-lucide="bot" class="w-5 h-5 text-indigo-600"></i>
+                            <span class="font-bold text-indigo-800">AI 戰術輔助：職涯趨勢探測儀</span>
+                        </div>
+                        <p id="prompt-2" class="text-slate-700 font-mono text-sm leading-relaxed">請以專業商業顧問的角度，分析『[你的產業/職位]』在未來 5 年的面臨的 AI 取代風險與發展趨勢。為了保持競爭力，我必須具備哪 3 項未來關鍵技能？</p>
+                        <button onclick="copyText('prompt-2')" class="absolute top-4 right-4 bg-white border border-slate-300 p-2 rounded shadow-sm hover:bg-slate-50 transition flex items-center gap-1 text-sm text-slate-600">
+                            <i data-lucide="copy" class="w-4 h-4"></i> 複製
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dimension 3: Di -->
+                <div class="bg-white rounded-xl shadow-md p-6 md:p-8 border-t-4 border-emerald-500">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="bg-emerald-100 p-3 rounded-full"><i data-lucide="coins" class="w-6 h-6 text-emerald-600"></i></div>
+                        <h3 class="text-2xl font-bold">維度三：【地】財富與資源</h3>
+                    </div>
+                    <p class="text-slate-600 font-semibold mb-4">你的生活底氣夠安穩嗎？「善戰者，立於不敗之地。」</p>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700 mb-6 ml-2">
+                        <li><strong class="text-slate-900">財務安全感：</strong> 如果明天想要休息一陣子，你的緊急預備金能讓你毫無壓力地生活幾個月？</li>
+                        <li><strong class="text-slate-900">收入結構：</strong> 你的收入是單一依賴薪水（用時間換錢），還是有開始慢慢建立其他能為你帶來收入的管道？</li>
+                        <li><strong class="text-slate-900">自我投資：</strong> 過去一年，你有投資一些金錢與時間在「升級自己的能力或視野」上嗎？</li>
+                    </ul>
+                    <div class="bg-emerald-50 p-4 rounded-lg border border-emerald-200 relative group">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i data-lucide="bot" class="w-5 h-5 text-emerald-600"></i>
+                            <span class="font-bold text-emerald-800">AI 戰術輔助：財務護城河精算師</span>
+                        </div>
+                        <p id="prompt-3" class="text-slate-700 font-mono text-sm leading-relaxed">我目前的月收入是 [X萬]，每月固定支出約 [Y萬]。請扮演專業理財顧問，幫我規劃一份適合上班族的『防禦型財務計畫』，包含緊急預備金的建立步驟，以及如何開始每月小額投資的策略建議。</p>
+                        <button onclick="copyText('prompt-3')" class="absolute top-4 right-4 bg-white border border-slate-300 p-2 rounded shadow-sm hover:bg-slate-50 transition flex items-center gap-1 text-sm text-slate-600">
+                            <i data-lucide="copy" class="w-4 h-4"></i> 複製
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dimension 4: Jiang -->
+                <div class="bg-white rounded-xl shadow-md p-6 md:p-8 border-t-4 border-amber-500">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="bg-amber-100 p-3 rounded-full"><i data-lucide="users" class="w-6 h-6 text-amber-600"></i></div>
+                        <h3 class="text-2xl font-bold">維度四：【將】人際與聯盟</h3>
+                    </div>
+                    <p class="text-slate-600 font-semibold mb-4">誰與你同行？「將者，智、信、仁、勇、嚴。」</p>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700 mb-6 ml-2">
+                        <li><strong class="text-slate-900">向上管理與貴人：</strong> 你的主管值得信任嗎？他是在幫你成長，還是比較關注短期的專案結果？</li>
+                        <li><strong class="text-slate-900">情感支持系統：</strong> 你的伴侶、家人或摯友，是能給你溫暖的「充電站」，還是常讓你有耗能的感覺？</li>
+                        <li><strong class="text-slate-900">社交資本：</strong> 你是否擁有一些不同領域的朋友？當你需要幫助時，有可以放心討論的對象嗎？</li>
+                    </ul>
+                    <div class="bg-amber-50 p-4 rounded-lg border border-amber-200 relative group">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i data-lucide="bot" class="w-5 h-5 text-amber-600"></i>
+                            <span class="font-bold text-amber-800">AI 戰術輔助：人際關係最佳化與溝通模擬器</span>
+                        </div>
+                        <p id="prompt-4" class="text-slate-700 font-mono text-sm leading-relaxed">我身邊有一位 [描述對方性格，如：溝通比較直接強勢的主管/親戚]，這讓我感到很消耗。請扮演溝通專家，教我如何用『非暴力溝通』的方式，禮貌但堅定地設立人際界線，並給出 3 句具體的應對台詞。</p>
+                        <button onclick="copyText('prompt-4')" class="absolute top-4 right-4 bg-white border border-slate-300 p-2 rounded shadow-sm hover:bg-slate-50 transition flex items-center gap-1 text-sm text-slate-600">
+                            <i data-lucide="copy" class="w-4 h-4"></i> 複製
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dimension 5: Fa -->
+                <div class="bg-white rounded-xl shadow-md p-6 md:p-8 border-t-4 border-rose-500">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="bg-rose-100 p-3 rounded-full"><i data-lucide="activity" class="w-6 h-6 text-rose-600"></i></div>
+                        <h3 class="text-2xl font-bold">維度五：【法】健康與紀律</h3>
+                    </div>
+                    <p class="text-slate-600 font-semibold mb-4">你的身心狀態還好嗎？「無常勢，水無常形。」</p>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700 mb-6 ml-2">
+                        <li><strong class="text-slate-900">體能與睡眠：</strong> 你最近的睡眠品質好嗎？體能狀態能支撐你過好每一天嗎？</li>
+                        <li><strong class="text-slate-900">心理韌性：</strong> 你最近會不會常常感到緊繃、焦慮，或是有點「職業倦怠」的感覺？</li>
+                        <li><strong class="text-slate-900">生活習慣：</strong> 你會不會覺得自己的時間常常不知不覺被手機、社群媒體或不良習慣偷走了？</li>
+                    </ul>
+                    <div class="bg-rose-50 p-4 rounded-lg border border-rose-200 relative group">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i data-lucide="bot" class="w-5 h-5 text-rose-600"></i>
+                            <span class="font-bold text-rose-800">AI 戰術輔助：身心恢復排程器</span>
+                        </div>
+                        <p id="prompt-5" class="text-slate-700 font-mono text-sm leading-relaxed">我最近因為工作壓力大，有倦怠感且缺乏運動。我每天只有睡前 30 分鐘和早起 15 分鐘的空檔。請幫我設計一套『微習慣健康恢復計畫』，包含舒緩神經的活動與簡單的伸展，幫助我找回生活掌控感。</p>
+                        <button onclick="copyText('prompt-5')" class="absolute top-4 right-4 bg-white border border-slate-300 p-2 rounded shadow-sm hover:bg-slate-50 transition flex items-center gap-1 text-sm text-slate-600">
+                            <i data-lucide="copy" class="w-4 h-4"></i> 複製
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <hr class="border-slate-300">
+
+        <!-- Phase 2: Action Plan -->
+        <section class="bg-white rounded-xl shadow-md p-8">
+            <h2 class="text-3xl font-bold text-center mb-8 text-military-800 flex items-center justify-center gap-3">
+                <i data-lucide="flag" class="w-8 h-8 text-military-gold"></i>
+                第二階段：全方位戰略部署
+            </h2>
+            <p class="text-center text-slate-600 mb-10">盤點完五大維度後，我們可以照著自己的步調，慢慢進行生活重心的調整：</p>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-6 border border-slate-200 rounded-lg bg-slate-50">
+                    <h4 class="font-bold text-lg mb-2 flex items-center gap-2"><span class="bg-military-800 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">1</span> 穩固地與法</h4>
+                    <p class="text-sm text-slate-500 mb-4">先把自己照顧好，財富與健康是基石。</p>
+                    <ul class="text-sm space-y-2 text-slate-700">
+                        <li><i data-lucide="check" class="w-4 h-4 inline text-green-500"></i> 減輕不必要的支出</li>
+                        <li><i data-lucide="check" class="w-4 h-4 inline text-green-500"></i> 提早休息，建立微習慣</li>
+                    </ul>
+                </div>
+                <div class="p-6 border border-slate-200 rounded-lg bg-slate-50">
+                    <h4 class="font-bold text-lg mb-2 flex items-center gap-2"><span class="bg-military-800 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">2</span> 升級天與將</h4>
+                    <p class="text-sm text-slate-500 mb-4">看清楚方向再出發，最佳化職涯與人際。</p>
+                    <ul class="text-sm space-y-2 text-slate-700">
+                        <li><i data-lucide="check" class="w-4 h-4 inline text-green-500"></i> 多聽多看前輩經驗分享</li>
+                        <li><i data-lucide="check" class="w-4 h-4 inline text-green-500"></i> 零碎時間接觸新技能</li>
+                    </ul>
+                </div>
+                <div class="p-6 border border-slate-200 rounded-lg bg-slate-50">
+                    <h4 class="font-bold text-lg mb-2 flex items-center gap-2"><span class="bg-military-800 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">3</span> 對齊你的道</h4>
+                    <p class="text-sm text-slate-500 mb-4">回到自己的內心，尋找幸福感。</p>
+                    <ul class="text-sm space-y-2 text-slate-700">
+                        <li><i data-lucide="check" class="w-4 h-4 inline text-green-500"></i> 每一季定期自我對話</li>
+                        <li><i data-lucide="check" class="w-4 h-4 inline text-green-500"></i> 練習放手過度消耗的人事物</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 3: Interactive Radar Chart & Banner -->
+        <section class="bg-military-900 text-white rounded-xl shadow-xl p-8 md:p-12" id="evaluation">
+            <h2 class="text-3xl font-bold text-center mb-6 text-military-gold flex items-center justify-center gap-3">
+                <i data-lucide="target" class="w-8 h-8"></i>
+                結語：人生五維度檢核雷達圖
+            </h2>
+            <p class="text-center text-slate-300 mb-10 max-w-2xl mx-auto">
+                所謂的游刃有餘，往往是在各個生活面向中找到屬於自己的平衡。請為目前的狀態打個分數（滿分 10 分），系統將為你生成雷達圖與專屬紀念 Banner。
+            </p>
+
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <!-- Sliders -->
+                <div class="w-full md:w-1/2 space-y-6">
+                    <div>
+                        <label class="flex justify-between font-bold mb-2">
+                            <span>【道】幸福與意義</span>
+                            <span id="val-dao" class="text-military-gold">5 分</span>
+                        </label>
+                        <input type="range" id="score-dao" min="1" max="10" value="5" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-military-gold">
+                    </div>
+                    <div>
+                        <label class="flex justify-between font-bold mb-2">
+                            <span>【天】職涯與前瞻</span>
+                            <span id="val-tian" class="text-military-gold">5 分</span>
+                        </label>
+                        <input type="range" id="score-tian" min="1" max="10" value="5" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-military-gold">
+                    </div>
+                    <div>
+                        <label class="flex justify-between font-bold mb-2">
+                            <span>【地】財富與資源</span>
+                            <span id="val-di" class="text-military-gold">5 分</span>
+                        </label>
+                        <input type="range" id="score-di" min="1" max="10" value="5" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-military-gold">
+                    </div>
+                    <div>
+                        <label class="flex justify-between font-bold mb-2">
+                            <span>【將】人際與聯盟</span>
+                            <span id="val-jiang" class="text-military-gold">5 分</span>
+                        </label>
+                        <input type="range" id="score-jiang" min="1" max="10" value="5" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-military-gold">
+                    </div>
+                    <div>
+                        <label class="flex justify-between font-bold mb-2">
+                            <span>【法】健康與紀律</span>
+                            <span id="val-fa" class="text-military-gold">5 分</span>
+                        </label>
+                        <input type="range" id="score-fa" min="1" max="10" value="5" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-military-gold">
+                    </div>
+                </div>
+
+                <!-- Chart -->
+                <div class="w-full md:w-1/2 flex justify-center">
+                    <div class="w-full max-w-[400px] aspect-square relative bg-white/5 rounded-full p-4">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Today's Reflection & Banner Download -->
+            <div class="mt-12 bg-white/10 p-6 md:p-8 rounded-lg border border-white/20 text-center">
+                <h3 class="text-xl font-bold mb-4 text-military-gold">今日反思</h3>
+                <p class="text-slate-300 mb-6">
+                    找出分數最低的面向，不用急著一次解決所有問題。接下來的一週，試著為它做一個**「最小、最容易達成的改變」**就好，一切都在慢慢好轉。
+                </p>
+                
+                <!-- Hidden Canvas for Banner Generation -->
+                <canvas id="bannerCanvas" style="display:none;"></canvas>
+
+                <button onclick="downloadBannerZip()" class="inline-flex items-center gap-2 bg-military-gold text-military-900 font-bold px-8 py-4 rounded-full shadow-lg hover:bg-yellow-400 hover:scale-105 transition transform duration-200">
+                    <i data-lucide="download-cloud" class="w-5 h-5"></i>
+                    生成並下載 ZIP 壓縮圖檔 (Banner)
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-8 text-slate-500 text-sm">
+        <p>結合《孫子兵法》與現代 AI 工具的全方位生涯戰略規劃書</p>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Copy to clipboard function
+        function copyText(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.remove('opacity-0');
+                toast.classList.add('opacity-100');
+                setTimeout(() => {
+                    toast.classList.remove('opacity-100');
+                    toast.classList.add('opacity-0');
+                }, 3000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+
+        // Radar Chart Setup
+        const ctx = document.getElementById('radarChart').getContext('2d');
+        Chart.defaults.color = '#cbd5e1';
+        Chart.defaults.font.family = "'PingFang TC', 'Microsoft JhengHei', sans-serif";
+        
+        let radarChart = new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['道 (幸福)', '天 (職涯)', '地 (財富)', '將 (人際)', '法 (健康)'],
+                datasets: [{
+                    label: '目前狀態',
+                    data: [5, 5, 5, 5, 5],
+                    backgroundColor: 'rgba(212, 175, 55, 0.4)', // Gold transparent
+                    borderColor: 'rgba(212, 175, 55, 1)',
+                    pointBackgroundColor: 'rgba(212, 175, 55, 1)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgba(212, 175, 55, 1)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(255, 255, 255, 0.2)' },
+                        grid: { color: 'rgba(255, 255, 255, 0.2)' },
+                        pointLabels: { font: { size: 14, weight: 'bold' }, color: '#f8fafc' },
+                        ticks: { min: 0, max: 10, stepSize: 2, display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // Sliders interaction
+        const dimensions = ['dao', 'tian', 'di', 'jiang', 'fa'];
+        
+        function updateChartAndBanner() {
+            const newData = dimensions.map(dim => parseInt(document.getElementById(`score-${dim}`).value));
+            
+            // Update UI numbers
+            dimensions.forEach((dim, index) => {
+                document.getElementById(`val-${dim}`).innerText = `${newData[index]} 分`;
+            });
+
+            // Update Chart
+            radarChart.data.datasets[0].data = newData;
+            radarChart.update();
+
+            // Draw hidden banner canvas
+            drawBannerCanvas(newData);
+        }
+
+        dimensions.forEach(dim => {
+            document.getElementById(`score-${dim}`).addEventListener('input', updateChartAndBanner);
+        });
+
+        // Generate Banner on Canvas
+        function drawBannerCanvas(scores) {
+            const canvas = document.getElementById('bannerCanvas');
+            const ctxCanvas = canvas.getContext('2d');
+            canvas.width = 1200;
+            canvas.height = 630; // Standard social media OG image size
+
+            // 1. Background Gradient
+            let gradient = ctxCanvas.createLinearGradient(0, 0, 1200, 630);
+            gradient.addColorStop(0, '#1a252f'); 
+            gradient.addColorStop(1, '#0f172a');
+            ctxCanvas.fillStyle = gradient;
+            ctxCanvas.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 2. Decorative Border
+            ctxCanvas.strokeStyle = '#d4af37';
+            ctxCanvas.lineWidth = 8;
+            ctxCanvas.strokeRect(50, 50, 1100, 530);
+            
+            // Corner Accents
+            ctxCanvas.fillStyle = '#d4af37';
+            ctxCanvas.fillRect(40, 40, 20, 20);
+            ctxCanvas.fillRect(1140, 40, 20, 20);
+            ctxCanvas.fillRect(40, 570, 20, 20);
+            ctxCanvas.fillRect(1140, 570, 20, 20);
+
+            // 3. Titles
+            ctxCanvas.fillStyle = '#f8fafc';
+            ctxCanvas.font = 'bold 60px "PingFang TC", "Microsoft JhengHei", sans-serif';
+            ctxCanvas.textAlign = 'center';
+            ctxCanvas.fillText('全方位生涯戰略規劃書', 600, 160);
+
+            ctxCanvas.fillStyle = '#d4af37';
+            ctxCanvas.font = '36px "PingFang TC", "Microsoft JhengHei", sans-serif';
+            ctxCanvas.fillText('《孫子兵法》「五事」人生檢核結果', 600, 230);
+
+            // 4. Scores Box
+            ctxCanvas.fillStyle = 'rgba(255, 255, 255, 0.05)';
+            ctxCanvas.fillRect(350, 280, 500, 210);
+            ctxCanvas.strokeStyle = 'rgba(212, 175, 55, 0.3)';
+            ctxCanvas.lineWidth = 2;
+            ctxCanvas.strokeRect(350, 280, 500, 210);
+
+            const labels = ['【道】幸福與意義', '【天】職涯與前瞻', '【地】財富與資源', '【將】人際與聯盟', '【法】健康與紀律'];
+            
+            ctxCanvas.textAlign = 'left';
+            ctxCanvas.font = 'bold 24px "PingFang TC", sans-serif';
+            
+            labels.forEach((label, index) => {
+                const score = scores[index];
+                const yPos = 315 + (index * 40);
+                
+                ctxCanvas.fillStyle = '#cbd5e1';
+                ctxCanvas.fillText(label, 400, yPos);
+                
+                // Draw progress bar
+                ctxCanvas.fillStyle = 'rgba(255,255,255,0.2)';
+                ctxCanvas.fillRect(650, yPos - 18, 150, 15);
+                ctxCanvas.fillStyle = '#d4af37';
+                ctxCanvas.fillRect(650, yPos - 18, 15 * score, 15);
+
+                ctxCanvas.fillStyle = '#f8fafc';
+                ctxCanvas.fillText(`${score} / 10`, 820, yPos);
+            });
+
+            // 5. Footer Quote
+            ctxCanvas.textAlign = 'center';
+            ctxCanvas.fillStyle = '#94a3b8';
+            ctxCanvas.font = 'italic 24px "PingFang TC", sans-serif';
+            ctxCanvas.fillText('「故經之以五事，校之以計，而索其情」', 600, 540);
+        }
+
+        // Initialize banner with default values on load
+        drawBannerCanvas([5, 5, 5, 5, 5]);
+
+        // Download ZIP functionality
+        function downloadBannerZip() {
+            const canvas = document.getElementById('bannerCanvas');
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+            
+            // Remove 'data:image/jpeg;base64,' prefix
+            const base64Data = dataUrl.split(',')[1];
+
+            // Setup JSZip
+            const zip = new JSZip();
+            
+            // Add image to zip folder
+            zip.file("Life_Strategy_Banner.jpg", base64Data, {base64: true});
+            
+            // Generate ZIP and trigger download
+            zip.generateAsync({type:"blob"}).then(function(content) {
+                saveAs(content, "Life_Strategy_Banner.zip");
+                
+                const toast = document.getElementById('toast');
+                document.getElementById('toast-message').innerText = 'ZIP 下載已啟動！';
+                toast.classList.remove('opacity-0');
+                toast.classList.add('opacity-100');
+                setTimeout(() => {
+                    toast.classList.remove('opacity-100');
+                    toast.classList.add('opacity-0');
+                    setTimeout(() => {
+                        document.getElementById('toast-message').innerText = '已複製到剪貼簿！'; // reset
+                    }, 300);
+                }, 3000);
+            });
+        }
+    </script>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ・ 原文遷自 GO GO BRIAN Google Sites</div>
+    </div>
+  </footer>
+</body>
+</html>

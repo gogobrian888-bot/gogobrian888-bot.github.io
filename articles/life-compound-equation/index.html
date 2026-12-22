@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <link rel="canonical" href="https://gogobrian888-bot.github.io/articles/life-compound-equation/" />
+  <meta name="description" content="對照傳統版與 AI 賦能版的人生複利方程式，找出可調整的槓桿。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="人生復利系統方程式" />
+  <meta property="og:description" content="對照傳統版與 AI 賦能版的人生複利方程式，找出可調整的槓桿。" />
+  <meta property="og:url" content="https://gogobrian888-bot.github.io/articles/life-compound-equation/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "人生復利系統方程式",
+    "name": "人生復利系統方程式",
+    "description": "對照傳統版與 AI 賦能版的人生複利方程式，找出可調整的槓桿。",
+    "author": {
+      "@type": "Person",
+      "name": "複利行動家 陳證安",
+      "alternateName": "陳證安",
+      "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0001-7776-8742"},
+      "url": "https://orcid.org/0009-0001-7776-8742"
+    },
+    "url": "https://gogobrian888-bot.github.io/articles/life-compound-equation/",
+    "inLanguage": "zh-Hant",
+    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+  }
+  </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人生復利系統方程式｜進階文章</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for Interactive Compounding Curve -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                        serif: ['Noto Serif TC', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f4f7f4',
+                            100: '#e3ebe3',
+                            700: '#1E3F20',
+                            800: '#163018',
+                            900: '#0f2110',
+                        },
+                        gold: {
+                            100: '#fef9e7',
+                            400: '#e5a93c',
+                            500: '#D4AF37',
+                            600: '#b89225',
+                        },
+                        cyber: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F9F6F0;
+            color: #1f2937;
+            overflow-x: hidden;
+        }
+        /* Custom range slider styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #D4AF37;
+            cursor: pointer;
+            margin-top: -7px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+            border: 2px solid #fff;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            background: #b89225;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #e5e7eb;
+            border-radius: 999px;
+        }
+        .ai-slider::-webkit-slider-thumb {
+            background: #0ea5e9 !important;
+        }
+        .ai-slider::-webkit-slider-thumb:hover {
+            background: #0284c7 !important;
+        }
+        .tab-panel {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+  <div class="migrate-bar">
+    <a href="/">複利行動家 陳證安</a>
+    <nav>
+      <a href="/">首頁</a>
+      <a href="/tools/">入門小工具</a>
+      <a href="/articles/">進階文章</a>
+      <a href="/papers/">學術研究</a>
+    </nav>
+  </div>
+  <div class="disclaimer" style="margin:16px">本頁僅供教育與自我檢視參考，內容建立在簡化假設之上，不構成投資、保險或稅務建議。實際結果會因個人情境、市場波動與制度條件而異。</div>
+
+  <div class="migrate-page min-h-screen flex flex-col antialiased selection:bg-gold-500 selection:text-white" style="width:100%">
+
+
+    <header class="bg-forest-800 text-white border-b-4 border-gold-500 sticky top-0 z-40 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-forest-900 font-black text-xl shadow-md">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif font-bold text-lg sm:text-xl tracking-wide text-white flex items-center gap-2">
+                        人生複利系統方程式
+                    </h1>
+                    <p class="text-xs text-gray-300 hidden sm:block">健康 × 金錢 × 精力 × 能力 × 時間 × AI 槓桿</p>
+                </div>
+            </div>
+
+            <!-- Interactive Tab Buttons -->
+            <nav class="flex items-center space-x-2 text-xs sm:text-sm font-bold">
+                <button id="tab-btn-equations" onclick="switchTab('equations')" class="px-3.5 py-2 rounded-xl bg-gold-500 text-forest-900 shadow transition-all">
+                    1. 方程式雙視角
+                </button>
+                <button id="tab-btn-orchard" onclick="switchTab('orchard')" class="px-3.5 py-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition-all">
+                    2. 造樹生態系
+                </button>
+                <button id="tab-btn-simulator" onclick="switchTab('simulator')" class="px-3.5 py-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition-all">
+                    3. 複利效能評估與模擬
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+
+        <!-- ==================== TAB 1: 方程式雙視角 ==================== -->
+        <section id="tab-equations" class="tab-panel space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl shadow-sm border border-gray-200">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-serif font-black text-forest-800">
+                        傳統苦幹 vs. AI 賦能：一眼看懂公式差異
+                    </h2>
+                    <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
+                        直接左右對照「沒有 AI」與「有 AI」的結構差距，可點選右側按鈕切換表達方式。
+                    </p>
+                </div>
+                <!-- Language Switch: Math vs Kid -->
+                <div class="flex bg-gray-100 p-1.5 rounded-xl border border-gray-200 shrink-0 self-start sm:self-auto">
+                    <button id="btn-lang-kid" onclick="setLangMode('kid')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5">
+                        🧒 小孩秒懂口語版
+                    </button>
+                    <button id="btn-lang-math" onclick="setLangMode('math')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5">
+                        📐 純數學公式版
+                    </button>
+                </div>
+            </div>
+
+            <!-- Two Side-by-Side Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Card 1: 沒有 AI (傳統版) -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-gray-200 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-gray-200 text-gray-800">
+                                🛠️ 沒有 AI（傳統個人努力版）
+                            </span>
+                            <span class="text-xs text-gray-400 font-medium">加法累積・手停口停</span>
+                        </div>
+                        <div id="box-formula-noai" class="bg-gray-50 rounded-2xl p-5 border border-gray-200 min-h-[120px] flex items-center justify-center text-center"></div>
+                        <ul id="list-points-noai" class="space-y-2.5 text-sm text-gray-600 pt-1"></ul>
+                    </div>
+                    <div id="quote-noai" class="bg-gray-100 rounded-xl p-3.5 text-xs text-gray-600 font-medium border-l-4 border-gray-400"></div>
+                </div>
+
+                <!-- Card 2: 加入 AI (外掛版) -->
+                <div class="bg-forest-800 text-white rounded-3xl p-6 shadow-xl border-2 border-cyber-400 flex flex-col justify-between space-y-5 relative overflow-hidden">
+                    <div class="space-y-4 relative z-10">
+                        <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-cyber-500 text-white shadow">
+                                🤖 加入 AI（超級外掛破局版）
+                            </span>
+                            <span class="text-xs text-cyber-400 font-bold">次方躍升・24hr 自動複利</span>
+                        </div>
+                        <div id="box-formula-ai" class="bg-black/30 rounded-2xl p-5 border border-cyber-400/40 min-h-[120px] flex items-center justify-center text-center"></div>
+                        <ul id="list-points-ai" class="space-y-2.5 text-sm text-gray-200 pt-1"></ul>
+                    </div>
+                    <div id="quote-ai" class="bg-white/10 rounded-xl p-3.5 text-xs text-gold-400 font-bold border-l-4 border-gold-400 relative z-10"></div>
+                </div>
+            </div>
+
+            <!-- Mini Summary Grid -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-200">
+                <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">
+                    📌 方程式六大要素速查表
+                </h3>
+                <div id="pillars-mini-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: 造樹生態系 ==================== -->
+        <section id="tab-orchard" class="tab-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl shadow-sm border border-gray-200">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-serif font-black text-forest-800">
+                        「種出你的魔法搖錢樹」視覺化架構圖
+                    </h2>
+                    <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
+                        將土地、種子、陽光、工具、時間與 AI 轉化為直覺的果園生態圖。
+                    </p>
+                </div>
+                <div class="flex bg-gray-100 p-1.5 rounded-xl border border-gray-200 shrink-0 self-start sm:self-auto">
+                    <button id="btn-orchard-noai" onclick="setOrchardMode('no-ai')" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all">
+                        🛠️ 傳統手工果園
+                    </button>
+                    <button id="btn-orchard-ai" onclick="setOrchardMode('with-ai')" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all">
+                        🤖 AI 魔法果園
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-md border border-gray-200 space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+                    <!-- Left Column -->
+                    <div class="flex flex-col justify-between gap-4">
+                        <div class="bg-amber-50/70 p-5 rounded-2xl border border-amber-200 flex items-start gap-3.5">
+                            <div class="text-3xl shrink-0">☀️</div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="font-bold text-forest-800">陽光 ＝ 你的精力</span>
+                                    <span id="tree-tag-alpha" class="text-[11px] bg-cyber-500 text-white px-2 py-0.5 rounded-full font-bold">AI 幫你省力 80%</span>
+                                </div>
+                                <p id="tree-desc-energy" class="text-xs text-gray-600 mt-1.5 leading-relaxed">
+                                    專注心流才是晴天。把雜事交給 AI 代勞，每天保持滿滿陽光！
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-emerald-50/70 p-5 rounded-2xl border border-emerald-200 flex items-start gap-3.5">
+                            <div class="text-3xl shrink-0">🌱</div>
+                            <div>
+                                <span class="font-bold text-forest-800">種子 ＝ 金錢本金</span>
+                                <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
+                                    手上的啟動資金。別把果子全吃光，留一半種回土裡，讓種子自己生種子。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Center Core -->
+                    <div class="bg-gradient-to-b from-forest-800 to-forest-900 text-white p-6 rounded-3xl shadow-xl border-2 border-gold-500 text-center flex flex-col items-center justify-center relative overflow-hidden min-h-[250px]">
+                        <div id="tree-ai-shield" class="absolute inset-2 rounded-2xl border-2 border-dashed border-cyber-400/60 pointer-events-none"></div>
+                        <div class="text-6xl mb-3">🌳</div>
+                        <h4 class="font-serif font-black text-xl text-gold-400">終極收穫：黃金森林</h4>
+                        <p class="text-xs text-gray-300 mt-1">財富自由 × 個人影響力 × 人生自主權</p>
+                        <div id="tree-center-badge" class="mt-4 px-3.5 py-1.5 rounded-xl bg-cyber-500/20 border border-cyber-400 text-cyber-300 text-xs font-bold flex items-center gap-1.5">
+                            <i class="fa-solid fa-robot"></i>
+                            <span>AI 24小時自動澆水溫室</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="flex flex-col justify-between gap-4">
+                        <div class="bg-sky-50/70 p-5 rounded-2xl border border-sky-200 flex items-start gap-3.5">
+                            <div class="text-3xl shrink-0">🚜</div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="font-bold text-forest-800">工具 ＝ 你的能力</span>
+                                    <span id="tree-tag-beta" class="text-[11px] bg-cyber-500 text-white px-2 py-0.5 rounded-full font-bold">AI 鋼鐵裝甲</span>
+                                </div>
+                                <p id="tree-desc-skill" class="text-xs text-gray-600 mt-1.5 leading-relaxed">
+                                    穿上 AI 機械裝甲跨界整合，把小鏟子變成全自動播種機，一人活成一支軍隊。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-purple-50/70 p-5 rounded-2xl border border-purple-200 flex items-start gap-3.5">
+                            <div class="text-3xl shrink-0">⏳</div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="font-bold text-forest-800">季節 ＝ 你的時間</span>
+                                    <span id="tree-tag-gamma" class="text-[11px] bg-cyber-500 text-white px-2 py-0.5 rounded-full font-bold">時間快轉 5 倍</span>
+                                </div>
+                                <p id="tree-desc-time" class="text-xs text-gray-600 mt-1.5 leading-relaxed">
+                                    AI 機器人半夜持續照顧果園，你的一年等於別人累積五年！
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Soil Layer -->
+                <div class="bg-gradient-to-r from-[#5C4033] via-[#4A3228] to-[#5C4033] text-white p-5 rounded-2xl shadow flex flex-col sm:flex-row items-center justify-between gap-4 border-t-4 border-emerald-500">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gold-500 text-forest-900 font-black text-2xl flex items-center justify-center shrink-0 shadow">
+                            1
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-base sm:text-lg text-gold-400">
+                                🟫 腳下的肥沃土地 ＝ 你的健康（最前面的數字 1）
+                            </h4>
+                            <p class="text-xs sm:text-sm text-gray-200 mt-0.5">
+                                健康是系統總乘數。土地若歸零，後面的財富與 AI 再強也會瞬間歸零。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: 複利效能評估與模擬 ==================== -->
+        <section id="tab-simulator" class="tab-panel hidden space-y-6">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-serif font-black text-forest-800">
+                        人生複利效能評估 ＆ 15 年差距模擬器
+                    </h2>
+                    <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
+                        調整下方滑桿為各項資源評分（1～10 分），自動找出卡住系統的最短板變數。
+                    </p>
+                </div>
+                <!-- Preset Quick Buttons -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-bold text-gray-400 mr-1">快速範本：</span>
+                    <button onclick="applyPreset('burnout')" class="text-xs bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 px-2.5 py-1.5 rounded-lg font-bold transition">
+                        🚨 過勞族
+                    </button>
+                    <button onclick="applyPreset('hardworker')" class="text-xs bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-1.5 rounded-lg font-bold transition">
+                        🛠️ 苦幹不用AI
+                    </button>
+                    <button onclick="applyPreset('hamster')" class="text-xs bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 px-2.5 py-1.5 rounded-lg font-bold transition">
+                        🐹 高薪無系統
+                    </button>
+                    <button onclick="applyPreset('master')" class="text-xs bg-sky-50 hover:bg-sky-100 text-cyber-600 border border-sky-200 px-2.5 py-1.5 rounded-lg font-bold transition">
+                        🚀 AI 複利玩家
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Column: Sliders (7 cols) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-gray-200 space-y-6">
+                    <!-- Group 1: 5 Core Resources -->
+                    <div class="space-y-3">
+                        <div class="text-xs font-extrabold text-forest-800 bg-forest-50 px-3 py-1.5 rounded-lg inline-block">
+                            【第一層】個人基礎資源（1 ~ 10 分）
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- H -->
+                            <div class="p-3.5 rounded-2xl bg-gray-50 border border-gray-200 sm:col-span-2">
+                                <div class="flex justify-between items-center mb-1">
+                                    <label class="font-bold text-sm text-gray-800">🟫 健康底盤 (H) <span class="text-xs font-normal text-gray-500">— 睡眠、運動與活力</span></label>
+                                    <span id="val-H" class="font-mono font-black text-sm px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">8 分</span>
+                                </div>
+                                <input type="range" id="slider-H" min="0" max="10" step="1" value="8" oninput="updateSimulation()">
+                            </div>
+                            <!-- M0 -->
+                            <div class="p-3.5 rounded-2xl bg-gray-50 border border-gray-200">
+                                <div class="flex justify-between items-center mb-1">
+                                    <label class="font-bold text-sm text-gray-800">🌱 初始本金 (M₀)</label>
+                                    <span id="val-M0" class="font-mono font-black text-sm px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">5 分</span>
+                                </div>
+                                <input type="range" id="slider-M0" min="1" max="10" step="1" value="5" oninput="updateSimulation()">
+                            </div>
+                            <!-- E -->
+                            <div class="p-3.5 rounded-2xl bg-gray-50 border border-gray-200">
+                                <div class="flex justify-between items-center mb-1">
+                                    <label class="font-bold text-sm text-gray-800">☀️ 專注精力 (E)</label>
+                                    <span id="val-E" class="font-mono font-black text-sm px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">6 分</span>
+                                </div>
+                                <input type="range" id="slider-E" min="1" max="10" step="1" value="6" oninput="updateSimulation()">
+                            </div>
+                            <!-- S -->
+                            <div class="p-3.5 rounded-2xl bg-gray-50 border border-gray-200">
+                                <div class="flex justify-between items-center mb-1">
+                                    <label class="font-bold text-sm text-gray-800">🚜 核心能力 (S)</label>
+                                    <span id="val-S" class="font-mono font-black text-sm px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">7 分</span>
+                                </div>
+                                <input type="range" id="slider-S" min="1" max="10" step="1" value="7" oninput="updateSimulation()">
+                            </div>
+                            <!-- R -->
+                            <div class="p-3.5 rounded-2xl bg-gray-50 border border-gray-200">
+                                <div class="flex justify-between items-center mb-1">
+                                    <label class="font-bold text-sm text-gray-800">🧪 理財與系統 (R)</label>
+                                    <span id="val-R" class="font-mono font-black text-sm px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">5 分</span>
+                                </div>
+                                <input type="range" id="slider-R" min="1" max="10" step="1" value="5" oninput="updateSimulation()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group 2: 3 AI Leverages -->
+                    <div class="space-y-3 pt-4 border-t border-dashed border-sky-200">
+                        <div class="text-xs font-extrabold text-cyber-600 bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-lg inline-block">
+                            🤖 【第二層】AI 三大放大槓桿（1 ~ 10 分）
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <!-- Alpha -->
+                            <div class="p-3.5 rounded-2xl bg-sky-50/60 border border-sky-200">
+                                <div class="flex justify-between items-center mb-1">
+                                    <label class="font-bold text-xs sm:text-sm text-sky-950">⚡ AI 省力 (α)</label>
+                                    <span id="val-alpha" class="font-mono font-black text-xs px-2 py-0.5 rounded bg-sky-100 text-cyber-600">6 分</span>
+                                </div>
+                                <input type="range" id="slider-alpha" class="ai-slider" min="1" max="10" step="1" value="6" oninput="updateSimulation()">
+                                <p class="text-[11px] text-gray-500 mt-1">代勞日常雜事比例</p>
+                            </div>
+                            <!-- Beta -->
+                            <div class="p-3.5 rounded-2xl bg-sky-50/60 border border-sky-200">
+                                <div class="flex justify-between items-center mb-1">
+                                    <label class="font-bold text-xs sm:text-sm text-sky-950">🦾 AI 跨界 (β)</label>
+                                    <span id="val-beta" class="font-mono font-black text-xs px-2 py-0.5 rounded bg-sky-100 text-cyber-600">6 分</span>
+                                </div>
+                                <input type="range" id="slider-beta" class="ai-slider" min="1" max="10" step="1" value="6" oninput="updateSimulation()">
+                                <p class="text-[11px] text-gray-500 mt-1">一人團隊能力次方</p>
+                            </div>
+                            <!-- Gamma -->
+                            <div class="p-3.5 rounded-2xl bg-sky-50/60 border border-sky-200">
+                                <div class="flex justify-between items-center mb-1">
+                                    <label class="font-bold text-xs sm:text-sm text-sky-950">🤖 AI 自動化 (γ)</label>
+                                    <span id="val-gamma" class="font-mono font-black text-xs px-2 py-0.5 rounded bg-sky-100 text-cyber-600">5 分</span>
+                                </div>
+                                <input type="range" id="slider-gamma" class="ai-slider" min="1" max="10" step="1" value="5" oninput="updateSimulation()">
+                                <p class="text-[11px] text-gray-500 mt-1">24hr 睡後系統運轉</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Chart + Diagnosis (5 cols) -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-white rounded-3xl p-5 shadow-md border border-gray-200 space-y-4">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-3 rounded-2xl bg-gray-100 border border-gray-200">
+                                <div class="text-xs text-gray-500 font-bold">🛠️ 沒用 AI 傳統複利</div>
+                                <div id="kpi-noai" class="text-xl font-black text-gray-700 mt-0.5 font-mono">1,240</div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-gradient-to-br from-sky-500 to-cyber-600 text-white shadow">
+                                <div class="text-xs text-sky-100 font-bold flex items-center justify-between">
+                                    <span>🤖 加入 AI 複利</span>
+                                    <span id="kpi-multiplier-badge" class="bg-gold-400 text-forest-900 px-1.5 rounded text-[11px] font-black">12.5x</span>
+                                </div>
+                                <div id="kpi-ai" class="text-xl font-black text-white mt-0.5 font-mono">15,480</div>
+                            </div>
+                        </div>
+                        <div class="w-full h-52 relative">
+                            <canvas id="compoundingChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Diagnosis Card -->
+                    <div id="diagnosis-card" class="rounded-3xl p-5 shadow-lg border-2 border-amber-400 bg-white space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-amber-100 text-amber-800">
+                                📊 系統效能短板分析
+                            </span>
+                            <span id="bottleneck-var-tag" class="text-xs font-mono font-bold text-gray-500">分析中</span>
+                        </div>
+                        <h4 id="diagnosis-title" class="text-base sm:text-lg font-black text-forest-800"></h4>
+                        <p id="diagnosis-desc" class="text-xs text-gray-600 leading-relaxed"></p>
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+                            <div class="text-xs font-bold text-amber-900 mb-0.5">💡 立即破局行動：</div>
+                            <p id="diagnosis-action" class="text-xs text-amber-950 leading-relaxed font-medium"></p>
+                        </div>
+                        <button onclick="copyDiagnosticReport()" class="w-full py-2.5 px-4 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow">
+                            <i class="fa-regular fa-copy"></i> 複製我的系統評估報告
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast-msg" class="fixed bottom-6 right-6 z-50 bg-forest-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-gold-500 flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-gold-400 text-lg"></i>
+        <span id="toast-text" class="text-xs sm:text-sm font-bold">已成功複製！</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-forest-900 text-gray-400 text-xs py-5 mt-12 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>人生複利系統方程式 — 互動實驗室</p>
+            <p class="text-gold-400 font-medium">「顧好健康的泥土，穿上 AI 的裝甲去播種；建好自動溫室，交給時間長成森林。」</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentTab = 'equations';
+        let currentLangMode = 'kid';
+        let chartInstance = null;
+
+        // 1. True Tab Switcher
+        function switchTab(tabName) {
+            currentTab = tabName;
+            const tabs = ['equations', 'orchard', 'simulator'];
+            tabs.forEach(t => {
+                const panel = document.getElementById(`tab-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tabName) {
+                    panel.classList.remove('hidden');
+                    btn.className = 'px-3.5 py-2 rounded-xl bg-gold-500 text-forest-900 shadow transition-all font-extrabold';
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = 'px-3.5 py-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition-all font-bold';
+                }
+            });
+
+            if (tabName === 'simulator') {
+                setTimeout(() => { updateSimulation(); }, 50);
+            }
+        }
+
+        // 2. Tab 1 Content Data
+        const dualComparisonData = {
+            kid: {
+                noAiFormula: `
+                    <div class="text-base sm:text-lg font-black text-gray-800 leading-relaxed">
+                        🌲 森林 ＝ 🟫 健康土地 &times; 【 🌱 種子 ＋ ☀️ 陽光 &times; 🚜 鏟子 】 &times; 🧪 肥料 <sup>⏳ 季節</sup>
+                    </div>
+                `,
+                noAiPoints: [
+                    '<li>☀️ <strong>靠自己流汗：</strong>有精神時拿鏟子親手挖土，太陽下山累了就必須停工。</li>',
+                    '<li>🚜 <strong>單一工具慢工：</strong>只靠雙手與單一技能，一天只能種出幾顆新種子。</li>',
+                    '<li>⏳ <strong>一年一收：</strong>沒有機器人幫忙照顧，只能照著自然季節慢慢等樹長大。</li>'
+                ],
+                noAiQuote: '「手停口就停——用有限的體力換取線性的收穫。」',
+
+                aiFormula: `
+                    <div class="text-base sm:text-lg font-black text-white leading-relaxed">
+                        🌲 黃金森林 ＝ 🟫 健康土地 &times; 【 🌱 種子 ＋ (☀️ 陽光 &times; 🚜 工具)<sup><span class="text-cyber-400">🤖 AI 裝甲</span></sup> 】 &times; (🧪 溫室 &times; <span class="text-cyber-400">⚡ AI 機器人</span>)<sup>⏳ <span class="text-cyber-400">快轉季節</span></sup>
+                    </div>
+                `,
+                aiPoints: [
+                    '<li>⚡ <strong>AI 幫你省力：</strong>動嘴下指令讓 AI 代勞 80% 雜事，留住滿滿陽光。</li>',
+                    '<li>🦾 <strong>穿上 AI 鋼鐵裝甲：</strong>小鏟子升級成全自動播種機，一人抵一支軍隊。</li>',
+                    '<li>🤖 <strong>半夜自動澆水：</strong>AI 機器人 24 小時不睡覺持續運轉，1 年跑完別人 5 年收成！</li>'
+                ],
+                aiQuote: '「穿上 AI 裝甲去播種，派 AI 機器人守夜澆水，睡覺時森林也在瘋狂長大！」',
+
+                pillars: [
+                    { icon: '🟫', name: '健康＝土地', desc: '最前面的數字 1，沒土地什麼都種不活' },
+                    { icon: '🌱', name: '金錢＝種子', desc: '別把果子吃光，種回土裡生更多種子' },
+                    { icon: '☀️', name: '精力＝陽光', desc: '專注好心情才是晴天，AI 幫你省體力' },
+                    { icon: '🚜', name: '能力＝工具', desc: '善用聰明工具，加上 AI 升級鋼鐵裝甲' },
+                    { icon: '🧪', name: '系統＝溫室', desc: '資產配置＋AI 自動化，睡覺也在長大' },
+                    { icon: '⏳', name: '時間＝季節', desc: '耐心等待季節推進，AI 幫你按下快轉鍵' }
+                ]
+            },
+            math: {
+                noAiFormula: `
+                    <div class="font-serif text-lg sm:text-xl font-bold text-gray-800 tracking-wide">
+                        V = H &middot; [ M<sub>0</sub> + &sum; (E<sub>t</sub> &middot; S<sub>t</sub>) ] &middot; (1 + R<sub>M</sub> + R<sub>S</sub>)<sup>T</sup>
+                    </div>
+                `,
+                noAiPoints: [
+                    '<li>📐 <strong>精力線性消耗 (E<sub>t</sub>)：</strong>無 AI 分擔雜務，專注力被日常瑣事稀釋。</li>',
+                    '<li>📐 <strong>單維度能力 (S<sub>t</sub>)：</strong>能力受限於個人肉身時間上限。</li>',
+                    '<li>📐 <strong>常規時間指數 (T)：</strong>系統成長率固定，需漫長週期見到複利拐點。</li>'
+                ],
+                noAiQuote: '「傳統公式：靠肉身精力 (E) × 單一能力 (S) 做線性累加。」',
+
+                aiFormula: `
+                    <div class="font-serif text-lg sm:text-xl font-bold text-white tracking-wide">
+                        V = H &middot; [ M<sub>0</sub> + &sum; ( (E<sub>t</sub> / <span class="text-cyber-400">(1-&alpha;)</span>) &middot; S<sub>t</sub><sup><span class="text-cyber-400">&beta;</span></sup> ) ] &middot; (1 + R<sub>M</sub> + <span class="text-cyber-400">&gamma;</span>R<sub>S</sub>)<sup>T &middot; <span class="text-cyber-400">&gamma;</span></sup>
+                    </div>
+                `,
+                aiPoints: [
+                    '<li>⚡ <strong>精力分母釋放 (&alpha;)：</strong>AI 代勞 80% 雜事，產出瞬間放大 5 倍。</li>',
+                    '<li>🦾 <strong>能力次方躍升 (&beta;)：</strong>AI 跨界將個人能力推升為次方級「一人軍隊」。</li>',
+                    '<li>🤖 <strong>系統與時間雙重乘數 (&gamma;)：</strong>AI 24hr 自動化同時放大系統報酬與折疊時間。</li>'
+                ],
+                aiQuote: '「AI 賦能公式：用 α 釋放分母、用 β 次方能力、用 γ 倍速折疊時間！」',
+
+                pillars: [
+                    { icon: 'H', name: '健康生存係數', desc: '總乘數，歸零則全盤歸零' },
+                    { icon: 'M₀', name: '初始金錢本金', desc: '啟動資本底盤與護城河' },
+                    { icon: 'E / (1-α)', name: 'AI 精力釋放', desc: 'α 為 AI 省力率，放大心流產出' },
+                    { icon: 'S^β', name: 'AI 能力次方', desc: 'β 跨界槓桿，推升為次方級' },
+                    { icon: 'Rₘ + γRₛ', name: '雙引擎複利率', desc: '財務報酬 ＋ AI 放大之商業系統' },
+                    { icon: 'T · γ', name: 'AI 折疊時間', desc: '24小時不間斷壓縮複利週期' }
+                ]
+            }
+        };
+
+        function setLangMode(mode) {
+            currentLangMode = mode;
+            const btnKid = document.getElementById('btn-lang-kid');
+            const btnMath = document.getElementById('btn-lang-math');
+
+            if (mode === 'kid') {
+                btnKid.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-forest-800 text-white shadow';
+                btnMath.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-gray-600 hover:text-gray-900';
+            } else {
+                btnMath.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-forest-800 text-white shadow';
+                btnKid.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-gray-600 hover:text-gray-900';
+            }
+
+            const d = dualComparisonData[mode];
+            document.getElementById('box-formula-noai').innerHTML = d.noAiFormula;
+            document.getElementById('list-points-noai').innerHTML = d.noAiPoints.join('');
+            document.getElementById('quote-noai').textContent = d.noAiQuote;
+
+            document.getElementById('box-formula-ai').innerHTML = d.aiFormula;
+            document.getElementById('list-points-ai').innerHTML = d.aiPoints.join('');
+            document.getElementById('quote-ai').textContent = d.aiQuote;
+
+            document.getElementById('pillars-mini-grid').innerHTML = d.pillars.map(p => `
+                <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                    <div class="font-mono font-black text-sm text-forest-800">${p.icon} ${p.name}</div>
+                    <div class="text-[11px] text-gray-500 mt-1 leading-snug">${p.desc}</div>
+                </div>
+            `).join('');
+        }
+
+        // 3. Tab 2 Orchard Mode Switcher
+        function setOrchardMode(mode) {
+            const isAi = mode === 'with-ai';
+            const btnNoAi = document.getElementById('btn-orchard-noai');
+            const btnAi = document.getElementById('btn-orchard-ai');
+            if (isAi) {
+                btnAi.className = 'px-4 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all bg-cyber-500 text-white shadow';
+                btnNoAi.className = 'px-4 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all text-gray-600 hover:text-gray-900';
+            } else {
+                btnNoAi.className = 'px-4 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all bg-forest-800 text-white shadow';
+                btnAi.className = 'px-4 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all text-gray-600 hover:text-gray-900';
+            }
+
+            document.getElementById('tree-tag-alpha').style.display = isAi ? 'inline-block' : 'none';
+            document.getElementById('tree-tag-beta').style.display = isAi ? 'inline-block' : 'none';
+            document.getElementById('tree-tag-gamma').style.display = isAi ? 'inline-block' : 'none';
+            document.getElementById('tree-ai-shield').style.display = isAi ? 'block' : 'none';
+
+            document.getElementById('tree-desc-energy').textContent = isAi
+                ? '專注心流才是晴天。把 80% 瑣碎雜事交給 AI 代勞，每天保持滿滿陽光！'
+                : '專注心流才是晴天。沒有 AI 幫忙時，必須靠自己拒絕內耗，保護每日陽光。';
+
+            document.getElementById('tree-desc-skill').textContent = isAi
+                ? '穿上 AI 機械裝甲跨界整合，把小鏟子變成全自動播種機，一人活成一支軍隊。'
+                : '透過學習把徒手挖土升級成鐵鏟子。所有產出仍須親力親為，累了就得停工。';
+
+            document.getElementById('tree-desc-time').textContent = isAi
+                ? 'AI 機器人半夜不睡覺持續照顧果園，你的一年等於別人累積五年！'
+                : '樹不會一天長大。把賺到的果實種回土裡，耐心走過春夏秋冬。';
+
+            const centerBadge = document.getElementById('tree-center-badge');
+            if (isAi) {
+                centerBadge.className = 'mt-4 px-3.5 py-1.5 rounded-xl bg-cyber-500/20 border border-cyber-400 text-cyber-300 text-xs font-bold flex items-center gap-1.5';
+                centerBadge.innerHTML = '<i class="fa-solid fa-robot"></i> <span>AI 24小時自動澆水溫室</span>';
+            } else {
+                centerBadge.className = 'mt-4 px-3.5 py-1.5 rounded-xl bg-gold-500/20 border border-gold-400 text-gold-300 text-xs font-bold flex items-center gap-1.5';
+                centerBadge.innerHTML = '<i class="fa-solid fa-droplet"></i> <span>傳統資產與好習慣溫室</span>';
+            }
+        }
+
+        function getBadgeColor(val, isAi) {
+            if (val <= 3) return 'bg-red-100 text-red-700';
+            if (val <= 7) return isAi ? 'bg-sky-100 text-cyber-600' : 'bg-amber-100 text-amber-800';
+            return isAi ? 'bg-cyber-500 text-white' : 'bg-emerald-100 text-emerald-800';
+        }
+
+        // 4. Tab 3 Simulator Calculation
+        function updateSimulation() {
+            const H_raw = parseInt(document.getElementById('slider-H').value);
+            const M0_raw = parseInt(document.getElementById('slider-M0').value);
+            const E_raw = parseInt(document.getElementById('slider-E').value);
+            const S_raw = parseInt(document.getElementById('slider-S').value);
+            const R_raw = parseInt(document.getElementById('slider-R').value);
+            const alpha_raw = parseInt(document.getElementById('slider-alpha').value);
+            const beta_raw = parseInt(document.getElementById('slider-beta').value);
+            const gamma_raw = parseInt(document.getElementById('slider-gamma').value);
+
+            const vars = { H: H_raw, M0: M0_raw, E: E_raw, S: S_raw, R: R_raw, alpha: alpha_raw, beta: beta_raw, gamma: gamma_raw };
+
+            ['H', 'M0', 'E', 'S', 'R', 'alpha', 'beta', 'gamma'].forEach(k => {
+                const isAi = ['alpha', 'beta', 'gamma'].includes(k);
+                const valEl = document.getElementById(`val-${k}`);
+                valEl.textContent = `${vars[k]} 分`;
+                valEl.className = `font-mono font-black text-xs sm:text-sm px-2 py-0.5 rounded ${getBadgeColor(vars[k], isAi)}`;
+            });
+
+            const H_factor = H_raw === 0 ? 0 : Math.pow(H_raw / 10, 1.2);
+            const M0_base = M0_raw * 20;
+            const E_base = E_raw * 1.5;
+            const S_base = 1 + (S_raw * 0.25);
+            const R_rate = (R_raw * 0.018);
+
+            const alpha_factor = 1 / (1 - (alpha_raw * 0.075));
+            const beta_exp = 1 + ((beta_raw - 1) * 0.12);
+            const gamma_mult = 1 + ((gamma_raw - 1) * 0.14);
+
+            const years = Array.from({ length: 16 }, (_, i) => `第${i}年`);
+            const seriesNoAi = [];
+            const seriesWithAi = [];
+
+            let accumNoAi = M0_base;
+            let accumWithAi = M0_base;
+
+            for (let t = 0; t <= 15; t++) {
+                if (t > 0) {
+                    accumNoAi += (E_base * S_base);
+                    accumWithAi += (E_base * alpha_factor) * Math.pow(S_base, beta_exp);
+                }
+                const totalNoAi = H_factor * accumNoAi * Math.pow(1 + R_rate, t);
+                const totalWithAi = H_factor * accumWithAi * Math.pow(1 + (R_rate * gamma_mult), t * (1 + (gamma_mult - 1) * 0.45));
+
+                seriesNoAi.push(Math.round(totalNoAi));
+                seriesWithAi.push(Math.round(totalWithAi));
+            }
+
+            const finalNoAi = seriesNoAi[15];
+            const finalAi = seriesWithAi[15];
+            document.getElementById('kpi-noai').textContent = finalNoAi.toLocaleString();
+            document.getElementById('kpi-ai').textContent = finalAi.toLocaleString();
+
+            const ratio = finalNoAi > 0 ? (finalAi / finalNoAi).toFixed(1) : '0.0';
+            document.getElementById('kpi-multiplier-badge').textContent = `${ratio}x 倍`;
+
+            renderChart(years, seriesNoAi, seriesWithAi);
+            runDiagnosis(vars, ratio);
+        }
+
+        function renderChart(labels, dataNoAi, dataAi) {
+            const ctx = document.getElementById('compoundingChart').getContext('2d');
+            if (chartInstance) {
+                chartInstance.data.labels = labels;
+                chartInstance.data.datasets[0].data = dataAi;
+                chartInstance.data.datasets[1].data = dataNoAi;
+                chartInstance.update();
+                return;
+            }
+
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: '🤖 加入 AI 賦能複利 V(T)',
+                            data: dataAi,
+                            borderColor: '#0ea5e9',
+                            backgroundColor: 'rgba(14, 165, 233, 0.15)',
+                            borderWidth: 3,
+                            pointRadius: 3,
+                            pointBackgroundColor: '#0ea5e9',
+                            fill: true,
+                            tension: 0.35
+                        },
+                        {
+                            label: '🛠️ 沒有 AI 傳統複利 V(T)',
+                            data: dataNoAi,
+                            borderColor: '#6b7280',
+                            backgroundColor: 'rgba(107, 114, 128, 0.08)',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            pointRadius: 2,
+                            fill: true,
+                            tension: 0.35
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: { font: { family: 'Inter, Noto Sans TC', size: 11, weight: 'bold' } }
+                        }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { font: { size: 10 } } },
+                        x: { grid: { display: false }, ticks: { maxTicksLimit: 6, font: { size: 10 } } }
+                    }
+                }
+            });
+        }
+
+        function runDiagnosis(vars, ratio) {
+            const titleEl = document.getElementById('diagnosis-title');
+            const descEl = document.getElementById('diagnosis-desc');
+            const actionEl = document.getElementById('diagnosis-action');
+            const tagEl = document.getElementById('bottleneck-var-tag');
+            const cardEl = document.getElementById('diagnosis-card');
+
+            if (vars.H <= 4) {
+                cardEl.className = 'rounded-3xl p-5 shadow-lg border-2 border-red-500 bg-red-50/30 space-y-3';
+                tagEl.textContent = `🚨 關鍵短板：H 健康 (${vars.H}分)`;
+                titleEl.textContent = '【系統停機警報】健康乘數過低，全盤大打折扣！';
+                descEl.textContent = `健康 H 是總乘數。當 H 只有 ${vars.H} 分，後面就算投入再多資源，整體人生價值都在被嚴重打折。`;
+                actionEl.textContent = '今晚提早入睡，保持 7.5 小時深度睡眠與規律運動，先將 H 拉回 8 分，精力會自動翻倍！';
+                return;
+            }
+
+            const avgAi = (vars.alpha + vars.beta + vars.gamma) / 3;
+            if (vars.E >= 6 && vars.S >= 6 && avgAi <= 4.5) {
+                cardEl.className = 'rounded-3xl p-5 shadow-lg border-2 border-cyber-500 bg-white space-y-3';
+                tagEl.textContent = `⚠️ 提升空間：AI 槓桿群 (平均 ${avgAi.toFixed(1)}分)`;
+                titleEl.textContent = '【傳統苦幹型菁英】能力很好，但還沒全面掛載 AI！';
+                descEl.textContent = '個人能力與專注度都很優秀，但仍靠肉身搏鬥。一旦年紀增長體力下滑，產能就會撞上天花板。';
+                actionEl.textContent = '本週找出 3 件最耗時的重複性雜事，建立 AI 提問模板（拉高 α 與 β），每天立刻多出 2 小時。';
+                return;
+            }
+
+            if (vars.R <= 4 || vars.gamma <= 4) {
+                cardEl.className = 'rounded-3xl p-5 shadow-lg border-2 border-amber-400 bg-white space-y-3';
+                const minKey = vars.R <= vars.gamma ? `R 資產系統 (${vars.R}分)` : `γ AI自動化 (${vars.gamma}分)`;
+                tagEl.textContent = `📉 提升空間：${minKey}`;
+                titleEl.textContent = '【高薪勞動族】缺少睡後系統與自動化溫室！';
+                descEl.textContent = '主動創造價值的能力很強，但缺乏被動資產系統與 24 小時自動化，手停口就停。';
+                actionEl.textContent = '1. 財務端：盤點資產配置與護城河；2. 事業端：將專業知識標準化為數位資產或 AI 自動化引流漏斗。';
+                return;
+            }
+
+            const entries = Object.entries(vars).sort((a, b) => a[1] - b[1]);
+            const lowest = entries[0];
+            const varNames = {
+                H: 'H 健康係數', M0: 'M₀ 初始資金', E: 'E 專注精力', S: 'S 核心能力',
+                R: 'R 資產系統', alpha: 'α AI省力率', beta: 'β AI能力次方', gamma: 'γ AI自動系統'
+            };
+
+            cardEl.className = 'rounded-3xl p-5 shadow-lg border-2 border-emerald-500 bg-white space-y-3';
+            tagEl.textContent = `🎯 優化亮點：${varNames[lowest[0]]} (${lowest[1]}分)`;
+            titleEl.textContent = `【複利引擎運轉中】AI 已創造 ${ratio} 倍領先！`;
+            descEl.textContent = `系統結構健康！目前相對較低的是「${varNames[lowest[0]]}（${lowest[1]} 分）」。將此短板再推升 2 分，複利斜率將再度飆升！`;
+            actionEl.textContent = `接下來 30 天將重心放在提升「${varNames[lowest[0]]}」，迎向指數爆發期！`;
+        }
+
+        function applyPreset(type) {
+            const presets = {
+                burnout:    { H: 2, M0: 6, E: 7, S: 8, R: 5, alpha: 4, beta: 5, gamma: 3 },
+                hardworker: { H: 8, M0: 5, E: 8, S: 8, R: 5, alpha: 2, beta: 2, gamma: 1 },
+                hamster:    { H: 7, M0: 6, E: 8, S: 9, R: 2, alpha: 7, beta: 7, gamma: 2 },
+                master:     { H: 9, M0: 7, E: 8, S: 8, R: 8, alpha: 9, beta: 9, gamma: 8 }
+            };
+            const p = presets[type];
+            if (!p) return;
+            Object.keys(p).forEach(k => { document.getElementById(`slider-${k}`).value = p[k]; });
+            updateSimulation();
+            showToast('已套用範本！');
+        }
+
+        function copyDiagnosticReport() {
+            const H = document.getElementById('slider-H').value;
+            const M0 = document.getElementById('slider-M0').value;
+            const E = document.getElementById('slider-E').value;
+            const S = document.getElementById('slider-S').value;
+            const R = document.getElementById('slider-R').value;
+            const alpha = document.getElementById('slider-alpha').value;
+            const beta = document.getElementById('slider-beta').value;
+            const gamma = document.getElementById('slider-gamma').value;
+            const title = document.getElementById('diagnosis-title').textContent;
+            const action = document.getElementById('diagnosis-action').textContent;
+            const mult = document.getElementById('kpi-multiplier-badge').textContent;
+
+            const reportText = `📊【人生複利系統效能評估報告】\n` +
+                `━━━━━━━━━━━━━━\n` +
+                `🟫 H 健康底盤：${H}/10 分\n` +
+                `🌱 M0 初始本金：${M0}/10 分\n` +
+                `☀️ E 專注精力：${E}/10 分\n` +
+                `🚜 S 核心能力：${S}/10 分\n` +
+                `🧪 R 資產系統：${R}/10 分\n` +
+                `⚡ α AI 省力率：${alpha}/10 分\n` +
+                `🦾 β AI 跨界力：${beta}/10 分\n` +
+                `🤖 γ AI 自動化：${gamma}/10 分\n` +
+                `━━━━━━━━━━━━━━\n` +
+                `🚀 15年 AI 賦能複利差距：${mult}\n` +
+                `📊 效能分析：${title}\n` +
+                `💡 建議行動：${action}`;
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = reportText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast('已複製系統評估報告！');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => { toast.classList.add('translate-y-24', 'opacity-0'); }, 3000);
+        }
+
+        window.onload = function () {
+            setLangMode('kid');
+            setOrchardMode('with-ai');
+            updateSimulation();
+        };
+    </script>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ・ 原文遷自 GO GO BRIAN Google Sites</div>
+    </div>
+  </footer>
+</body>
+</html>

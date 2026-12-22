@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <link rel="canonical" href="https://gogobrian888-bot.github.io/articles/asset-repair-asymmetry/" />
+  <meta name="description" content="從修復與風險不對稱的角度，檢視資產波動後如何回到可承受範圍。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="資產修復非對稱理論" />
+  <meta property="og:description" content="從修復與風險不對稱的角度，檢視資產波動後如何回到可承受範圍。" />
+  <meta property="og:url" content="https://gogobrian888-bot.github.io/articles/asset-repair-asymmetry/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "資產修復非對稱理論",
+    "name": "資產修復非對稱理論",
+    "description": "從修復與風險不對稱的角度，檢視資產波動後如何回到可承受範圍。",
+    "author": {
+      "@type": "Person",
+      "name": "複利行動家 陳證安",
+      "alternateName": "陳證安",
+      "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0001-7776-8742"},
+      "url": "https://orcid.org/0009-0001-7776-8742"
+    },
+    "url": "https://gogobrian888-bot.github.io/articles/asset-repair-asymmetry/",
+    "inLanguage": "zh-Hant",
+    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+  }
+  </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>資產修復非對稱理論｜進階文章</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .math-block {
+            background-color: #f8fafc;
+            border-left: 4px solid #3b82f6;
+        }
+    </style>
+</head>
+<body>
+
+  <div class="migrate-bar">
+    <a href="/">複利行動家 陳證安</a>
+    <nav>
+      <a href="/">首頁</a>
+      <a href="/tools/">入門小工具</a>
+      <a href="/articles/">進階文章</a>
+      <a href="/papers/">學術研究</a>
+    </nav>
+  </div>
+  <div class="disclaimer" style="margin:16px">本頁僅供教育與自我檢視參考，內容建立在簡化假設之上，不構成投資、保險或稅務建議。實際結果會因個人情境、市場波動與制度條件而異。</div>
+
+  <div class="migrate-page bg-gray-50 text-gray-800" style="width:100%">
+
+
+    <!-- Navigation (Centered Menu) -->
+    <nav class="bg-white border-b sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-center">
+            <div class="flex space-x-6 md:space-x-12 text-sm font-medium text-gray-600">
+                <a href="#intro" class="hover:text-blue-600 transition">理論核心</a>
+                <a href="#math" class="hover:text-blue-600 transition">公式推導</a>
+                <a href="#scenarios" class="hover:text-blue-600 transition">實例驗證</a>
+                <a href="#strategy" class="hover:text-blue-600 transition">實務應用</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="intro" class="hero-gradient text-white py-20 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-6">資產修復非對稱理論</h1>
+            <p class="text-xl md:text-2xl text-blue-200 mb-8 font-light italic">
+                為什麼「少虧」比「多賺」更重要？
+            </p>
+            <div class="bg-white/10 backdrop-blur-md p-6 rounded-xl inline-block text-left border border-white/20">
+                <p class="text-lg leading-relaxed">
+                    「投資的第一條準則是不要賠錢；第二條準則是不要忘記第一條。」—— 巴菲特 (Warren Buffett)
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-12 space-y-20">
+
+        <!-- Core Concept -->
+        <section class="space-y-6">
+            <h2 class="text-3xl font-bold text-gray-900 border-b-2 border-blue-500 pb-2 inline-block">殘酷的數學法則</h2>
+            <p class="text-lg leading-relaxed text-gray-700">
+                在投資世界中，許多人追求翻倍的飆股，卻忽略了最殘酷的數學法則——「資產修復的非對稱性」。
+                當你攤開「資產修復地圖」，你會發現風險控管的重要性，遠遠大於對高報酬的盲目追求。
+            </p>
+        </section>
+
+        <!-- Math Section -->
+        <section id="math" class="space-y-8">
+            <div class="flex items-center space-x-3">
+                <div class="p-2 bg-blue-100 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold">資產修復公式推導</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                <div class="space-y-4">
+                    <p class="font-medium text-gray-600 uppercase tracking-wider text-sm">變數設定</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center space-x-3 bg-white p-3 rounded-lg border">
+                            <span class="font-mono font-bold text-blue-600 text-lg">\(D\)</span>
+                            <span class="text-gray-600">下跌幅度 (Drawdown %)，以小數表示</span>
+                        </li>
+                        <li class="flex items-center space-x-3 bg-white p-3 rounded-lg border">
+                            <span class="font-mono font-bold text-blue-600 text-lg">\(T\)</span>
+                            <span class="text-gray-600">漲回高點所需時間 (年)</span>
+                        </li>
+                        <li class="flex items-center space-x-3 bg-white p-3 rounded-lg border">
+                            <span class="font-mono font-bold text-blue-600 text-lg">\(R\)</span>
+                            <span class="text-gray-600">每年需達到的年化報酬率 (CAGR)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="math-block p-6 rounded-xl shadow-inner">
+                    <p class="mb-4 font-bold text-blue-800">推導步驟簡述：</p>
+                    <div class="space-y-4 text-gray-700">
+                        <p>1. 設定初始與剩餘資產等式：</p>
+                        <div class="text-center py-2">
+                            \[ V_0(1-D)(1+R)^T = V_0 \]
+                        </div>
+                        <p>2. 整理出累積報酬倍數：</p>
+                        <div class="text-center py-2">
+                            \[ (1+R)^T = \frac{1}{1-D} \]
+                        </div>
+                        <p>3. 最終年化報酬率公式：</p>
+                        <div class="text-center py-4 text-xl font-bold text-blue-700">
+                            \[ R = \left( \frac{1}{1-D} \right)^{\frac{1}{T}} - 1 \]
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Table Comparison -->
+        <section class="bg-white rounded-2xl p-8 card-shadow">
+            <h3 class="text-xl font-bold mb-6 text-center">下跌與回本的對稱性對比 (單次性)</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-center border-collapse">
+                    <thead>
+                        <tr class="bg-gray-50 text-gray-500 text-sm uppercase">
+                            <th class="p-4 border-b">下跌幅度 (D)</th>
+                            <th class="p-4 border-b">資產剩餘</th>
+                            <th class="p-4 border-b text-red-600">回本所需漲幅</th>
+                            <th class="p-4 border-b">難度評級</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-700">
+                        <tr>
+                            <td class="p-4 border-b font-medium">10%</td>
+                            <td class="p-4 border-b">90%</td>
+                            <td class="p-4 border-b font-bold">11.1%</td>
+                            <td class="p-4 border-b">輕鬆</td>
+                        </tr>
+                        <tr class="bg-blue-50/30">
+                            <td class="p-4 border-b font-medium">20%</td>
+                            <td class="p-4 border-b">80%</td>
+                            <td class="p-4 border-b font-bold">25.0%</td>
+                            <td class="p-4 border-b">一般</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 border-b font-medium">33%</td>
+                            <td class="p-4 border-b">67%</td>
+                            <td class="p-4 border-b font-bold">50.0%</td>
+                            <td class="p-4 border-b">困難</td>
+                        </tr>
+                        <tr class="bg-red-50">
+                            <td class="p-4 border-b font-medium">50%</td>
+                            <td class="p-4 border-b">50%</td>
+                            <td class="p-4 border-b font-bold text-red-600 text-lg">100.0%</td>
+                            <td class="p-4 border-b">極難 (資產翻倍)</td>
+                        </tr>
+                        <tr class="bg-red-100">
+                            <td class="p-4 border-b font-medium text-red-700">70%</td>
+                            <td class="p-4 border-b">30%</td>
+                            <td class="p-4 border-b font-bold text-red-700 text-xl">233.3%</td>
+                            <td class="p-4 border-b">絕望 (毀滅性)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Scenarios -->
+        <section id="scenarios" class="space-y-10">
+            <h2 class="text-2xl font-bold text-center">四種情境：回本的時間成本挑戰</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Case 1 -->
+                <div class="bg-white p-6 rounded-xl border-l-4 border-green-500 shadow-sm">
+                    <h4 class="font-bold text-lg mb-2">情境一：正常市場回檔</h4>
+                    <p class="text-sm text-gray-500 mb-4">下跌 20% / 目標 2 年回本</p>
+                    <div class="bg-gray-50 p-3 rounded mb-4 font-mono text-sm">
+                        R = (1 / 0.8)^(1/2) - 1 ≈ 11.8%
+                    </div>
+                    <p class="text-gray-600 text-sm">對指數投資者而言，這是一個合理但需市場順風的目標。</p>
+                </div>
+                <!-- Case 2 -->
+                <div class="bg-white p-6 rounded-xl border-l-4 border-yellow-500 shadow-sm">
+                    <h4 class="font-bold text-lg mb-2">情境二：中度熊市</h4>
+                    <p class="text-sm text-gray-500 mb-4">下跌 40% / 目標 5 年回本</p>
+                    <div class="bg-gray-50 p-3 rounded mb-4 font-mono text-sm">
+                        R = (1 / 0.6)^(1/5) - 1 ≈ 10.7%
+                    </div>
+                    <p class="text-gray-600 text-sm">這 5 年間你只是在「填坑」，完全沒有享受到實質的財富增長。</p>
+                </div>
+                <!-- Case 3 -->
+                <div class="bg-white p-6 rounded-xl border-l-4 border-orange-600 shadow-sm">
+                    <h4 class="font-bold text-lg mb-2">情境三：重傷腰斬</h4>
+                    <p class="text-sm text-gray-500 mb-4">下跌 50% / 目標 6 年回本</p>
+                    <div class="bg-gray-50 p-3 rounded mb-4 font-mono text-sm">
+                        R = (1 / 0.5)^(1/6) - 1 ≈ 12.2%
+                    </div>
+                    <p class="text-gray-600 text-sm">每年需達到 12.2% 的高標，實務上非常艱鉅，容錯率極低。</p>
+                </div>
+                <!-- Case 4 -->
+                <div class="bg-white p-6 rounded-xl border-l-4 border-red-700 shadow-sm">
+                    <h4 class="font-bold text-lg mb-2 text-red-700">情境四：史詩級崩盤</h4>
+                    <p class="text-sm text-gray-500 mb-4">下跌 70% / 目標 10 年回本</p>
+                    <div class="bg-gray-50 p-3 rounded mb-4 font-mono text-sm">
+                        R = (1 / 0.3)^(1/10) - 1 ≈ 12.8%
+                    </div>
+                    <p class="text-gray-600 text-sm">即使長達 10 年抗戰，每年仍需接近 13% 的極高報酬率能力。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strategies -->
+        <section id="strategy" class="bg-blue-900 text-white rounded-3xl p-10 space-y-12">
+            <h2 class="text-3xl font-bold text-center">三大防禦底層邏輯</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="space-y-4">
+                    <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-2xl font-bold">1</div>
+                    <h3 class="text-xl font-bold">認清非對稱性</h3>
+                    <p class="text-blue-100 leading-relaxed text-sm">
+                        虧損與獲利是不對等的，呈現指數型惡化。輕微虧損 (10%) 好補，重度虧損 (50%) 則需翻倍，這往往需要極高的風險與運氣。
+                    </p>
+                </div>
+                <div class="space-y-4">
+                    <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-2xl font-bold">2</div>
+                    <h3 class="text-xl font-bold">防範時間成本損耗</h3>
+                    <p class="text-blue-100 leading-relaxed text-sm">
+                        若資產下跌 40%，以每年 10% 複利計算，需花 5.5 年才回原點。這 5 年多你白白浪費了「複利果實」，只是在原地踏步。
+                    </p>
+                </div>
+                <div class="space-y-4">
+                    <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-2xl font-bold">3</div>
+                    <h3 class="text-xl font-bold">打造專屬停損紅線</h3>
+                    <p class="text-blue-100 leading-relaxed text-sm">
+                        透過公式逆推：若你每年有把握獲利 8%，且最多容忍 3 年回本，那 20% 就是你的「極限停損點」。跌破即應無條件避險。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Message -->
+        <section class="text-center py-10">
+            <h2 class="text-3xl font-bold mb-4">結論：先立於不敗之地</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
+                真正的財富增長，建立在滴水不漏的風險轉移與資產保全之上。了解資產修復的非對稱性，時間才會是你最好的朋友。
+            </p>
+            <a href="https://line.me/R/ti/p/@537mgkev" target="_blank" class="inline-block bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-10 rounded-full shadow-lg transition transform hover:-translate-y-1">
+                加入官方LINE 拿到資產修復非對稱理論專屬AI工具
+            </a>
+        </section>
+
+        <!-- Disclaimer -->
+        <footer class="pt-10 pb-6 text-center border-t border-gray-200">
+            <p class="text-xs text-gray-400 leading-relaxed max-w-3xl mx-auto">
+                免責聲明：本網頁內容僅供投資教學與財務理論探討之參考，不構成任何形式的投資、法律、會計或稅務建議。投資必定存在風險，市場過往表現不代表未來收益承諾。使用者在作出任何金融決策前，應依據個人財務狀況審慎評估，並尋求專業顧問之協助。
+            </p>
+        </footer>
+
+    </main>
+
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ・ 原文遷自 GO GO BRIAN Google Sites</div>
+    </div>
+  </footer>
+</body>
+</html>

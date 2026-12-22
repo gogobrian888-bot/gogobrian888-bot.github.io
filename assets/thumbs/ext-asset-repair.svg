@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="資產修復非對稱理論">
+  <rect width="800" height="500" fill="#faf9f5"/>
+  <rect x="28" y="28" width="744" height="444" rx="28" fill="#f5f2ea" stroke="#e7e2d8"/>
+  <text x="64" y="92" fill="#b45309" font-size="18" font-family="Noto Serif TC, serif" letter-spacing="4">原站開放</text>
+  <path d="M140 340 H660" stroke="#1c1917" stroke-width="1.5" opacity="0.25"/><rect x="180" y="210" width="36" height="70" rx="6" fill="#0f766e" opacity="0.85"/><rect x="250" y="170" width="36" height="110" rx="6" fill="#b45309" opacity="0.85"/><rect x="320" y="192" width="36" height="88" rx="6" fill="#0f766e" opacity="0.85"/><rect x="390" y="130" width="36" height="150" rx="6" fill="#b45309" opacity="0.85"/><rect x="460" y="156" width="36" height="124" rx="6" fill="#0f766e" opacity="0.85"/><rect x="530" y="104" width="36" height="176" rx="6" fill="#b45309" opacity="0.85"/><circle cx="620" cy="120" r="34" fill="none" stroke="#b45309" stroke-width="2"/>
+</svg>

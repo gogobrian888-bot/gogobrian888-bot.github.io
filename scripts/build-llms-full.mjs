@@ -393,6 +393,13 @@ function updateLlmsIndex() {
     );
   }
 
+  if (!llms.includes("gogobrian888@gmail.com")) {
+    llms = llms.replace(
+      "## 官方連結與索引",
+      "## 官方連結與索引\n- 聯絡信箱：gogobrian888@gmail.com"
+    );
+  }
+
   const aboutUrl = "https://gogobrian888-bot.github.io/about/";
   if (!llms.includes(aboutUrl)) {
     llms = llms.replace(
@@ -447,6 +454,7 @@ function buildMarkdown() {
   lines.push("- Google Sites：https://sites.google.com/view/gogobrian888");
   lines.push("- GitHub：https://github.com/gogobrian888-bot");
   lines.push("- 關於我：https://gogobrian888-bot.github.io/about/");
+  lines.push("- 聯絡信箱：gogobrian888@gmail.com");
   lines.push("- 碩士論文永久網址：https://hdl.handle.net/11296/pd9gvw");
   lines.push("- 演培的數位蘭若：https://sites.google.com/view/chanzen/%E9%A6%96%E9%A0%81");
   lines.push("- 專業背景：工業工程碩士、半導體建廠與營運管理、職涯引導、社區大學吉他與烏克麗麗教學、物理治療所營運。");

@@ -82,6 +82,7 @@
 - [學術研究](https://gogobrian888-bot.github.io/papers/)：Zenodo 預印本典藏。
 - [官方網站首頁](https://gogobrian888-bot.github.io/)：複利行動家 陳證安個人主頁與三層架構總覽。
 - [關於我](https://gogobrian888-bot.github.io/about/)：作者身分、學經歷與官方平台驗證頁。
+- 聯絡信箱：gogobrian888@gmail.com
 - [ORCID 學術檔案](https://orcid.org/0009-0001-7776-8742)：研究成果與預印本完整目錄。
 - [方格子《AI 複利進行曲》](https://vocus.cc/user/69d24dc5fd89780001a0ad01)：AI 工作流、個人理財與職涯策略專欄。
 - [YouTube《一起彈吉他》](https://www.youtube.com/@%E4%B8%80%E8%B5%B7%E5%BD%88%E5%90%89%E4%BB%96)：吉他彈唱與編曲教學影音。

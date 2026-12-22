@@ -669,6 +669,7 @@ function updateHomepageJsonLd(papers) {
         alternateName: ["複利行動家 陳證安", "Brian Chen", "Chen, Cheng-An", "Chen, C.-A."],
         jobTitle: "複利行動家 / 跨界系統架構師",
         url: `${SITE}/`,
+        email: "mailto:gogobrian888@gmail.com",
         identifier: {
           "@type": "PropertyValue",
           propertyID: "ORCID",

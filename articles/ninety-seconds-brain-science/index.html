@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <link rel="canonical" href="https://gogobrian888-bot.github.io/articles/ninety-seconds-brain-science/" />
+  <meta name="description" content="用腦科學拆解衝動與拖延，練習在關鍵九十秒做對下一步。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="撐過90秒、做對3件事：用腦科學破關" />
+  <meta property="og:description" content="用腦科學拆解衝動與拖延，練習在關鍵九十秒做對下一步。" />
+  <meta property="og:url" content="https://gogobrian888-bot.github.io/articles/ninety-seconds-brain-science/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "撐過90秒、做對3件事：用腦科學破關",
+    "name": "撐過90秒、做對3件事：用腦科學破關",
+    "description": "用腦科學拆解衝動與拖延，練習在關鍵九十秒做對下一步。",
+    "author": {
+      "@type": "Person",
+      "name": "複利行動家 陳證安",
+      "alternateName": "陳證安",
+      "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0001-7776-8742"},
+      "url": "https://orcid.org/0009-0001-7776-8742"
+    },
+    "url": "https://gogobrian888-bot.github.io/articles/ninety-seconds-brain-science/",
+    "inLanguage": "zh-Hant",
+    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+  }
+  </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>撐過90秒、做對3件事：用腦科學破關｜進階文章</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Chart Container Styling as per requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px; /* max-w-screen-md equivalent */
+            margin-left: auto;
+            margin-right: auto;
+            height: 60vh;
+            max-height: 450px;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 50vh;
+                max-height: 350px;
+            }
+        }
+        
+        /* Custom UI aesthetics */
+        body {
+            background-color: #fcfcf9; /* Light warm neutral */
+            color: #333333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(220, 220, 210, 0.5);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        .nav-link.active {
+            background-color: #d97706; /* amber-600 */
+            color: white;
+            font-weight: bold;
+        }
+        .tab-btn.active {
+            border-bottom: 4px solid #0f766e; /* teal-600 */
+            color: #0f766e;
+            font-weight: bold;
+        }
+        .flow-line {
+            transition: all 0.5s ease;
+        }
+        .flow-active {
+            background-color: #d97706; /* amber-600 */
+            transform: scaleY(1.5);
+        }
+    </style>
+</head>
+<body>
+
+  <div class="migrate-bar">
+    <a href="/">複利行動家 陳證安</a>
+    <nav>
+      <a href="/">首頁</a>
+      <a href="/tools/">入門小工具</a>
+      <a href="/articles/">進階文章</a>
+      <a href="/papers/">學術研究</a>
+    </nav>
+  </div>
+  <div class="disclaimer" style="margin:16px">本頁僅供教育與自我檢視參考，內容建立在簡化假設之上，不構成投資、保險或稅務建議。實際結果會因個人情境、市場波動與制度條件而異。</div>
+
+  <div class="migrate-page flex flex-col md:flex-row min-h-screen" style="width:100%">
+
+
+    <!-- Chosen Palette: Warm Neutrals (Stone/Amber/Teal) -->
+    <!-- Application Structure Plan: A dashboard-style SPA with a sticky navigation sidebar. This allows users to follow a logical progression: understanding the theory (Brain Code, 90s Rule, 3 Items) and then exploring practical applications (Investment & Career). The interactive chart demonstrates the 90s rule, the CSS grid visually explains the flow diversion of the 3 items, and the tabbed interface provides a clean way to compare use cases. This structure prioritizes active learning and easy comparison without overwhelming the user with a wall of text. -->
+    <!-- Visualization & Content Choices: 
+         1. 90-Second Rule -> Line Chart (Chart.js) -> Toggle "Narrator" line -> Shows the physical reality of emotion vs. mental looping.
+         2. Competitive Volition (3 Items) -> Interactive CSS Grid Blocks -> Hover/Click to divert visual "energy" -> Tangible demonstration of starving the anxiety circuit.
+         3. Application Cases -> Tabbed Cards (DOM manipulation) -> Switch contexts -> Easy consumption of domain-specific advice. 
+         4. NO SVG/Mermaid used. Canvas and HTML/CSS used exclusively. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <nav class="md:w-64 w-full glass-panel md:h-screen sticky top-0 z-50 flex flex-col p-6 border-r border-stone-200">
+        <div class="text-2xl font-black text-stone-800 mb-2">🧠 大腦駭客</div>
+        <p class="text-xs text-stone-500 mb-8 font-bold tracking-widest uppercase">重塑投資與生涯</p>
+        
+        <div class="flex md:flex-col flex-row overflow-x-auto md:overflow-visible gap-2 pb-2">
+            <a href="#intro" class="nav-link active px-4 py-3 rounded-lg text-sm transition-colors whitespace-nowrap">📜 核心發現</a>
+            <a href="#rule90" class="nav-link px-4 py-3 rounded-lg text-sm transition-colors whitespace-nowrap">⏱️ 90秒法則</a>
+            <a href="#three-items" class="nav-link px-4 py-3 rounded-lg text-sm transition-colors whitespace-nowrap">🛠️ 三項清單工具箱</a>
+            <a href="#applications" class="nav-link px-4 py-3 rounded-lg text-sm transition-colors whitespace-nowrap">🎯 實戰應用指南</a>
+        </div>
+    </nav>
+
+    <main class="flex-1 p-6 md:p-12 overflow-y-auto">
+        
+        <div class="max-w-5xl mx-auto space-y-24">
+            
+            <header id="intro" class="pt-8">
+                <div class="inline-block bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-bold mb-4">破解焦慮底層代碼</div>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-stone-900 leading-tight mb-6">撐過90秒、做對3件事：<br><span class="text-teal-700">用腦科學「破關」投資與職涯的卡關時刻</span></h1>
+                
+                <p class="text-lg text-stone-600 leading-relaxed mb-6">
+                    本區塊介紹了哈佛頂尖腦科學家吉爾·泰勒（Jill Bolte Taylor）在親歷左腦中風後的驚人發現。這裡的內容將幫助您理解，我們並非情緒的奴隸，而那些在投資暴跌或職涯受挫時讓我們痛苦不堪的焦慮，其實只是大腦的「物理機制」在作祟。理解這點，是奪回人生控制權的第一步。
+                </p>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                    <p class="text-stone-700">當我們遭遇突發危機（例如：重倉的股票閃崩、突然被公司裁員），大腦杏仁核會立刻捕捉危險，進入戰鬥或逃跑狀態。但只要掌握大腦運作的兩個核心漏洞——<strong>「90秒法則」</strong>與<strong>「競爭性意志（三項清單）」</strong>，我們就能像駭客一樣強制關閉焦慮迴路。</p>
+                </div>
+            </header>
+
+            <section id="rule90" class="scroll-mt-24">
+                <h2 class="text-3xl font-bold text-stone-800 mb-4 border-l-4 border-amber-500 pl-4">被大腦詐騙的「90秒法則」</h2>
+                <p class="text-stone-600 leading-relaxed mb-8">
+                    本區塊透過動態折線圖，視覺化呈現情緒在體內的化學變化過程。您將清楚看到純粹的生理反應與大腦「敘事者」編造故事之間的差異。點擊互動按鈕，體驗「截斷焦慮迴路」後的情緒曲線變化，這能幫助您在下次面臨恐慌時，具象化地意識到只需撐過這短暫的生化潮汐。
+                </p>
+
+                <div class="glass-panel p-6 rounded-3xl mb-8">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-stone-800">情緒的生化潮汐與敘事者陰謀</h3>
+                            <p class="text-sm text-stone-500 mt-1">觀察左腦「敘事者」如何手動延長你的痛苦</p>
+                        </div>
+                        <button id="toggleNarratorBtn" class="bg-teal-700 hover:bg-teal-800 text-white font-bold py-2 px-6 rounded-full transition-colors shadow-md">
+                            關閉「敘事者」(駭入大腦)
+                        </button>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="rule90Chart"></canvas>
+                    </div>
+
+                    <div id="chartInsight" class="mt-6 p-4 bg-stone-50 rounded-xl border-l-4 border-stone-300 text-stone-700 text-sm">
+                        <span class="font-bold">圖表解析：</span> 藍色實線是生理上無可避免的化學物質衝刷，90秒必退。紅色的虛線代表左腦布洛卡區（敘事者）在90秒後不斷翻舊帳、幻想災難（「我完蛋了」、「再不賣就歸零」），這就像射向自己的「第二支箭」，讓焦慮無限輪迴。
+                    </div>
+                </div>
+            </section>
+
+            <section id="three-items" class="scroll-mt-24">
+                <h2 class="text-3xl font-bold text-stone-800 mb-4 border-l-4 border-amber-500 pl-4">競爭性意志與「三項清單」</h2>
+                <p class="text-stone-600 leading-relaxed mb-8">
+                    本區塊利用互動式的流量分配模型，展示「競爭性意志」的運作原理。大腦的血流量與注意力是有限的。當您點擊右側的三個特定任務時，將能看見能量如何從「焦慮迴路」被強制轉移。這個視覺化工具將教會您如何在危機過後，利用具體行動讓焦慮感徹底失去養分。
+                </p>
+
+                <div class="bg-stone-800 text-stone-100 p-8 rounded-3xl overflow-hidden relative shadow-xl">
+                    <div class="mb-8 text-center">
+                        <div class="text-4xl mb-2">🧠 ⚖️</div>
+                        <h3 class="text-2xl font-bold">資源分配駭客行動</h3>
+                        <p class="text-stone-400 mt-2">點擊下方三個清單項目，強制轉移大腦算力</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        <div class="md:col-span-4 flex flex-col items-center">
+                            <div id="anxietyPool" class="w-40 h-40 rounded-full bg-red-900/50 border-4 border-red-500 flex items-center justify-center transition-all duration-700 relative overflow-hidden shadow-[0_0_30px_rgba(239,68,68,0.3)]">
+                                <div id="anxietyWave" class="absolute bottom-0 left-0 right-0 bg-red-600 h-3/4 transition-all duration-700"></div>
+                                <span class="relative z-10 font-bold text-white text-lg tracking-widest drop-shadow-md">焦慮迴路</span>
+                            </div>
+                            <div id="anxietyStatus" class="mt-4 text-red-400 font-bold h-6 transition-opacity">極度活躍中...</div>
+                        </div>
+
+                        <div class="md:col-span-2 hidden md:flex flex-col justify-between h-48 py-4 relative">
+                            <div class="w-full h-2 bg-stone-700 absolute top-1/6 left-0">
+                                <div id="flow1" class="h-full bg-amber-500 w-0 transition-all duration-700"></div>
+                            </div>
+                            <div class="w-full h-2 bg-stone-700 absolute top-1/2 left-0 -translate-y-1/2">
+                                <div id="flow2" class="h-full bg-amber-500 w-0 transition-all duration-700"></div>
+                            </div>
+                            <div class="w-full h-2 bg-stone-700 absolute bottom-1/6 left-0">
+                                <div id="flow3" class="h-full bg-amber-500 w-0 transition-all duration-700"></div>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-6 space-y-4">
+                            <button onclick="activateItem(1)" class="w-full text-left p-4 rounded-xl bg-stone-700/50 border border-stone-600 hover:bg-stone-600 hover:border-amber-500 transition-all group focus:outline-none focus:ring-2 focus:ring-amber-500 relative overflow-hidden">
+                                <div class="absolute inset-0 bg-amber-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                <div class="font-bold text-amber-400 mb-1 flex items-center"><span class="text-xl mr-2">1️⃣</span> 啟動高難度邏輯</div>
+                                <div class="text-sm text-stone-300">想一件值得深度思考的科學或邏輯問題。強制啟動高級皮層。</div>
+                            </button>
+                            
+                            <button onclick="activateItem(2)" class="w-full text-left p-4 rounded-xl bg-stone-700/50 border border-stone-600 hover:bg-stone-600 hover:border-amber-500 transition-all group focus:outline-none focus:ring-2 focus:ring-amber-500 relative overflow-hidden">
+                                <div class="absolute inset-0 bg-amber-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                <div class="font-bold text-amber-400 mb-1 flex items-center"><span class="text-xl mr-2">2️⃣</span> 啟動正向回饋</div>
+                                <div class="text-sm text-stone-300">想一件帶來極大愉悅的事物。啟動邊緣系統的正向放電。</div>
+                            </button>
+
+                            <button onclick="activateItem(3)" class="w-full text-left p-4 rounded-xl bg-stone-700/50 border border-stone-600 hover:bg-stone-600 hover:border-amber-500 transition-all group focus:outline-none focus:ring-2 focus:ring-amber-500 relative overflow-hidden">
+                                <div class="absolute inset-0 bg-amber-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                <div class="font-bold text-amber-400 mb-1 flex items-center"><span class="text-xl mr-2">3️⃣</span> 專注當下行動</div>
+                                <div class="text-sm text-stone-300">做一件當下能帶來成就感的小事。截斷對未來的過度預測。</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="applications" class="scroll-mt-24 pb-24">
+                <h2 class="text-3xl font-bold text-stone-800 mb-4 border-l-4 border-amber-500 pl-4">實戰應用指南</h2>
+                <p class="text-stone-600 leading-relaxed mb-8">
+                    理論需要實踐。本區塊將前面的「90秒法則」與「三項清單」整合為具體的行動指南。您可以透過切換上方的標籤，查看這些腦科學技巧如何分別應用在「投資理財」與「生涯規劃」這兩個最容易引發現代人焦慮的領域。找出最適合您當前困境的對策。
+                </p>
+
+                <div class="glass-panel rounded-3xl overflow-hidden shadow-lg border border-stone-200">
+                    <div class="flex border-b border-stone-200 bg-white/50">
+                        <button onclick="switchTab('invest')" id="tab-invest" class="tab-btn active flex-1 py-4 text-center font-bold text-lg transition-colors hover:bg-stone-50">
+                            📈 投資理財應用
+                        </button>
+                        <button onclick="switchTab('career')" id="tab-career" class="tab-btn flex-1 py-4 text-center font-bold text-stone-500 text-lg transition-colors hover:bg-stone-50">
+                            💼 生涯規劃應用
+                        </button>
+                    </div>
+
+                    <div class="p-8 bg-white min-h-[400px]">
+                        
+                        <div id="content-invest" class="space-y-8 animate-fade-in block">
+                            <div class="bg-red-50 p-6 rounded-2xl border border-red-100">
+                                <div class="text-red-800 font-bold text-lg mb-2">⚠️ 觸發情境：股市大跌，帳面資產瞬間蒸發 20%</div>
+                                <div class="grid md:grid-cols-2 gap-4 mt-4">
+                                    <div class="bg-white p-4 rounded-xl shadow-sm">
+                                        <div class="text-stone-500 text-xs font-bold uppercase mb-1">駭客行動 (前 90 秒)</div>
+                                        <div class="text-stone-800">當心跳加速、準備按下「全部平倉」時，<strong>看著手錶強迫自己什麼都不做</strong>，純粹接納這 90 秒的生理不適感。</div>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-xl shadow-sm">
+                                        <div class="text-stone-500 text-xs font-bold uppercase mb-1">停止敘事 (90 秒後)</div>
+                                        <div class="text-stone-800">拒絕左腦「再不賣就歸零」的災難幻想。化學物質退去後，用理智評估公司基本面是否改變，<strong>不對自己射出第二支箭。</strong></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 class="font-bold text-xl text-stone-800 mb-4 border-b pb-2">三項清單實戰調校</h4>
+                                <div class="space-y-4">
+                                    <div class="flex items-start bg-stone-50 p-4 rounded-xl">
+                                        <div class="text-2xl mr-4 mt-1">1️⃣</div>
+                                        <div>
+                                            <div class="font-bold text-teal-800 mb-1">啟動高難度邏輯 (不看盤，看財報)</div>
+                                            <p class="text-stone-600 text-sm">當市場波動讓你坐立難安時，不要看盤。去打開該公司的財報，計算它的自由現金流；或是去研究一個全新的產業技術（例如 AI 供應鏈的底層邏輯）。</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start bg-stone-50 p-4 rounded-xl">
+                                        <div class="text-2xl mr-4 mt-1">2️⃣</div>
+                                        <div>
+                                            <div class="font-bold text-teal-800 mb-1">啟動正向回饋 (回想投資初衷)</div>
+                                            <p class="text-stone-600 text-sm">在虧損懊惱時，去回想或實際體驗極度快樂的事：陪伴家人、吃一頓美食、或是想像財務自由後的旅行畫面。用邊緣系統的「喜悅」去對沖恐懼。</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start bg-stone-50 p-4 rounded-xl">
+                                        <div class="text-2xl mr-4 mt-1">3️⃣</div>
+                                        <div>
+                                            <div class="font-bold text-teal-800 mb-1">專注當下行動 (奪回掌控感)</div>
+                                            <p class="text-stone-600 text-sm">焦慮源於「失控感」。現在立刻去做能完全掌控的微小行動：把閒置資金設定好定期定額、閱讀理財書籍的一個章節、或單純整理記帳本。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="content-career" class="space-y-8 animate-fade-in hidden">
+                            <div class="bg-orange-50 p-6 rounded-2xl border border-orange-100">
+                                <div class="text-orange-800 font-bold text-lg mb-2">⚠️ 觸發情境：面試被拒絕，或看著同儕升職加薪產生巨大焦慮</div>
+                                <div class="grid md:grid-cols-2 gap-4 mt-4">
+                                    <div class="bg-white p-4 rounded-xl shadow-sm">
+                                        <div class="text-stone-500 text-xs font-bold uppercase mb-1">駭客行動 (前 90 秒)</div>
+                                        <div class="text-stone-800">當嫉妒或自我否定的情緒湧上時，<strong>給自己 90 秒的時間去接納</strong>這種「胸口發緊、不舒服」的生理反應。</div>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-xl shadow-sm">
+                                        <div class="text-stone-500 text-xs font-bold uppercase mb-1">停止敘事 (90 秒後)</div>
+                                        <div class="text-stone-800">拒絕大腦編寫「我比不上別人」的劇本。告訴焦慮的左腦：「謝謝提醒，但我現在要回到現實了。」<strong>斬斷焦慮迴路供電，客觀檢視優勢。</strong></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 class="font-bold text-xl text-stone-800 mb-4 border-b pb-2">三項清單實戰調校</h4>
+                                <div class="space-y-4">
+                                    <div class="flex items-start bg-stone-50 p-4 rounded-xl">
+                                        <div class="text-2xl mr-4 mt-1">1️⃣</div>
+                                        <div>
+                                            <div class="font-bold text-amber-700 mb-1">啟動高難度邏輯 (客觀資料分析)</div>
+                                            <p class="text-stone-600 text-sm">將模糊的職涯焦慮轉化為邏輯分析。製作 SWOT 分析表，或研究目標職位的 10 份徵才條件，歸納出必須具備的核心技能樹。用資料取代擔憂。</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start bg-stone-50 p-4 rounded-xl">
+                                        <div class="text-2xl mr-4 mt-1">2️⃣</div>
+                                        <div>
+                                            <div class="font-bold text-amber-700 mb-1">啟動正向回饋 (找回內在動機)</div>
+                                            <p class="text-stone-600 text-sm">職涯低谷時，回想過去工作中「進入心流」的瞬間，或某次成功解決問題後獲得的純粹成就感。這股能量能幫你抵抗外界評價帶來的自我懷疑。</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start bg-stone-50 p-4 rounded-xl">
+                                        <div class="text-2xl mr-4 mt-1">3️⃣</div>
+                                        <div>
+                                            <div class="font-bold text-amber-700 mb-1">專注當下行動 (截斷未來預測)</div>
+                                            <p class="text-stone-600 text-sm">不要空想「五年後要爬到什麼位置」。把焦點拉回今天：修改履歷表的一句話、發送一封人脈 Email、或報名線上課程。建立「我有能力改變」的自信。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        // Data and State
+        const state = {
+            narratorActive: true,
+            activeItem: 0
+        };
+
+        // ScrollSpy logic for Navigation
+        const sections = document.querySelectorAll('section, header');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Chart.js Setup (90 Second Rule)
+        const ctx = document.getElementById('rule90Chart').getContext('2d');
+        
+        // Generate time labels
+        const labels = Array.from({length: 30}, (_, i) => i * 10); 
+        
+        // Data generation functions
+        const generatePhysicalData = () => {
+            return labels.map(t => {
+                // Bell curve peaking around 45s, near zero by 90s
+                return 100 * Math.exp(-Math.pow(t - 45, 2) / (2 * Math.pow(20, 2)));
+            });
+        };
+
+        const generateNarratorData = () => {
+            return labels.map(t => {
+                if (t < 60) return null; // Narrator kicks in later
+                // Stays high and loops
+                return 40 + Math.sin(t / 10) * 15 + Math.random() * 10;
+            });
+        };
+
+        const chartConfig = {
+            type: 'line',
+            data: {
+                labels: labels.map(l => l + 's'),
+                datasets: [
+                    {
+                        label: '純生理生化潮汐 (90秒退去)',
+                        data: generatePhysicalData(),
+                        borderColor: '#0284c7', // sky-600
+                        backgroundColor: 'rgba(2, 132, 199, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 0
+                    },
+                    {
+                        label: '敘事者的幻覺 (無限迴圈)',
+                        data: generateNarratorData(),
+                        borderColor: '#ef4444', // red-500
+                        borderWidth: 3,
+                        borderDash: [5, 5],
+                        fill: false,
+                        tension: 0.3,
+                        pointRadius: 0
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                plugins: {
+                    tooltip: {
+                        backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                        titleColor: '#333',
+                        bodyColor: '#666',
+                        borderColor: '#ddd',
+                        borderWidth: 1,
+                        padding: 10,
+                        displayColors: true,
+                    },
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            font: { family: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif", size: 13 }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: '時間 (秒)' },
+                        grid: { display: false }
+                    },
+                    y: {
+                        title: { display: true, text: '壓力賀爾蒙濃度' },
+                        suggestedMin: 0,
+                        suggestedMax: 110,
+                        ticks: { display: false }
+                    }
+                },
+                animation: { duration: 800 }
+            }
+        };
+
+        const rule90Chart = new Chart(ctx, chartConfig);
+
+        // Interaction: Toggle Narrator
+        const toggleBtn = document.getElementById('toggleNarratorBtn');
+        const insightBox = document.getElementById('chartInsight');
+
+        toggleBtn.addEventListener('click', () => {
+            state.narratorActive = !state.narratorActive;
+            
+            if (state.narratorActive) {
+                rule90Chart.data.datasets[1].hidden = false;
+                toggleBtn.innerText = '關閉「敘事者」(駭入大腦)';
+                toggleBtn.classList.replace('bg-stone-500', 'bg-teal-700');
+                toggleBtn.classList.replace('hover:bg-stone-600', 'hover:bg-teal-800');
+                insightBox.innerHTML = '<span class="font-bold">圖表解析：</span> 藍色實線是生理上無可避免的化學物質衝刷，90秒必退。紅色的虛線代表左腦布洛卡區（敘事者）在90秒後不斷翻舊帳、幻想災難，讓焦慮無限輪迴。';
+                insightBox.classList.remove('border-teal-500', 'bg-teal-50');
+                insightBox.classList.add('border-stone-300', 'bg-stone-50');
+            } else {
+                rule90Chart.data.datasets[1].hidden = true;
+                toggleBtn.innerText = '開啟「敘事者」(恢復常態)';
+                toggleBtn.classList.replace('bg-teal-700', 'bg-stone-500');
+                toggleBtn.classList.replace('hover:bg-teal-800', 'hover:bg-stone-600');
+                insightBox.innerHTML = '<span class="font-bold">駭客成功！</span> 當你拒絕給焦慮迴路供電，停止編造災難故事後，你會發現 90 秒過後，情緒的波浪自然平息，此時你已經奪回了高級皮層（理智）的控制權。';
+                insightBox.classList.remove('border-stone-300', 'bg-stone-50');
+                insightBox.classList.add('border-teal-500', 'bg-teal-50');
+            }
+            rule90Chart.update();
+        });
+
+        // Interaction: 3 Items Diagram
+        window.activateItem = function(itemNum) {
+            // Reset flows
+            document.getElementById('flow1').style.width = '0';
+            document.getElementById('flow2').style.width = '0';
+            document.getElementById('flow3').style.width = '0';
+            
+            // Activate selected flow
+            document.getElementById(`flow${itemNum}`).style.width = '100%';
+            
+            // Dim Anxiety Pool
+            const wave = document.getElementById('anxietyWave');
+            const status = document.getElementById('anxietyStatus');
+            const pool = document.getElementById('anxietyPool');
+
+            wave.style.height = '10%'; // Dramatically reduce red level
+            pool.classList.remove('border-red-500', 'shadow-[0_0_30px_rgba(239,68,68,0.3)]');
+            pool.classList.add('border-stone-600');
+            
+            status.innerText = '焦慮迴路已斷電熄火';
+            status.classList.remove('text-red-400');
+            status.classList.add('text-stone-500');
+
+            // Reset pool after 3 seconds to encourage playing
+            clearTimeout(window.poolResetTimeout);
+            window.poolResetTimeout = setTimeout(() => {
+                document.getElementById(`flow${itemNum}`).style.width = '0';
+                wave.style.height = '75%';
+                pool.classList.add('border-red-500', 'shadow-[0_0_30px_rgba(239,68,68,0.3)]');
+                pool.classList.remove('border-stone-600');
+                status.innerText = '極度活躍中...';
+                status.classList.add('text-red-400');
+                status.classList.remove('text-stone-500');
+            }, 4000);
+        };
+
+        // Interaction: Tab Switching
+        window.switchTab = function(tabName) {
+            const tabs = ['invest', 'career'];
+            tabs.forEach(t => {
+                document.getElementById(`tab-${t}`).classList.remove('active', 'text-stone-800', 'border-teal-600');
+                document.getElementById(`tab-${t}`).classList.add('text-stone-500');
+                document.getElementById(`content-${t}`).classList.add('hidden');
+                document.getElementById(`content-${t}`).classList.remove('block');
+            });
+
+            document.getElementById(`tab-${tabName}`).classList.add('active', 'text-stone-800');
+            document.getElementById(`tab-${tabName}`).classList.remove('text-stone-500');
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+            document.getElementById(`content-${tabName}`).classList.add('block');
+        };
+    </script>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ・ 原文遷自 GO GO BRIAN Google Sites</div>
+    </div>
+  </footer>
+</body>
+</html>

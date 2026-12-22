@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <link rel="canonical" href="https://gogobrian888-bot.github.io/articles/quantitative-wealth-discipline/" />
+  <meta name="description" content="用紀律與回測思維看待財富期望值，減少情緒化進出。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="用量化紀律最佳化財富期望值" />
+  <meta property="og:description" content="用紀律與回測思維看待財富期望值，減少情緒化進出。" />
+  <meta property="og:url" content="https://gogobrian888-bot.github.io/articles/quantitative-wealth-discipline/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "用量化紀律最佳化財富期望值",
+    "name": "用量化紀律最佳化財富期望值",
+    "description": "用紀律與回測思維看待財富期望值，減少情緒化進出。",
+    "author": {
+      "@type": "Person",
+      "name": "複利行動家 陳證安",
+      "alternateName": "陳證安",
+      "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0001-7776-8742"},
+      "url": "https://orcid.org/0009-0001-7776-8742"
+    },
+    "url": "https://gogobrian888-bot.github.io/articles/quantitative-wealth-discipline/",
+    "inLanguage": "zh-Hant",
+    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+  }
+  </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用量化紀律最佳化財富期望值｜進階文章</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Sophisticated Slate & Navy (Gray-900), Sky Blue (Primary Action), and Muted Rose (Error/Bias). Background is an ultra-light gray for a clean, premium feel. -->
+    <!-- Application Structure Plan: A static but visually rich single-page scroll. All interactive elements have been converted to direct displays ("Drawn/Written Out") to ensure the user can consume all insights immediately. This linear narrative structure prioritizes information density and clarity. -->
+    <!-- Visualization & Content Choices: 1. Line Chart (Chart.js) showing BOTH ideal and crash data immediately. 2. Loss Aversion Horizontal Bar. 3. Detailed Information Cards for Decision Styles (No flip). CONFIRMED: NO SVG or Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body { 
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; 
+            background-color: #f8fafc; 
+            color: #1e293b; 
+            scroll-behavior: smooth;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 850px; 
+            margin: 0 auto; 
+            height: 45vh; 
+            max-height: 420px; 
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body>
+
+  <div class="migrate-bar">
+    <a href="/">複利行動家 陳證安</a>
+    <nav>
+      <a href="/">首頁</a>
+      <a href="/tools/">入門小工具</a>
+      <a href="/articles/">進階文章</a>
+      <a href="/papers/">學術研究</a>
+    </nav>
+  </div>
+  <div class="disclaimer" style="margin:16px">本頁僅供教育與自我檢視參考，內容建立在簡化假設之上，不構成投資、保險或稅務建議。實際結果會因個人情境、市場波動與制度條件而異。</div>
+
+  <div class="migrate-page antialiased" style="width:100%">
+
+
+    <header class="bg-white/80 backdrop-blur-md border-b border-slate-200 p-5 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-sky-600 rounded-lg flex items-center justify-center text-white font-bold">Q</div>
+                <h1 class="text-xl font-bold tracking-tight text-slate-800">量化紀律 <span class="text-sky-600 font-medium">| 財富期望值錨定</span></h1>
+            </div>
+            <div class="hidden md:block text-xs font-semibold text-slate-400 uppercase tracking-widest">資料研究與壓力回測</div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto p-6 md:p-12 space-y-24">
+        
+        <!-- Section 0: Intro -->
+        <section id="intro" class="reveal visible">
+            <div class="relative p-10 md:p-16 rounded-[2.5rem] bg-gradient-to-br from-slate-900 to-slate-800 text-white overflow-hidden shadow-2xl">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-block px-4 py-1 rounded-full bg-sky-500/20 text-sky-400 text-sm font-semibold mb-6">資料驅動</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-8 leading-tight">既然回不去了，就用<span class="text-sky-400">量化紀律</span>鎖定你的期望值！</h2>
+                    <p class="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed font-light">
+                        「如果十年前買了某檔股票...」這種幻想是危險的心理旅行。投資的真正挑戰在於如何與大腦的認知偏誤共存。我們不追求完美，而是透過資料將情緒從決策中撥離。
+                    </p>
+                    <div class="flex items-center space-x-4">
+                        <div class="h-12 w-1 bg-sky-500"></div>
+                        <p class="text-slate-400 text-base italic">利用資料分析作為理性的第二大腦，在混沌市場中重塑財富軌跡。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Stress Test -->
+        <section id="stress-test" class="reveal">
+            <div class="mb-12 text-center md:text-left">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 flex items-center justify-center md:justify-start">
+                    <span class="w-8 h-8 bg-slate-100 rounded-full flex items-center justify-center text-sm mr-3">01</span>
+                    量化模擬：打破倖存者偏差的壓力回測
+                </h2>
+                <p class="text-slate-500 max-w-2xl leading-relaxed">
+                    回測的目的是模擬極端情境下的真實反應。下圖直接呈現了「腦中理想」與「現實衝突」的對比，這能幫助你提前校準風險承受度。
+                </p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-8 md:p-12">
+                <div class="mb-10">
+                    <h3 class="text-xl font-bold text-slate-800">黑天鵝壓力模擬儀表板</h3>
+                    <p class="text-sm text-slate-400">資料來源：歷史極端事件波動模擬 (已加載現實衝擊資料)</p>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="stressTestChart"></canvas>
+                </div>
+
+                <div class="mt-12 p-6 bg-rose-50 border border-rose-100 rounded-2xl text-rose-900">
+                    <div class="flex items-start">
+                        <span class="text-2xl mr-4">⚠️</span>
+                        <div>
+                            <strong class="block text-lg mb-1">殘酷真相：</strong>
+                            <p class="text-sm leading-relaxed opacity-80">
+                                紅色實線代表了現實中的非線性跌幅。當資產下跌 40% 時，人類大腦的杏仁核會接管決策。唯有透過預先的量化回測，你才能在真實崩盤時「冷酷」地執行既定策略，而非在恐慌中放棄資產。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Chaos -->
+        <section id="chaos" class="reveal">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="md:col-span-1">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-6">二、 敬畏混沌<br><span class="text-sky-600">蝴蝶效應</span></h2>
+                    <p class="text-slate-500 leading-relaxed mb-6">
+                        金融市場是充滿變數的系統。微小的資料擾動可能引發連鎖反應。我們不當「神算」，而是當「風險捕捉者」。
+                    </p>
+                </div>
+                <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="p-8 rounded-3xl bg-white border border-slate-100 shadow-sm">
+                        <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center text-2xl mb-6">🦋</div>
+                        <h3 class="font-bold text-slate-800 text-lg mb-3">確定性錯覺</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">放棄預測精準點位。市場在短期內充滿隨機性，資料研究是為了識別概率分佈，而非尋求唯一的標準答案。</p>
+                    </div>
+                    <div class="p-8 rounded-3xl bg-white border border-slate-100 shadow-sm border-t-4 border-t-sky-500">
+                        <div class="w-12 h-12 bg-sky-50 text-sky-600 rounded-2xl flex items-center justify-center text-2xl mb-6">🛡️</div>
+                        <h3 class="font-bold text-slate-800 text-lg mb-3">反脆弱護城河</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">利用大資料分析市場情緒。當恐慌指數溢出時，資料會告訴你這正是「捕獲期望值」的最佳戰略位置。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Decision Style -->
+        <section id="decision-style" class="reveal">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">三、 決策風格深度解析</h2>
+                <p class="text-slate-500 max-w-xl mx-auto">
+                    行為經濟學家指出，決策風格決定了投資的終局。下表列出了兩類決策者的心理特徵與量化策略應對。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-20">
+                <div class="bg-white border-t-4 border-rose-500 rounded-3xl p-10 shadow-sm">
+                    <div class="w-16 h-16 bg-rose-50 text-rose-500 rounded-full flex items-center justify-center text-3xl mb-6">📉</div>
+                    <h3 class="text-2xl font-bold text-slate-800">最大化者 (Maximizers)</h3>
+                    <p class="text-rose-600 text-xs font-bold uppercase tracking-widest mt-2 mb-6">追求絕對完美</p>
+                    <div class="space-y-4">
+                        <p class="text-slate-600 leading-relaxed border-l-2 border-slate-100 pl-4">
+                            <strong>心理特徵：</strong> 渴望買在最低、賣在最高。極易體驗到高強度的焦慮與內耗。
+                        </p>
+                        <p class="text-slate-600 leading-relaxed border-l-2 border-slate-100 pl-4">
+                            <strong>後果：</strong> 大腦會不斷反芻過去的錯誤，最終在巨大的心理壓力下導致決策崩潰。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white border-t-4 border-sky-500 rounded-3xl p-10 shadow-sm">
+                    <div class="w-16 h-16 bg-sky-50 text-sky-500 rounded-full flex items-center justify-center text-3xl mb-6">🎯</div>
+                    <h3 class="text-2xl font-bold text-slate-800">滿足化者 (Satisficers)</h3>
+                    <p class="text-sky-600 text-xs font-bold uppercase tracking-widest mt-2 mb-6">追求足夠優秀</p>
+                    <div class="space-y-4">
+                        <p class="text-slate-600 leading-relaxed border-l-2 border-slate-100 pl-4">
+                            <strong>心理特徵：</strong> 尋求「夠好就好」的策略，追求與市場共存的平均報酬。
+                        </p>
+                        <p class="text-slate-600 leading-relaxed border-l-2 border-slate-100 pl-4">
+                            <strong>優勢：</strong> 他們能將執行權交給自動化系統，在長期投資中贏得最珍貴的心理餘裕。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-[2rem] p-8 md:p-12 flex flex-col lg:flex-row items-center gap-12">
+                <div class="flex-1">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6">損失規避：心理痛感的視覺化</h3>
+                    <p class="text-slate-600 leading-relaxed mb-8">
+                        康納曼的前景理論證實：失去的痛苦是得到的 <strong>2 - 2.5 倍</strong>。這就是為什麼「決策癱瘓」總是發生。資料研究幫助我們規避這種不對稱的痛苦。
+                    </p>
+                    <div class="flex space-x-6">
+                        <div class="flex items-center text-xs font-semibold text-slate-400">
+                            <span class="w-3 h-3 bg-sky-400 rounded-full mr-2"></span> 獲利快樂
+                        </div>
+                        <div class="flex items-center text-xs font-semibold text-slate-400">
+                            <span class="w-3 h-3 bg-rose-400 rounded-full mr-2"></span> 損失痛感 (規避對象)
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full lg:w-96">
+                    <div class="chart-container" style="height: 240px;">
+                        <canvas id="lossAversionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Blueprint -->
+        <section id="blueprint" class="reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">四、 資料協作的終極藍圖</h2>
+                <p class="text-slate-500">不再糾結於「過去」，專注於「系統」與「意義」。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-slate-200 rounded-[2rem] overflow-hidden shadow-lg border border-slate-200">
+                <div class="bg-white p-10 md:p-14">
+                    <div class="text-4xl mb-6">🤖</div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4">系統的任務 (How)</h3>
+                    <ul class="space-y-5 text-slate-600">
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-sky-500 rounded-full mr-4"></span> 處理非線性複雜運算</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-sky-500 rounded-full mr-4"></span> 執行壓力測試與蒙地卡羅模擬</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-sky-500 rounded-full mr-4"></span> 徹底屏除情緒干擾的自動執行</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-10 md:p-14 border-l border-slate-100">
+                    <div class="text-4xl mb-6">🧠</div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4">人類的任務 (Why)</h3>
+                    <ul class="space-y-5 text-slate-600">
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-rose-500 rounded-full mr-4"></span> 賦予財富終極的生活意義</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-rose-500 rounded-full mr-4"></span> 定義個人絕對風險的底線</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-rose-500 rounded-full mr-4"></span> 策劃生命週期的長期財務目標</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-20 text-center py-16 px-8 bg-slate-900 text-white rounded-[3rem] shadow-2xl relative overflow-hidden">
+                <div class="absolute inset-0 bg-sky-500/5 pointer-events-none"></div>
+                <h3 class="text-2xl font-bold mb-6 italic">「回不去的是時間，但能留下的是紀律。」</h3>
+                <p class="text-slate-400 leading-relaxed max-w-2xl mx-auto">
+                    拋棄時光機的幻想。最好的投資時機也許是十年前，但第二好的時機，永遠是現在開啟「資料與理性協作」的這一刻。
+                </p>
+                <div class="mt-10 flex justify-center space-x-2">
+                    <span class="w-2 h-2 bg-sky-400 rounded-full"></span>
+                    <span class="w-2 h-2 bg-sky-300 rounded-full"></span>
+                    <span class="w-2 h-2 bg-sky-200 rounded-full"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Disclaimer Section -->
+        <section class="reveal pt-0">
+            <div class="p-8 border-t border-slate-100">
+                <p class="text-[10px] md:text-xs text-slate-400 leading-relaxed text-center uppercase tracking-wider">
+                    <strong>投資風險警語：</strong> 投資具有風險，過往績效不代表未來結果之承諾。本網頁所載之資料研究、壓力模擬及分析內容僅供教育與學術研究參考，不構成任何形式之投資建議、招攬或要約。進行任何投資決策前，應審慎評估個人財務狀況與風險承受能力，並諮詢合格之財務顧問。
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 p-10 text-center">
+        <p class="text-slate-400 text-xs font-medium uppercase tracking-widest">© 2026 量化心理學資料中心 | 資料研究驅動投資決策</p>
+    </footer>
+
+    <script>
+        const state = { charts: {} };
+        const stressTestLabels = Array.from({length: 24}, (_, i) => `M ${i+1}`);
+        const baseData = [100, 105, 112, 118, 125, 130, 140, 155, 170, 185, 200, 220, 240, 260, 280, 290, 310, 330, 350, 370, 390, 410, 430, 450];
+        const crashData = [100, 105, 112, 118, 125, 130, 140, 155, 170, 185, 200, 220, 180, 150, 130, 140, 160, 175, 190, 210, 230, 245, 260, 280];
+
+        function initStressTestChart() {
+            const ctx = document.getElementById('stressTestChart').getContext('2d');
+            state.charts.stressTest = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: stressTestLabels,
+                    datasets: [
+                        {
+                            label: '期望趨勢 (腦中理想)',
+                            data: baseData,
+                            borderColor: '#94a3b8',
+                            borderWidth: 2,
+                            pointRadius: 0,
+                            borderDash: [6, 4],
+                            fill: false,
+                            tension: 0.4
+                        },
+                        {
+                            label: '市場衝擊 (現實模擬)',
+                            data: crashData,
+                            borderColor: '#f43f5e',
+                            backgroundColor: 'rgba(244, 63, 94, 0.05)',
+                            borderWidth: 3,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#f43f5e',
+                            fill: true,
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { display: true, position: 'top', labels: { boxWidth: 10, usePointStyle: true, font: { size: 11, weight: '600' } } },
+                        tooltip: { backgroundColor: '#1e293b', padding: 12 }
+                    },
+                    scales: {
+                        y: { grid: { color: '#f1f5f9' }, ticks: { color: '#94a3b8', font: { size: 10 } } },
+                        x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 } } }
+                    }
+                }
+            });
+        }
+
+        function initLossAversionChart() {
+            const ctx = document.getElementById('lossAversionChart').getContext('2d');
+            state.charts.lossAversion = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['得到 10 萬', '失去 10 萬'],
+                    datasets: [{
+                        data: [1, -2.5],
+                        backgroundColor: ['#38bdf8', '#fb7185'],
+                        borderRadius: 12,
+                        barThickness: 32
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { enabled: true }
+                    },
+                    scales: {
+                        x: { 
+                            min: -3, max: 2, 
+                            grid: { color: '#f1f5f9' },
+                            ticks: { 
+                                callback: value => value === 0 ? '平靜' : (value > 0 ? '快樂' : '痛苦'),
+                                font: { size: 10, weight: '600' }
+                            }
+                        },
+                        y: { display: false }
+                    }
+                }
+            });
+        }
+
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add("visible");
+                }
+            });
+        }
+
+        window.addEventListener("scroll", reveal);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initStressTestChart();
+            initLossAversionChart();
+            reveal();
+        });
+    </script>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ・ 原文遷自 GO GO BRIAN Google Sites</div>
+    </div>
+  </footer>
+</body>
+</html>

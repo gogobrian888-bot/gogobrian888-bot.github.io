@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <link rel="canonical" href="https://gogobrian888-bot.github.io/articles/vanishing-harvest/" />
+  <meta name="description" content="找出人生藍圖裡常被忽略的核心變數，避免成果在不知不覺中流失。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="為什麼辛苦累積的果實，總在不經意間消逝？" />
+  <meta property="og:description" content="找出人生藍圖裡常被忽略的核心變數，避免成果在不知不覺中流失。" />
+  <meta property="og:url" content="https://gogobrian888-bot.github.io/articles/vanishing-harvest/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "為什麼辛苦累積的果實，總在不經意間消逝？",
+    "name": "為什麼辛苦累積的果實，總在不經意間消逝？",
+    "description": "找出人生藍圖裡常被忽略的核心變數，避免成果在不知不覺中流失。",
+    "author": {
+      "@type": "Person",
+      "name": "複利行動家 陳證安",
+      "alternateName": "陳證安",
+      "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0001-7776-8742"},
+      "url": "https://orcid.org/0009-0001-7776-8742"
+    },
+    "url": "https://gogobrian888-bot.github.io/articles/vanishing-harvest/",
+    "inLanguage": "zh-Hant",
+    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+  }
+  </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>為什麼辛苦累積的果實，總在不經意間消逝？｜進階文章</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfeff',
+                            100: '#cffafe',
+                            500: '#00F0FF', /* 完美還原截圖中的螢光青色 */
+                            600: '#00D1E0',
+                            700: '#0891b2',
+                            900: '#164e63',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Noto Sans TC', sans-serif; }
+        .hero-pattern {
+            background-color: #263140; /* 對齊截圖的深灰藍色背景 */
+            background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1.5px, transparent 1.5px);
+            background-size: 32px 32px; /* 截圖中的點狀陣列 */
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        
+        /* 自訂動畫設定 */
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 滾動顯示的初始狀態 */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+  <div class="migrate-bar">
+    <a href="/">複利行動家 陳證安</a>
+    <nav>
+      <a href="/">首頁</a>
+      <a href="/tools/">入門小工具</a>
+      <a href="/articles/">進階文章</a>
+      <a href="/papers/">學術研究</a>
+    </nav>
+  </div>
+  <div class="disclaimer" style="margin:16px">本頁僅供教育與自我檢視參考，內容建立在簡化假設之上，不構成投資、保險或稅務建議。實際結果會因個人情境、市場波動與制度條件而異。</div>
+
+  <div class="migrate-page bg-gray-50 text-gray-800 antialiased selection:bg-brand-500 selection:text-white" style="width:100%">
+
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 glass-panel border-b border-transparent transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i data-lucide="compass" class="text-brand-500 h-6 w-6"></i>
+                    <span class="font-bold text-xl tracking-wider text-gray-900">LifeBlueprint</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#intro" class="text-gray-600 hover:text-brand-500 transition-colors font-medium">前言</a>
+                    <a href="#gap" class="text-gray-600 hover:text-brand-500 transition-colors font-medium">隱形缺口</a>
+                    <a href="#strategy" class="text-gray-600 hover:text-brand-500 transition-colors font-medium">三大提案</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (移除了強制高度 min-h-[60vh]，並縮減上下 padding) -->
+    <header class="hero-pattern relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden flex items-center justify-center">
+        
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fade-in-up">
+            <!-- 上方標籤 (符合截圖的框線樣式) -->
+            <div class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full border border-brand-500 bg-brand-500/10 text-brand-500 mb-6">
+                <i data-lucide="trending-down" class="w-4 h-4"></i>
+                <span class="text-sm font-medium tracking-wide">資源管理與風險防護</span>
+            </div>
+            
+            <!-- 標題 (符合截圖的排版與青色強調文字) -->
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-4 tracking-wide">
+                為什麼辛苦累積的果實，<br class="hidden md:block"/>
+                <span class="text-brand-500 drop-shadow-[0_0_10px_rgba(0,240,255,0.3)]">總在不經意間消逝？</span>
+            </h1>
+            
+            <p class="mt-4 max-w-2xl text-lg text-gray-300 mx-auto font-light tracking-wide">
+                揭開人生藍圖中被遺漏的『核心變數』，重新掌握生命資產的主控權。
+            </p>
+            
+            <!-- 下方按鈕 (符合截圖的青色按鈕與發光效果) -->
+            <div class="mt-8 flex justify-center gap-4">
+                <a href="#strategy" class="bg-brand-500 hover:bg-brand-600 text-white px-8 py-3 rounded-lg font-bold transition-all shadow-[0_0_20px_rgba(0,240,255,0.3)] hover:shadow-[0_0_25px_rgba(0,240,255,0.5)] flex items-center gap-2 hover:-translate-y-1">
+                    探索防護策略 <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section: Intro / The Core Variable -->
+    <section id="intro" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">被遺漏的隱形變數</h2>
+                <div class="w-16 h-1 bg-brand-500 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="prose prose-lg text-gray-600 leading-relaxed mx-auto">
+                <p class="mb-6 text-xl text-brand-700 font-medium text-center bg-brand-50 py-4 px-6 rounded-xl border border-brand-100">
+                    「維繫生命與健康品質的代價正超出預期。」
+                </p>
+                <p class="mb-6">
+                    在規劃人生藍圖時，我們習慣將目光投向那些能讓資產增值的標的。然而，多數人卻忽略了一個隱藏在底層、足以瞬間改變所有產出結構的隱形變數。
+                </p>
+                <p class="mb-6">
+                    過去，我們認為穩定的環境能提供基礎的支持。但從資源配置的角度來看，這種基礎保護正逐漸演變為「最底層的緩衝」。隨著人口結構變遷與創新技術的演進，尋求進階的機能復原與照護，已從極少數人的特權，轉變為每個人在生命歷程中必然面臨的大規模資源流出。
+                </p>
+                <p>
+                    面對這場關於身心與成果的長跑，我們不能只具備被動承受的思維，更需要建立<strong>「資源管理與風險防護」</strong>的戰略高度，並善用 AI 人工智慧等新科技工具，來捍衛我們辛苦累積的人生資產。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: The Hidden Gap -->
+    <section id="gap" class="py-20 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <div class="mb-10 lg:mb-0 reveal-on-scroll">
+                    <div class="p-8 bg-white rounded-2xl shadow-xl shadow-slate-200/50 border border-gray-100 relative overflow-hidden transition-transform hover:-translate-y-1 duration-300">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-red-50 rounded-bl-full -z-10"></div>
+                        <i data-lucide="alert-triangle" class="text-red-500 w-12 h-12 mb-6"></i>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">隱形缺口：被低估的產出損耗與支出擴張</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            在管理資源時，我們最擔憂「未知的消耗」，而現在的環境正是如此。根據相關調查資料顯示，大眾在修復機能與日常照護上的資源投入比例，正以驚人的速度攀升。
+                        </p>
+                        
+                        <!-- 重新設計的「五分之一」視覺化重點區塊 -->
+                        <div class="bg-red-50/80 border border-red-100 p-5 sm:p-6 mt-8 rounded-xl relative overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="absolute top-0 left-0 w-1 h-full bg-red-500"></div>
+                            
+                            <div class="flex flex-col sm:flex-row items-center gap-5">
+                                <!-- CSS 圓餅圖：五分之一 (20%) -->
+                                <div class="flex-shrink-0 relative w-20 h-20 rounded-full bg-[conic-gradient(#ef4444_20%,#e5e7eb_0)] shadow-inner flex items-center justify-center transform hover:scale-105 transition-transform">
+                                    <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-sm">
+                                        <span class="text-lg font-black text-red-600">20%</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- 強調文字 -->
+                                <div>
+                                    <div class="text-red-700 font-bold mb-2 flex items-center gap-2">
+                                        <i data-lucide="pie-chart" class="w-4 h-4"></i> 實質影響
+                                    </div>
+                                    <p class="text-gray-700 font-medium leading-relaxed">
+                                        意味著你在人生黃金期累積的每份成果中，將近 <span class="text-red-600 font-black text-xl mx-1 border-b-2 border-red-300">五分之一</span> 會被必要開支無形消耗。這正無情地排擠你的夢想基金與未來的安穩生活池。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <div class="reveal-on-scroll" style="transition-delay: 200ms;">
+                    <h4 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="cpu" class="text-brand-500"></i> 推升支出的引擎：創新技術
+                    </h4>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        以目前常見的高階精密輔助系統為例，單次資源投入往往高達普通家庭數月的產出。從管理角度看，技術進步雖然提高了生活品質與機能恢復的機率，卻也大幅拉高了<strong>「維持生存品質的財務代價」</strong>。
+                    </p>
+                    
+                    <!-- 重新設計的 CSS 資料圖表區塊 (對齊截圖樣式) -->
+                    <div class="w-full h-72 bg-white border border-gray-200 rounded-xl flex flex-col p-6 relative shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="text-sm font-bold text-gray-800 flex items-center gap-2">
+                                <i data-lucide="bar-chart-3" class="w-5 h-5 text-indigo-500"></i>
+                                醫療技術演進 vs. 財務代價攀升預估
+                            </div>
+                            <div class="text-[10px] text-gray-400 font-medium hidden sm:block">趨勢示意圖（非絕對數值）</div>
+                        </div>
+                        
+                        <!-- 圖表主體 (帶有 X/Y 軸視覺暗示) -->
+                        <div class="relative flex-1 flex items-end justify-between gap-2 sm:gap-4 mt-2 border-l-2 border-b-2 border-gray-100 pb-2 pl-2">
+                            <!-- 背景橫向輔助線 -->
+                            <div class="absolute inset-0 flex flex-col justify-between pointer-events-none pb-6">
+                                <div class="border-t border-dashed border-gray-200 w-full h-0"></div>
+                                <div class="border-t border-dashed border-gray-200 w-full h-0"></div>
+                                <div class="border-t border-dashed border-gray-200 w-full h-0"></div>
+                                <div class="border-t border-dashed border-gray-200 w-full h-0"></div>
+                            </div>
+
+                            <!-- Bar 1: 常規照護 -->
+                            <div class="w-full relative flex flex-col items-center justify-end h-full z-10 group">
+                                <span class="text-[10px] sm:text-xs font-bold text-gray-400 mb-2 text-center leading-tight transition-transform group-hover:-translate-y-1">基礎醫療支出</span>
+                                <div class="w-full bg-[#dffff8] rounded-t-sm sm:rounded-t-md h-[15%] transition-all duration-300 group-hover:brightness-95 cursor-pointer"></div>
+                                <span class="text-[10px] sm:text-xs text-gray-500 mt-2 text-center whitespace-nowrap">常規基礎醫療</span>
+                            </div>
+                            
+                            <!-- Bar 2: 進階自費療程 -->
+                            <div class="w-full relative flex flex-col items-center justify-end h-full z-10 group">
+                                <span class="text-[10px] sm:text-xs font-bold text-[#28bba3] mb-2 text-center leading-tight transition-transform group-hover:-translate-y-1">選擇性自費額</span>
+                                <div class="w-full bg-[#4de1c1] rounded-t-sm sm:rounded-t-md h-[30%] transition-all duration-300 group-hover:brightness-105 cursor-pointer"></div>
+                                <span class="text-[10px] sm:text-xs text-gray-500 mt-2 text-center whitespace-nowrap">進階微創/耗材</span>
+                            </div>
+                            
+                            <!-- Bar 3: 精密輔助 -->
+                            <div class="w-full relative flex flex-col items-center justify-end h-full z-10 group">
+                                <span class="text-[10px] sm:text-xs font-bold text-[#138d7b] mb-2 text-center leading-tight transition-transform group-hover:-translate-y-1">高階療程開銷</span>
+                                <div class="w-full bg-[#1dbca3] rounded-t-sm sm:rounded-t-md h-[55%] transition-all duration-300 group-hover:brightness-105 cursor-pointer"></div>
+                                <span class="text-[10px] sm:text-xs text-gray-500 mt-2 text-center whitespace-nowrap">精密機械輔助</span>
+                            </div>
+                            
+                            <!-- Bar 4: 創新醫療 -->
+                            <div class="w-full relative flex flex-col items-center justify-end h-full z-10 group">
+                                <span class="text-[10px] sm:text-xs font-bold text-[#6366f1] mb-2 text-center leading-tight transition-transform group-hover:-translate-y-1 px-1">尖端醫療準備金</span>
+                                <div class="w-full bg-[#787bf6] rounded-t-sm sm:rounded-t-md h-[85%] transition-all duration-300 group-hover:brightness-105 cursor-pointer"></div>
+                                <span class="text-[10px] sm:text-xs font-bold text-[#6366f1] mt-2 text-center whitespace-nowrap">創新科技療法</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Strategies -->
+    <section id="strategy" class="py-24 bg-white relative">
+        <div class="absolute top-0 inset-x-0 h-40 bg-gradient-to-b from-slate-50 to-white"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            
+            <div class="text-center mb-16 reveal-on-scroll">
+                <span class="text-brand-500 font-semibold tracking-wider text-sm">STRATEGY</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">現代資源守護策略</h2>
+                <p class="text-xl text-gray-600">產出最佳化 × 科技賦能</p>
+                <p class="max-w-2xl mx-auto mt-4 text-gray-500">面對日益擴張的消耗與充滿資訊落差的環境，個人該如何建構防禦網？以下提出三大關鍵配置提案：</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Proposal 1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg shadow-gray-200/50 border border-gray-100 hover:-translate-y-2 transition-all duration-300 reveal-on-scroll flex flex-col" style="transition-delay: 100ms;">
+                    <div class="flex-grow">
+                        <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-6 border border-blue-100">
+                            <i data-lucide="shield-check" class="text-blue-600 w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">提案 1：最佳化風險轉嫁工具的槓桿效應</h3>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+                            合約的核心是「用精確的配置獲取最大的保障槓桿」。<br/><br/>
+                            <strong>結構重組：</strong>將配置重點從低效能的基礎補償，轉移至高效能的「實報實銷型保障」與「一次性大額防護」，確保面對進階技術需求時有足夠的資源深度。
+                        </p>
+                    </div>
+                    
+                    <div class="mt-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-5 border border-blue-100">
+                        <div class="flex items-center gap-2 mb-2 text-blue-800 font-bold">
+                            <i data-lucide="bot" class="w-5 h-5"></i>
+                            <h4>AI 賦能應用</h4>
+                        </div>
+                        <p class="text-sm text-blue-900 font-medium mb-2">合約缺口自動化分析</p>
+                        <p class="text-xs text-blue-800 leading-relaxed opacity-90">
+                            將過往保障條款輸入大型語言模型。直接詢問：「請幫我分析這份配置對於『進階技術』與『高昂自費項目』的涵蓋程度？是否有風險斷層？」透過 AI 迅速抓出缺口。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Proposal 2 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg shadow-gray-200/50 border border-gray-100 hover:-translate-y-2 transition-all duration-300 reveal-on-scroll flex flex-col" style="transition-delay: 300ms;">
+                    <div class="flex-grow">
+                        <div class="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center mb-6 border border-emerald-100">
+                            <i data-lucide="piggy-bank" class="text-emerald-600 w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">提案 2：建立專屬的「準備金資產池」</h3>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+                            既有的保障往往難以涵蓋未來未知的技術突破。<br/><br/>
+                            你必須在常規的緊急預備金之外，額外拉出一個針對「長期狀態修復」的專屬資源池，以應對未來不可預測的高額支出。
+                        </p>
+                    </div>
+                    
+                    <div class="mt-6 bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl p-5 border border-emerald-100">
+                        <div class="flex items-center gap-2 mb-2 text-emerald-800 font-bold">
+                            <i data-lucide="bot" class="w-5 h-5"></i>
+                            <h4>AI 賦能應用</h4>
+                        </div>
+                        <p class="text-sm text-emerald-900 font-medium mb-2">動態產出消耗試算</p>
+                        <p class="text-xs text-emerald-800 leading-relaxed opacity-90">
+                            利用 AI 進行生命模擬：「請以每年 5% 的『生活維持成本增長率』，重新模擬未來資源消耗速度，並計算為了抵禦晚年缺口，我現在需額外最佳化哪些配置？」
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Proposal 3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg shadow-gray-200/50 border border-gray-100 hover:-translate-y-2 transition-all duration-300 reveal-on-scroll flex flex-col" style="transition-delay: 500ms;">
+                    <div class="flex-grow">
+                        <div class="w-14 h-14 bg-amber-50 rounded-xl flex items-center justify-center mb-6 border border-amber-100">
+                            <i data-lucide="activity" class="text-amber-600 w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">提案 3：將「身心狀態」視為最高投報率資產</h3>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+                            在生命管理中，「降低損耗就是增加產出」。<br/><br/>
+                            事前預防與日常維護的投資回報率 (ROI) 永遠最高。維持良好身心狀態，增加規律運動習慣，是降低未來面臨高昂開支機率的最強防線。
+                        </p>
+                    </div>
+                    
+                    <div class="mt-6 bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-5 border border-amber-100">
+                        <div class="flex items-center gap-2 mb-2 text-amber-800 font-bold">
+                            <i data-lucide="bot" class="w-5 h-5"></i>
+                            <h4>AI 賦能應用</h4>
+                        </div>
+                        <p class="text-sm text-amber-900 font-medium mb-2">預測性管理與生活最佳化</p>
+                        <p class="text-xs text-amber-800 leading-relaxed opacity-90">
+                            善用結合 AI 的穿戴式裝置，透過生理資料提前預警耗損風險。利用 AI 生成專屬動態運動計畫。讓 AI 成為「資產守門員」，在消耗發生前將風險降至最低。
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Conclusion -->
+    <footer class="bg-slate-900 text-slate-300 py-16 border-t-4 border-brand-500">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal-on-scroll">
+            <h2 class="text-2xl font-bold text-white mb-6">重新掌握人生的主控權</h2>
+            <p class="mb-8 leading-relaxed font-light text-slate-400">
+                產出消耗的不斷增加是一場不可逆的趨勢，社會基礎的緩衝只能提供最低限度的防護，無法為我們打造理想的人生天花板。<br/><br/>
+                未來的生命自由，不僅取決於你的產出能力，更取決於你在面對未來挑戰時，有沒有足夠的<strong class="text-white">「資源韌性」</strong>與<strong class="text-white">「科技防護」</strong>。
+            </p>
+            <p class="text-brand-400 font-medium text-lg mb-12 bg-slate-800/50 py-4 px-6 rounded-lg inline-block">
+                從今天起，重新檢視你的生命資源配置，讓 AI 成為你的智慧夥伴，<br class="hidden sm:block"/>助你守護生活品質，將人生最核心的主控權牢牢握在自己手中。
+            </p>
+            
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-center items-center gap-4">
+                <div class="flex items-center gap-2 opacity-80 hover:opacity-100 transition-opacity cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i data-lucide="compass" class="text-brand-500 w-5 h-5"></i>
+                    <span class="font-bold tracking-wider text-white">LifeBlueprint</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize Icons and Scripts -->
+    <script>
+        // 1. 初始化 Lucide Icons
+        lucide.createIcons();
+
+        // 2. 導覽列滾動效果 (Navbar Scroll Effect)
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-sm', 'border-gray-200');
+                navbar.classList.remove('border-transparent');
+            } else {
+                navbar.classList.remove('shadow-sm', 'border-gray-200');
+                navbar.classList.add('border-transparent');
+            }
+        });
+
+        // 3. 頁面滾動顯示動畫 (Intersection Observer for Scroll Reveal)
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 // 當元素露出 15% 時觸發
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // 觸發後即取消觀察，確保動畫只播放一次
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal-on-scroll');
+            revealElements.forEach(el => observer.observe(el));
+        });
+    </script>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ・ 原文遷自 GO GO BRIAN Google Sites</div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <link rel="canonical" href="https://gogobrian888-bot.github.io/articles/parkinson-money-trap/" />
+  <meta name="description" content="結合帕金森定律，拆解收入上升後支出同步膨脹的理財慣性。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="擺脫「賺多少花多少」的魔咒：結合帕金森定律的理財規劃指南" />
+  <meta property="og:description" content="結合帕金森定律，拆解收入上升後支出同步膨脹的理財慣性。" />
+  <meta property="og:url" content="https://gogobrian888-bot.github.io/articles/parkinson-money-trap/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "擺脫「賺多少花多少」的魔咒：結合帕金森定律的理財規劃指南",
+    "name": "擺脫「賺多少花多少」的魔咒：結合帕金森定律的理財規劃指南",
+    "description": "結合帕金森定律，拆解收入上升後支出同步膨脹的理財慣性。",
+    "author": {
+      "@type": "Person",
+      "name": "複利行動家 陳證安",
+      "alternateName": "陳證安",
+      "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0001-7776-8742"},
+      "url": "https://orcid.org/0009-0001-7776-8742"
+    },
+    "url": "https://gogobrian888-bot.github.io/articles/parkinson-money-trap/",
+    "inLanguage": "zh-Hant",
+    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+  }
+  </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>擺脫「賺多少花多少」的魔咒：結合帕金森定律的理財規劃指南｜進階文章</title>
+    
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 引入 Noto Sans TC 字體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- 引入 Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind 設定檔 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            900: '#134e4a',
+                        },
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        input[type=range] {
+            accent-color: #0d9488;
+        }
+    </style>
+</head>
+<body>
+
+  <div class="migrate-bar">
+    <a href="/">複利行動家 陳證安</a>
+    <nav>
+      <a href="/">首頁</a>
+      <a href="/tools/">入門小工具</a>
+      <a href="/articles/">進階文章</a>
+      <a href="/papers/">學術研究</a>
+    </nav>
+  </div>
+  <div class="disclaimer" style="margin:16px">本頁僅供教育與自我檢視參考，內容建立在簡化假設之上，不構成投資、保險或稅務建議。實際結果會因個人情境、市場波動與制度條件而異。</div>
+
+  <div class="migrate-page bg-slate-50 text-slate-800 font-sans antialiased" style="width:100%">
+
+
+    <!-- 導覽列 -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2 text-brand-600 font-bold text-xl">
+                <i data-lucide="trending-up"></i>
+                <span>帕金森理財學</span>
+            </div>
+            <div class="hidden md:flex gap-6 text-sm font-medium text-slate-600">
+                <a href="#intro" class="hover:text-brand-600 transition">魔咒解析</a>
+                <a href="#strategy1" class="hover:text-brand-600 transition">五大策略</a>
+                <a href="#action" class="hover:text-brand-600 transition">行動指南</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="intro" class="pt-32 pb-20 px-4 bg-gradient-to-br from-navy-900 to-slate-800 text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-brand-500 via-transparent to-transparent"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-brand-500/20 text-brand-100 text-sm font-bold tracking-wider mb-6 border border-brand-500/30">
+                PARKINSON's LAW OF MONEY
+            </span>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-6">
+                擺脫「賺多少花多少」的魔咒
+            </h1>
+            <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+                為何薪水漲了，存款卻沒起色？這不是意志力的問題，而是人性使然。<br>
+                早在 1955 年提出的「帕金森定律」，一針見血道出了理財的最大盲點。
+            </p>
+        </div>
+    </header>
+
+    <!-- 互動模擬：帕金森定律 -->
+    <section class="py-16 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4 text-navy-900">財務上的帕金森定律</h2>
+                <p class="text-slate-600 text-lg">「支出會膨脹到與收入持平。」 (Expenditures rise to meet income)</p>
+            </div>
+
+            <div class="bg-slate-50 p-6 md:p-10 rounded-3xl shadow-inner border border-slate-200">
+                <div class="flex flex-col md:flex-row gap-8 items-center">
+                    <div class="w-full md:w-1/2">
+                        <p class="mb-4 text-slate-700 leading-relaxed">
+                            試試拖拉下方的「收入」滑桿。你會發現，如果不建立機制，當你的收入增加時（改搭計程車、吃大餐），大腦會自動把「可用的金錢」視為「應該花掉的金錢」，導致支出緊緊咬住收入不放。
+                        </p>
+                        <div class="mb-6">
+                            <label class="block text-sm font-bold text-slate-700 mb-2">你的月收入：<span id="incomeDisplay" class="text-brand-600 text-xl">50,000</span> 元</label>
+                            <input type="range" id="incomeSlider" min="30000" max="150000" step="5000" value="50000" class="w-full h-2 bg-slate-300 rounded-lg appearance-none cursor-pointer">
+                        </div>
+                    </div>
+                    
+                    <div class="w-full md:w-1/2 flex justify-center items-end h-64 gap-6 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <!-- 收入柱狀圖 -->
+                        <div class="flex flex-col items-center w-24">
+                            <div class="text-sm font-bold text-brand-600 mb-2" id="incomeBarText">50k</div>
+                            <div id="incomeBar" class="w-full bg-brand-500 rounded-t-lg transition-all duration-300 ease-out" style="height: 100px;"></div>
+                            <div class="mt-3 font-medium text-slate-600">收入</div>
+                        </div>
+                        <!-- 支出柱狀圖 -->
+                        <div class="flex flex-col items-center w-24 relative">
+                            <div id="expenseLock" class="absolute -top-8 text-rose-500 hidden text-xs font-bold animate-pulse">打破魔咒！</div>
+                            <div class="text-sm font-bold text-rose-500 mb-2" id="expenseBarText">50k</div>
+                            <div id="expenseBar" class="w-full bg-rose-400 rounded-t-lg transition-all duration-300 ease-out" style="height: 100px;"></div>
+                            <div class="mt-3 font-medium text-slate-600">自動支出</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <h3 class="text-2xl font-bold mb-4">逆轉定律的五大理財策略</h3>
+                <p class="text-slate-500 mb-8">想要建立有效的理財規劃，我們不能只靠「感覺」和「意志力」，而是要利用機制來限制資源的無窮擴張。</p>
+                <i data-lucide="chevron-down" class="mx-auto text-brand-500 animate-bounce w-8 h-8"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- 策略 1: 變更公式 -->
+    <section id="strategy1" class="py-16 px-4 bg-brand-50">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                <div class="lg:w-1/2">
+                    <div class="inline-flex items-center gap-2 bg-brand-100 text-brand-700 px-3 py-1 rounded-full text-sm font-bold mb-4">
+                        <i data-lucide="calculator" class="w-4 h-4"></i> 策略一
+                    </div>
+                    <h2 class="text-3xl font-bold mb-4 text-navy-900">實踐「先支付自己」</h2>
+                    <p class="text-slate-700 mb-6 leading-relaxed">
+                        多數人的理財公式是：<span class="line-through text-slate-400">收入 - 支出 = 存款</span> (剩下的往往等於零)。<br><br>
+                        有效的理財規劃必須將公式顛倒過來：<strong class="text-brand-600 bg-brand-100 px-2 py-1 rounded">收入 - 存款(投資) = 支出</strong>。<br>
+                        發薪日當天，立刻將預計存下的錢轉入「不可觸碰」的帳戶。剩下的錢，才是你能自由支配的預算。大腦自然會適應在這個有限的預算內生活。
+                    </p>
+                </div>
+                
+                <!-- 互動計算機 -->
+                <div class="lg:w-1/2 w-full glass-card p-8 rounded-3xl shadow-lg relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-500 rounded-full blur-3xl opacity-20 -mr-10 -mt-10"></div>
+                    <h3 class="text-xl font-bold mb-6 text-center">💸 建立你的新公式</h3>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm text-slate-600 mb-1">每月總收入 (元)</label>
+                        <input type="number" id="calcIncome" value="50000" class="w-full p-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition" oninput="updateFormula()">
+                    </div>
+                    
+                    <div class="mb-8">
+                        <label class="block text-sm text-slate-600 mb-1 flex justify-between">
+                            <span>先支付自己 (儲蓄比例)</span>
+                            <span id="saveRatioText" class="font-bold text-brand-600">20%</span>
+                        </label>
+                        <input type="range" id="saveRatio" min="5" max="60" step="5" value="20" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" oninput="updateFormula()">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-brand-50 p-4 rounded-xl border border-brand-100 text-center">
+                            <div class="text-sm text-brand-600 font-bold mb-1">🔒 鎖入儲蓄帳戶</div>
+                            <div class="text-2xl font-black text-brand-700" id="calcSaveResult">10,000</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 text-center shadow-sm">
+                            <div class="text-sm text-slate-500 font-bold mb-1">💳 本月可支配預算</div>
+                            <div class="text-2xl font-black text-slate-800" id="calcSpendResult">40,000</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 策略 2: 信封理財法 -->
+    <section class="py-16 px-4 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center gap-2 bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-sm font-bold mb-4">
+                    <i data-lucide="layers" class="w-4 h-4"></i> 策略二
+                </div>
+                <h2 class="text-3xl font-bold mb-4 text-navy-900">應用「箱型時間」：導入信封理財法</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">
+                    將每個月可支配的支出，明確劃分到不同的「箱子」(帳戶)裡。當「享樂箱」預算用罄時，這個月就必須停止非必要的娛樂，絕不能跨帳戶挪用資金。
+                </p>
+            </div>
+
+            <div class="text-center mb-8">
+                <span class="text-sm text-slate-500">從策略一獲得的可分配預算：</span>
+                <span class="text-xl font-bold text-slate-800" id="envelopeBudget">40,000</span> 元
+            </div>
+
+            <!-- 信封卡片 -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- 必需箱 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition group">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                        <i data-lucide="home"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">生活必需箱 (50%)</h3>
+                    <p class="text-sm text-slate-500 mb-4 h-10">房租、水電、交通、日常飲食等無法避免的開銷。</p>
+                    <div class="text-3xl font-black text-blue-600" id="envNeeds">20,000</div>
+                </div>
+                
+                <!-- 財富箱 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition group">
+                    <div class="w-12 h-12 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">財富累積箱 (30%)</h3>
+                    <p class="text-sm text-slate-500 mb-4 h-10">投資計畫、進修學習、額外償還債務本金。</p>
+                    <div class="text-3xl font-black text-brand-600" id="envWealth">12,000</div>
+                </div>
+
+                <!-- 享樂箱 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition group">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                        <i data-lucide="coffee"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">享樂犒賞箱 (20%)</h3>
+                    <p class="text-sm text-slate-500 mb-4 h-10">旅遊、聚餐、購物、買遊戲等讓自己開心的花費。</p>
+                    <div class="text-3xl font-black text-purple-600" id="envWants">8,000</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 策略 3: 抓大放小 -->
+    <section class="py-16 px-4 bg-slate-900 text-white">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center gap-2 bg-slate-800 text-slate-300 px-3 py-1 rounded-full text-sm font-bold mb-4 border border-slate-700">
+                    <i data-lucide="scale" class="w-4 h-4"></i> 策略三
+                </div>
+                <h2 class="text-3xl font-bold mb-4">對抗「帕金森瑣碎定理」：抓大放小</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">
+                    人們常花好幾天比價省 50 元運費，卻對 2% 內扣費用的昂貴基金視而不見。<br>
+                    理財的關鍵在於把注意力放在能帶來巨大長期效益的決策上。
+                </p>
+            </div>
+
+            <!-- 互動翻牌區 -->
+            <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+                <!-- 卡片 1 (小事) -->
+                <div class="h-64 flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-slate-800 rounded-3xl border border-slate-700 p-6 hover:bg-slate-700 transition">
+                            <i data-lucide="coffee" class="w-12 h-12 text-slate-400 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-2">糾結的瑣事</h3>
+                            <p class="text-slate-400">每天忍痛不喝 50 元的拿鐵</p>
+                            <span class="mt-4 text-xs text-brand-400 bg-brand-400/10 px-3 py-1 rounded-full">點擊翻牌看 10 年效益</span>
+                        </div>
+                        <div class="flip-card-back bg-slate-700 rounded-3xl border border-slate-600 p-6">
+                            <h3 class="text-lg text-slate-300 mb-2">10 年下來省下...</h3>
+                            <div class="text-4xl font-black text-white mb-4">18.2 萬</div>
+                            <p class="text-sm text-slate-400">這很好，但需要每天消耗極大的意志力與決策疲勞，容易半途而廢。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 卡片 2 (大事) -->
+                <div class="h-64 flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-brand-900 to-slate-800 rounded-3xl border border-brand-500/30 p-6 hover:border-brand-500/60 transition shadow-[0_0_15px_rgba(20,184,166,0.2)]">
+                            <i data-lucide="home" class="w-12 h-12 text-brand-400 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-2">核心資產最佳化</h3>
+                            <p class="text-brand-100/70">花一週時間將 500 萬房貸利率降低 0.5%</p>
+                            <span class="mt-4 text-xs text-brand-400 bg-brand-400/10 px-3 py-1 rounded-full">點擊翻牌看 10 年效益</span>
+                        </div>
+                        <div class="flip-card-back bg-brand-600 rounded-3xl p-6 shadow-lg">
+                            <h3 class="text-lg text-brand-100 mb-2">10 年下來省下...</h3>
+                            <div class="text-4xl font-black text-white mb-4">約 25 萬</div>
+                            <p class="text-sm text-brand-100">一次性的決策與行動，後續完全不需消耗意志力，就能產生巨大效益！</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 策略 4 & 5: 行動與 AI -->
+    <section id="action" class="py-16 px-4 bg-slate-50">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12">
+            
+            <!-- 策略 4: 72小時法則 -->
+            <div>
+                <div class="inline-flex items-center gap-2 bg-rose-100 text-rose-700 px-3 py-1 rounded-full text-sm font-bold mb-4">
+                    <i data-lucide="clock" class="w-4 h-4"></i> 策略四
+                </div>
+                <h2 class="text-3xl font-bold mb-4 text-navy-900">建立 72 小時法則</h2>
+                <p class="text-slate-600 mb-8">
+                    「希望以後有錢退休」太模糊了。透過設定緊迫的微型目標，提升大腦的執行力。點擊下方核取方塊開始你的行動：
+                </p>
+                
+                <div class="space-y-4">
+                    <!-- Checkbox Item -->
+                    <label class="flex items-start gap-4 p-4 bg-white border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition group">
+                        <div class="relative flex items-center justify-center w-6 h-6 mt-0.5">
+                            <input type="checkbox" class="peer appearance-none w-6 h-6 border-2 border-slate-300 rounded-md checked:bg-brand-500 checked:border-brand-500 transition">
+                            <i data-lucide="check" class="absolute w-4 h-4 text-white opacity-0 peer-checked:opacity-100 pointer-events-none"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 peer-checked:text-slate-400 peer-checked:line-through transition">72 小時內：自動化設定</h4>
+                            <p class="text-sm text-slate-500">設定好網銀每個月發薪日的自動轉帳機制，拆分收支比例。</p>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-4 p-4 bg-white border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition group">
+                        <div class="relative flex items-center justify-center w-6 h-6 mt-0.5">
+                            <input type="checkbox" class="peer appearance-none w-6 h-6 border-2 border-slate-300 rounded-md checked:bg-brand-500 checked:border-brand-500 transition">
+                            <i data-lucide="check" class="absolute w-4 h-4 text-white opacity-0 peer-checked:opacity-100 pointer-events-none"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 peer-checked:text-slate-400 peer-checked:line-through transition">3 個月內：存滿預備金</h4>
+                            <p class="text-sm text-slate-500">存滿第一筆「緊急預備金」（至少涵蓋一個月的生活費）。</p>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-4 p-4 bg-white border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition group">
+                        <div class="relative flex items-center justify-center w-6 h-6 mt-0.5">
+                            <input type="checkbox" class="peer appearance-none w-6 h-6 border-2 border-slate-300 rounded-md checked:bg-brand-500 checked:border-brand-500 transition">
+                            <i data-lucide="check" class="absolute w-4 h-4 text-white opacity-0 peer-checked:opacity-100 pointer-events-none"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 peer-checked:text-slate-400 peer-checked:line-through transition">1 年內：達到初階里程碑</h4>
+                            <p class="text-sm text-slate-500">檢視資產，達到存款累積 10 萬或 50 萬的里程碑。</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 策略 5: AI 科技 -->
+            <div>
+                <div class="inline-flex items-center gap-2 bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-bold mb-4">
+                    <i data-lucide="bot" class="w-4 h-4"></i> 策略五
+                </div>
+                <h2 class="text-3xl font-bold mb-4 text-navy-900">善用 AI 科技外包紀律</h2>
+                <p class="text-slate-600 mb-8">
+                    面對密密麻麻的保單合約或房貸專案，大腦容易選擇逃避。讓生成式 AI 幫你過濾雜訊，把「決策」外包。
+                </p>
+
+                <!-- AI 模擬器 UI -->
+                <div class="bg-navy-900 rounded-2xl overflow-hidden shadow-xl border border-slate-700">
+                    <div class="bg-slate-800 px-4 py-3 border-b border-slate-700 flex gap-2 items-center">
+                        <div class="w-3 h-3 rounded-full bg-rose-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        <span class="ml-2 text-xs text-slate-400 font-mono">AI_Financial_Assistant.exe</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex gap-4 mb-4">
+                            <div class="w-8 h-8 rounded-full bg-slate-700 flex-shrink-0 flex items-center justify-center">
+                                <i data-lucide="user" class="w-4 h-4 text-slate-300"></i>
+                            </div>
+                            <div class="bg-slate-700 text-slate-200 text-sm rounded-tr-xl rounded-br-xl rounded-bl-xl p-3">
+                                請用白話文總結這份 30 頁的「商業保障合約」，並條列出 3 個潛在風險與缺點。
+                            </div>
+                        </div>
+                        
+                        <div id="aiResponseContainer" class="hidden flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-brand-600 flex-shrink-0 flex items-center justify-center">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+                            </div>
+                            <div class="w-full">
+                                <div id="aiLoading" class="flex gap-1 items-center h-8">
+                                    <div class="w-2 h-2 bg-brand-400 rounded-full animate-bounce"></div>
+                                    <div class="w-2 h-2 bg-brand-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                                    <div class="w-2 h-2 bg-brand-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                                </div>
+                                <div id="aiText" class="hidden bg-slate-800 border border-slate-700 text-slate-300 text-sm rounded-tl-xl rounded-br-xl rounded-bl-xl p-4 space-y-2">
+                                    <p class="font-bold text-white">📝 核心總結：</p>
+                                    <p>這是一份「主約保費高、理賠上限固定」的合約，主要保障住院日額，但對實支實付（如高額自費醫材）保障極低。</p>
+                                    <p class="font-bold text-rose-400 mt-2">⚠️ 3 個潛在缺點：</p>
+                                    <ol class="list-decimal pl-4 space-y-1">
+                                        <li>通膨風險：20年後的每日 1000 元理賠金，購買力可能大幅下降。</li>
+                                        <li>資金卡死：提前解約將損失大量本金。</li>
+                                        <li>缺乏門診手術保障：現今許多手術已改為門診進行，不需住院，此保單可能不賠。</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="runAiBtn" onclick="simulateAI()" class="mt-6 w-full bg-brand-600 hover:bg-brand-500 text-white font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2">
+                            <i data-lucide="play" class="w-4 h-4"></i> 執行分析
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 text-slate-400 py-12 text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <i data-lucide="shield-check" class="w-8 h-8 mx-auto mb-4 text-brand-500"></i>
+            <h3 class="text-xl font-bold text-white mb-2">建立適合你的自動化系統</h3>
+            <p class="mb-6 max-w-2xl mx-auto">
+                把理財變成一種不需要持續消耗意志力的「背景程式」。<br>
+                時間和金錢一樣，給的彈性越多，浪費的就越多。為金錢設定界線，你才能真正擁有財務自由的人生。
+            </p>
+            <p class="text-sm opacity-50">© 2026 帕金森理財學指南. Designed with Tailwind & JavaScript.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript 互動邏輯 -->
+    <script>
+        // 初始化 Icons
+        lucide.createIcons();
+
+        // --- 互動模擬：帕金森定律滑桿 ---
+        const incomeSlider = document.getElementById('incomeSlider');
+        const incomeDisplay = document.getElementById('incomeDisplay');
+        const incomeBar = document.getElementById('incomeBar');
+        const expenseBar = document.getElementById('expenseBar');
+        const incomeBarText = document.getElementById('incomeBarText');
+        const expenseBarText = document.getElementById('expenseBarText');
+        const expenseLock = document.getElementById('expenseLock');
+        
+        let isCursed = true;
+
+        incomeSlider.addEventListener('input', (e) => {
+            const val = parseInt(e.target.value);
+            
+            // 更新文字顯示 (千分位)
+            incomeDisplay.innerText = val.toLocaleString();
+            incomeBarText.innerText = (val/1000) + 'k';
+            
+            // 計算高度百分比 (30k-150k -> 對應某個高度範圍)
+            // 基礎高度 50px，最大 200px
+            const height = 50 + ((val - 30000) / 120000) * 150; 
+            incomeBar.style.height = `${height}px`;
+
+            // 魔咒狀態：支出跟著收入漲
+            if(isCursed) {
+                expenseBar.style.height = `${height}px`;
+                expenseBarText.innerText = (val/1000) + 'k';
+                
+                // 當拉到最高時，給一點小提示
+                if(val > 100000) {
+                    expenseLock.style.display = 'block';
+                    expenseLock.innerText = '小心！生活通膨中！';
+                } else {
+                    expenseLock.style.display = 'none';
+                }
+            }
+        });
+
+        // --- 策略 1: 計算機與公式 ---
+        function updateFormula() {
+            const income = parseInt(document.getElementById('calcIncome').value) || 0;
+            const ratio = parseInt(document.getElementById('saveRatio').value);
+            
+            document.getElementById('saveRatioText').innerText = ratio + '%';
+            
+            const saved = Math.floor(income * (ratio / 100));
+            const spend = income - saved;
+            
+            document.getElementById('calcSaveResult').innerText = saved.toLocaleString();
+            document.getElementById('calcSpendResult').innerText = spend.toLocaleString();
+            
+            // 同步更新策略 2 的信封預算
+            document.getElementById('envelopeBudget').innerText = spend.toLocaleString();
+            
+            // 計算信封分配 (50%, 30%, 20%)
+            // 注意這裡的 30% 是「剩餘預算」的 30% 放入財富箱(如進修)，跟先存下來的錢不同
+            const needs = Math.floor(spend * 0.5);
+            const wealth = Math.floor(spend * 0.3);
+            const wants = spend - needs - wealth;
+            
+            document.getElementById('envNeeds').innerText = needs.toLocaleString();
+            document.getElementById('envWealth').innerText = wealth.toLocaleString();
+            document.getElementById('envWants').innerText = wants.toLocaleString();
+        }
+
+        // --- 策略 5: AI 模擬 ---
+        function simulateAI() {
+            const btn = document.getElementById('runAiBtn');
+            const container = document.getElementById('aiResponseContainer');
+            const loading = document.getElementById('aiLoading');
+            const resultText = document.getElementById('aiText');
+            
+            // Hide button, show container with loading
+            btn.style.display = 'none';
+            container.classList.remove('hidden');
+            loading.classList.remove('hidden');
+            resultText.classList.add('hidden');
+            
+            // Simulate API delay
+            setTimeout(() => {
+                loading.classList.add('hidden');
+                resultText.classList.remove('hidden');
+                resultText.classList.add('animate-[fadeIn_0.5s_ease-out]');
+            }, 1500);
+        }
+
+        // 自定義簡易 fadeIn 動畫給 AI 文字用
+        document.head.insertAdjacentHTML("beforeend", `<style>
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        </style>`);
+
+    </script>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ・ 原文遷自 GO GO BRIAN Google Sites</div>
+    </div>
+  </footer>
+</body>
+</html>

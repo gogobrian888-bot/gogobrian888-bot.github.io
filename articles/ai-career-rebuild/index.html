@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <link rel="canonical" href="https://gogobrian888-bot.github.io/articles/ai-career-rebuild/" />
+  <meta name="description" content="用六大核心法則重整職涯節奏，降低被工具浪潮推著走的風險。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="拒絕被AI淘汰！6大核心法則帶你重構職涯" />
+  <meta property="og:description" content="用六大核心法則重整職涯節奏，降低被工具浪潮推著走的風險。" />
+  <meta property="og:url" content="https://gogobrian888-bot.github.io/articles/ai-career-rebuild/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "拒絕被AI淘汰！6大核心法則帶你重構職涯",
+    "name": "拒絕被AI淘汰！6大核心法則帶你重構職涯",
+    "description": "用六大核心法則重整職涯節奏，降低被工具浪潮推著走的風險。",
+    "author": {
+      "@type": "Person",
+      "name": "複利行動家 陳證安",
+      "alternateName": "陳證安",
+      "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0001-7776-8742"},
+      "url": "https://orcid.org/0009-0001-7776-8742"
+    },
+    "url": "https://gogobrian888-bot.github.io/articles/ai-career-rebuild/",
+    "inLanguage": "zh-Hant",
+    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+  }
+  </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拒絕被AI淘汰！6大核心法則帶你重構職涯｜進階文章</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #4f46e5, #0ea5e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Hide scrollbar for clean look in cards */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+    <script>
+        function copyToClipboard(textId, btnId) {
+            const text = document.getElementById(textId).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById(btnId);
+                const originalText = btn.innerHTML;
+                btn.innerHTML = `<svg class="w-4 h-4 mr-1 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 已複製!`;
+                btn.classList.add('bg-green-500', 'text-white');
+                btn.classList.remove('bg-indigo-100', 'text-indigo-700');
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.remove('bg-green-500', 'text-white');
+                    btn.classList.add('bg-indigo-100', 'text-indigo-700');
+                }, 2000);
+            }).catch(err => {
+                // Fallback for older browsers
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    const btn = document.getElementById(btnId);
+                    const originalText = btn.innerHTML;
+                    btn.innerHTML = '已複製!';
+                    setTimeout(() => { btn.innerHTML = originalText; }, 2000);
+                } catch (err) {
+                    console.error('Copy failed', err);
+                }
+                document.body.removeChild(textArea);
+            });
+        }
+    </script>
+</head>
+<body>
+
+  <div class="migrate-bar">
+    <a href="/">複利行動家 陳證安</a>
+    <nav>
+      <a href="/">首頁</a>
+      <a href="/tools/">入門小工具</a>
+      <a href="/articles/">進階文章</a>
+      <a href="/papers/">學術研究</a>
+    </nav>
+  </div>
+  
+
+  <div class="migrate-page bg-gray-50 text-gray-800 antialiased selection:bg-indigo-200 selection:text-indigo-900" style="width:100%">
+
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav border-b border-gray-200 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold gradient-text">AI 職涯進化論 🚀</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-gray-600">
+                    <a href="#intro" class="hover:text-indigo-600 transition">導論</a>
+                    <a href="#ch1" class="hover:text-indigo-600 transition">Ch 1</a>
+                    <a href="#ch2" class="hover:text-indigo-600 transition">Ch 2</a>
+                    <a href="#ch3" class="hover:text-indigo-600 transition">Ch 3</a>
+                    <a href="#ch4" class="hover:text-indigo-600 transition">Ch 4</a>
+                    <a href="#ch5" class="hover:text-indigo-600 transition">Ch 5</a>
+                    <a href="#ch6" class="hover:text-indigo-600 transition">Ch 6</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-white">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-100 via-white to-white"></div>
+        </div>
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center px-4 py-2 rounded-full bg-indigo-50 text-indigo-700 font-semibold text-sm mb-6 border border-indigo-100">
+                <span class="flex w-2 h-2 rounded-full bg-indigo-500 mr-2 animate-pulse"></span>
+                The Future of Work is Here
+            </div>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight leading-tight mb-6">
+                拒絕被AI淘汰！<br>
+                <span class="gradient-text">6大核心法則帶你重構職涯</span>
+            </h1>
+            <p class="mt-4 text-xl md:text-2xl text-gray-500 font-light mb-10 max-w-3xl mx-auto">
+                成為駕馭算力的「高槓桿人才」
+            </p>
+            <a href="#intro" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 shadow-lg hover:shadow-xl transition-all duration-200">
+                開始閱讀指南
+                <svg class="w-5 h-5 ml-2 -mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- Introduction -->
+    <section id="intro" class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">導論：大洗牌時代，我們該如何自救？</h2>
+                <div class="w-24 h-1 bg-indigo-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm p-8 md:p-10 text-lg text-gray-600 leading-relaxed space-y-6 border border-gray-100">
+                <p>說實話，這陣子你是不是也感到一種深深的「<strong>AI 焦慮</strong>」？</p>
+                <p>看著 ChatGPT、Claude 這些工具迭代的速度，以前覺得穩穩當當的「鐵飯碗」技能（像基礎寫程式、寫文案、做報表），現在看來岌岌可危。很多人在職涯的當下，卡在了一種「不上不下」的停滯感裡。</p>
+                <p>但行為科學告訴我們，這種停滯感，與其說是你「能力不夠」，不如說是你「<span class="text-indigo-600 font-semibold">不敢做決定</span>」。面對技術海嘯，我們本能地想當鴕鳥。</p>
+                <div class="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg my-8">
+                    <p class="text-indigo-900 font-medium mb-2">💡 記住一個關鍵觀念：</p>
+                    <p class="text-indigo-800">AI 不是來搶你飯碗的，它是來幫你升級的「<strong>超級外掛</strong>」！</p>
+                </div>
+                <p>這篇本文不跟你談虛的，我們直接扒開現象看本質。本文將借鏡頂尖商業戰略與行為科學中超實用的「<strong>6大核心框架</strong>」，帶你看看如何把核心框架跟 AI 工具完美結合，幫你打通任督二脈，進化成真正的「高槓桿人才」。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 1 -->
+    <section id="ch1" class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-sm font-bold text-indigo-600 tracking-wider uppercase mb-2">第一章</h2>
+            <h3 class="text-3xl font-bold text-gray-900 mb-8">舒適圈沒了！越想「躺平」，越快被淘汰 💔</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-12">
+                <div class="space-y-6 text-gray-600 text-lg leading-relaxed">
+                    <h4 class="text-xl font-bold text-gray-900">別再瞎忙了，先治好你的「決策遲延症」</h4>
+                    <p>過去，我們會個一招半式就能在公司裡安穩混個幾年。但現在，AI 跨越技能門檻簡直跟喝水一樣簡單。如果你還在追求舊時代的「舒適感」，那真的是離淘汰不遠了。</p>
+                    <p>大腦很懶，遇到 AI 這種未知威脅，第一反應就是「維持現狀」。但現實是，在 AI 時代，「<strong>不作決定</strong>」就是最爛的決定。你不主動掌握演算法，演算法就會反過來控制你的職涯。</p>
+                </div>
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200">
+                    <h4 class="text-xl font-bold text-gray-900 mb-4">找回你的終極護城河：<br><span class="text-indigo-600">人類專屬的「決策力」</span></h4>
+                    <p class="text-gray-600 mb-4">那我們的底牌到底是什麼？答案是：「<strong>自我信任</strong>」跟「<strong>承擔後果的決策力</strong>」。</p>
+                    <p class="text-gray-600">AI 算得再快，它也沒辦法「背鍋」，沒辦法在道德和商業之間做複雜的權衡。每一次你強迫自己去學新工具、去做那些讓你「不舒服」的轉型決定，都是在鍛鍊你專屬的人類肌肉。</p>
+                </div>
+            </div>
+
+            <!-- AI Prompt Box -->
+            <div class="bg-gradient-to-br from-indigo-900 to-blue-900 rounded-2xl p-1 shadow-xl">
+                <div class="bg-white rounded-xl p-6 md:p-8 relative">
+                    <div class="absolute -top-4 left-6 bg-yellow-400 text-yellow-900 text-sm font-bold px-4 py-1 rounded-full shadow">
+                        💡 AI 賦能應用
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mt-2 mb-4">把 AI 當成你的「抗焦慮樹洞」</h4>
+                    <p class="text-gray-600 mb-4">當你覺得快被 AI 淘汰、焦慮到不行時，別自己嚇自己，讓 AI 來幫你理清思緒！</p>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 font-mono text-sm text-gray-800">
+                        <p id="prompt1">「我現在很焦慮，覺得我這 5 年的專案管理經驗快被 AI 取代了。請你扮演一位犀利但客觀的職涯教練，幫我盤點我現在的『人類獨有優勢』，並把我的焦慮轉化為 3 條具體的行動清單。」</p>
+                    </div>
+                    <button id="btn1" onclick="copyToClipboard('prompt1', 'btn1')" class="mt-4 inline-flex items-center px-4 py-2 bg-indigo-100 text-indigo-700 text-sm font-medium rounded hover:bg-indigo-200 transition">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        複製 Prompt 指令
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section id="ch2" class="py-20 bg-gray-50 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-sm font-bold text-indigo-600 tracking-wider uppercase mb-2">第二章</h2>
+            <h3 class="text-3xl font-bold text-gray-900 mb-6">告別選擇困難！6步決策法教你精準破局 🎯</h3>
+            <p class="text-lg text-gray-600 mb-12 max-w-3xl">遇到轉型十字路口，大家最常犯的錯就是「想太多、做太少」。企業戰略裡有一個超好用的「<strong>O-O-C-E-M-R 六步決策框架</strong>」，我們把它變成 AI 時代的破局清單：</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <!-- Step 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                    <div class="text-3xl font-black text-indigo-100 mb-2">01</div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">確定結果 <br><span class="text-indigo-600 text-sm">(Outcome)</span></h4>
+                    <p class="text-sm font-medium text-gray-800 mb-3 border-b pb-2">拒絕模糊恐懼，具體定義目標</p>
+                    <p class="text-gray-600 text-sm">從「不想被裁」變成「半年內用 AI 提升 50% 效率並開始接案」</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                    <div class="text-3xl font-black text-indigo-100 mb-2">02</div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">擴展選項 <br><span class="text-indigo-600 text-sm">(Options)</span></h4>
+                    <p class="text-sm font-medium text-gray-800 mb-3 border-b pb-2">打破「留下 vs 辭職」的二元對立</p>
+                    <p class="text-gray-600 text-sm">強迫自己寫出 3 個選項（如：內部轉調、發展副業、成為 AI 導入顧問）</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                    <div class="text-3xl font-black text-indigo-100 mb-2">03</div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">分析後果 <br><span class="text-indigo-600 text-sm">(Consequences)</span></h4>
+                    <p class="text-sm font-medium text-gray-800 mb-3 border-b pb-2">誠實評估每個選擇的代價</p>
+                    <p class="text-gray-600 text-sm">為了成為 AI 先行者，你願意犧牲週末追劇的時間去摸索新工具嗎？</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                    <div class="text-3xl font-black text-indigo-100 mb-2">04</div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">客觀評估 <br><span class="text-indigo-600 text-sm">(Evaluate)</span></h4>
+                    <p class="text-sm font-medium text-gray-800 mb-3 border-b pb-2">把「恐懼」跟「機率」分開</p>
+                    <p class="text-gray-600 text-sm">「學不會 AI 明天就被開除」機率很低；但「三年後被會 AI 的新人幹掉」機率高達 80%</p>
+                </div>
+                <!-- Step 5 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                    <div class="text-3xl font-black text-indigo-100 mb-2">05</div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">風險緩解 <br><span class="text-indigo-600 text-sm">(Mitigate)</span></h4>
+                    <p class="text-sm font-medium text-gray-800 mb-3 border-b pb-2">先鋪好安全網再跳</p>
+                    <p class="text-gray-600 text-sm">想做 AI 自媒體？先在下班後測試水溫，等副業收入超過主業 70% 再辭職</p>
+                </div>
+                <!-- Step 6 -->
+                <div class="bg-indigo-600 p-6 rounded-xl shadow-lg border border-indigo-500 hover:shadow-xl transition transform hover:-translate-y-1">
+                    <div class="text-3xl font-black text-indigo-300 mb-2">06</div>
+                    <h4 class="text-xl font-bold text-white mb-2">堅定決斷 <br><span class="text-indigo-200 text-sm">(Resolve)</span></h4>
+                    <p class="text-sm font-medium text-indigo-100 mb-3 border-b border-indigo-400 pb-2">天下武功，唯快不破</p>
+                    <p class="text-white text-sm">一旦決定了，就死磕到底，馬上行動！</p>
+                </div>
+            </div>
+
+            <!-- AI Prompt Box -->
+            <div class="bg-gradient-to-br from-indigo-900 to-blue-900 rounded-2xl p-1 shadow-xl max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl p-6 md:p-8 relative">
+                    <div class="absolute -top-4 left-6 bg-yellow-400 text-yellow-900 text-sm font-bold px-4 py-1 rounded-full shadow">
+                        💡 AI 賦能應用
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mt-2 mb-4">讓 AI 陪你跑一遍決策模型</h4>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 font-mono text-sm text-gray-800">
+                        <p id="prompt2">「基於我 7 年的 B2B 銷售經驗，請用 OOCEMR 框架，幫我推演『轉型為企業內部 AI 導入顧問』這個決定的 3 大風險，並給我一套低成本的風險緩解計畫。」</p>
+                    </div>
+                    <button id="btn2" onclick="copyToClipboard('prompt2', 'btn2')" class="mt-4 inline-flex items-center px-4 py-2 bg-indigo-100 text-indigo-700 text-sm font-medium rounded hover:bg-indigo-200 transition">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        複製 Prompt 指令
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 3 -->
+    <section id="ch3" class="py-20 bg-white border-t border-gray-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-sm font-bold text-indigo-600 tracking-wider uppercase mb-2">第三章</h2>
+            <h3 class="text-3xl font-bold text-gray-900 mb-6">洞悉人性：你在職場到底在追求什麼？ 🤔</h3>
+            <p class="text-lg text-gray-600 mb-10">當 AI 把那些無聊的重複性工作都做完後，我們到底還要在職場上找尋什麼？來看看經典的「<strong>6大人類需求</strong>」，幫你檢視自己的抗脆弱性：</p>
+
+            <div class="overflow-hidden bg-white shadow-sm ring-1 ring-gray-200 rounded-2xl mb-12">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="py-4 pl-6 pr-3 text-left text-sm font-bold text-gray-900 w-1/4">6大人類需求</th>
+                            <th scope="col" class="px-3 py-4 text-left text-sm font-bold text-gray-500 w-1/3">舊時代的追求方式</th>
+                            <th scope="col" class="px-3 py-4 text-left text-sm font-bold text-indigo-600">AI 時代的升級解法 🚀</th>
+                        </tr>
+                    </thead>
+                    <tdbody class="divide-y divide-gray-200 bg-white">
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="whitespace-nowrap py-4 pl-6 pr-3 text-sm font-medium text-gray-900">1. 確定性 (Certainty)</td>
+                            <td class="px-3 py-4 text-sm text-gray-500">尋找大公司的鐵飯碗</td>
+                            <td class="px-3 py-4 text-sm text-gray-900 font-medium">鍛鍊「快速學習新技術」的核心適應力</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="whitespace-nowrap py-4 pl-6 pr-3 text-sm font-medium text-gray-900">2. 多樣性 (Variety)</td>
+                            <td class="px-3 py-4 text-sm text-gray-500">頻繁換工作找新鮮感</td>
+                            <td class="px-3 py-4 text-sm text-gray-900 font-medium">把 AI 帶來的混亂當刺激，主動玩轉新工具保鮮</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="whitespace-nowrap py-4 pl-6 pr-3 text-sm font-medium text-gray-900">3. 重要性 (Significance)</td>
+                            <td class="px-3 py-4 text-sm text-gray-500">靠寫 Code、做精美 PPT 證明自己</td>
+                            <td class="px-3 py-4 text-sm text-gray-900 font-medium">升級為「定策略、畫藍圖」的願景架構師</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="whitespace-nowrap py-4 pl-6 pr-3 text-sm font-medium text-gray-900">4. 愛與連結 (Connection)</td>
+                            <td class="px-3 py-4 text-sm text-gray-500">表面社交、無效應酬</td>
+                            <td class="px-3 py-4 text-sm text-indigo-600 font-bold bg-indigo-50/50">深化高情商溝通與跨部門同理心<br><span class="text-xs text-indigo-500 font-normal">（AI 絕對搶不走的底牌）</span></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="whitespace-nowrap py-4 pl-6 pr-3 text-sm font-medium text-gray-900">5. 成長 (Growth)</td>
+                            <td class="px-3 py-4 text-sm text-gray-500">偶爾上上進修課</td>
+                            <td class="px-3 py-4 text-sm text-gray-900 font-medium">讓大腦的心智模型，升級得比軟體版本還快</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="whitespace-nowrap py-4 pl-6 pr-3 text-sm font-medium text-gray-900">6. 貢獻 (Contribution)</td>
+                            <td class="px-3 py-4 text-sm text-gray-500">做好份內工作</td>
+                            <td class="px-3 py-4 text-sm text-gray-900 font-medium">運用 AI 的極致槓桿，去解決更大規模的社會問題</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- AI Prompt Box -->
+            <div class="bg-gradient-to-br from-indigo-900 to-blue-900 rounded-2xl p-1 shadow-xl">
+                <div class="bg-white rounded-xl p-6 md:p-8 relative">
+                    <div class="absolute -top-4 left-6 bg-yellow-400 text-yellow-900 text-sm font-bold px-4 py-1 rounded-full shadow">
+                        💡 AI 賦能應用
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mt-2 mb-4">AI 驅動的深層動機盤點</h4>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 font-mono text-sm text-gray-800">
+                        <p id="prompt3">「我最近上班提不起勁，覺得很厭世。請用『六大人類需求』模型對我進行靈魂拷問，幫我找出我目前的工作到底缺了什麼，並給我 3 個結合 AI 的職位微調建議。」</p>
+                    </div>
+                    <button id="btn3" onclick="copyToClipboard('prompt3', 'btn3')" class="mt-4 inline-flex items-center px-4 py-2 bg-indigo-100 text-indigo-700 text-sm font-medium rounded hover:bg-indigo-200 transition">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        複製 Prompt 指令
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 4 -->
+    <section id="ch4" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-sm font-bold text-indigo-400 tracking-wider uppercase mb-2">第四章</h2>
+            <h3 class="text-3xl font-bold mb-6">賺錢是科學，快樂是藝術：打造完美職涯 🌟</h3>
+            <p class="text-lg text-slate-300 mb-12 max-w-3xl">AI 時代有個殘酷的真相：賺錢跟效率被 AI 普及化了。如果你工作的唯一目的只是「產出更多東西」，那你絕對會被 AI 捲死。真正的贏家，懂得分開「成就」與「滿足」。</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <!-- Traditional -->
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700">
+                    <h4 class="text-xl font-bold text-slate-400 mb-6 flex items-center">
+                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        傳統打工思維
+                    </h4>
+                    <ul class="space-y-4 text-slate-300">
+                        <li class="flex items-start"><span class="text-red-400 mr-2">✗</span> 找份錢多事少的好工作</li>
+                        <li class="flex items-start"><span class="text-red-400 mr-2">✗</span> 盲目追隨熱情</li>
+                        <li class="flex items-start"><span class="text-red-400 mr-2">✗</span> 瘋狂考證照、學硬技能</li>
+                        <li class="flex items-start"><span class="text-red-400 mr-2">✗</span> 藏私、怕別人學走</li>
+                        <li class="flex items-start"><span class="text-red-400 mr-2">✗</span> 埋頭苦幹自己來</li>
+                        <li class="flex items-start"><span class="text-red-400 mr-2">✗</span> 追求完美的執行力</li>
+                    </ul>
+                </div>
+
+                <!-- High Leverage -->
+                <div class="bg-gradient-to-br from-indigo-600 to-blue-700 rounded-2xl p-8 shadow-2xl shadow-indigo-900/50">
+                    <h4 class="text-xl font-bold text-white mb-6 flex items-center">
+                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        高槓桿人才的核心心法
+                    </h4>
+                    <ul class="space-y-4 text-indigo-50">
+                        <li class="flex items-start"><span class="text-green-300 mr-2">✓</span> 尋找能幫人類解決問題的 <strong>「使命」</strong></li>
+                        <li class="flex items-start"><span class="text-green-300 mr-2">✓</span> 找準甜蜜點：你熱愛 + AI 能開外掛 + 市場願意買單</li>
+                        <li class="flex items-start"><span class="text-green-300 mr-2">✓</span> 狂點 <strong>「元認知」</strong> 技能樹：好品味、批判性思考、洞察力</li>
+                        <li class="flex items-start"><span class="text-green-300 mr-2">✓</span> 越分享越富有：用 AI 提高產能，去服務更多人</li>
+                        <li class="flex items-start"><span class="text-green-300 mr-2">✓</span> 「出嘴」比「出力」重要：成為最會調度人機資源的超級大腦</li>
+                        <li class="flex items-start"><span class="text-green-300 mr-2">✓</span> 練就頂級 <strong>「判斷力」</strong>：AI 負責產出，你負責當總編輯定奪</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- AI Prompt Box (Dark mode adapted) -->
+            <div class="bg-slate-800 rounded-2xl p-1 border border-slate-700 max-w-4xl mx-auto">
+                <div class="bg-slate-900 rounded-xl p-6 md:p-8 relative">
+                    <div class="absolute -top-4 left-6 bg-yellow-400 text-yellow-900 text-sm font-bold px-4 py-1 rounded-full shadow">
+                        💡 AI 賦能應用
+                    </div>
+                    <h4 class="text-xl font-bold text-white mt-2 mb-4">把苦差事丟給 AI，把時間留給生活</h4>
+                    <div class="bg-slate-800 border border-slate-700 rounded-lg p-4 font-mono text-sm text-slate-300">
+                        <p id="prompt4">「這是我這週的 10 項工作任務。請幫我分類，哪些是可以用 AI 自動化的『苦工』，並推薦對應的工具？我要把省下來的時間，拿去跟重要客戶喝咖啡。」</p>
+                    </div>
+                    <button id="btn4" onclick="copyToClipboard('prompt4', 'btn4')" class="mt-4 inline-flex items-center px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded hover:bg-indigo-500 transition">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        複製 Prompt 指令
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 5 -->
+    <section id="ch5" class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-sm font-bold text-indigo-600 tracking-wider uppercase mb-2">第五章</h2>
+            <h3 class="text-3xl font-bold text-gray-900 mb-6">認知變現：打碎「科技恐懼症」！ 🧠</h3>
+            <p class="text-lg text-gray-600 mb-8">從害怕 AI 到駕馭 AI，這是一場大腦的升級戰。告別窮人思維的 4 大認知翻轉：</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-16">
+                <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <p class="text-sm text-gray-500 line-through">我文科生，學不會程式語言啦</p>
+                    <p class="text-base font-bold text-indigo-700 mt-2">👉 自然語言（講人話）就是現在最強的程式語言</p>
+                </div>
+                <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <p class="text-sm text-gray-500 line-through">拼命加班展現我的「努力」</p>
+                    <p class="text-base font-bold text-indigo-700 mt-2">👉 有了 AI 的加速度，跑錯方向只會死得更快</p>
+                </div>
+                <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <p class="text-sm text-gray-500 line-through">隨時被短影音、訊息綁架注意力</p>
+                    <p class="text-base font-bold text-indigo-700 mt-2">👉 保護專注力，深度思考才是未來的奢侈品</p>
+                </div>
+                <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <p class="text-sm text-gray-500 line-through">AI 好可怕，會來搶走我的飯碗</p>
+                    <p class="text-base font-bold text-indigo-700 mt-2">👉 AI 是把餅做大的工具，能幫我接更多案子</p>
+                </div>
+            </div>
+
+            <h4 class="text-2xl font-bold text-gray-900 mb-6">用 6 個問題，擊碎你的「AI 淘汰焦慮」</h4>
+            <p class="text-gray-600 mb-6">如果你滿腦子都是「我一定會失業」，試著問自己這幾個狠問題：</p>
+            
+            <div class="space-y-4 mb-12">
+                <!-- Q1 -->
+                <div class="bg-white p-5 rounded-xl border border-indigo-100 shadow-sm flex flex-col sm:flex-row sm:items-center gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center font-bold">1</div>
+                    <div>
+                        <h5 class="font-bold text-gray-900">這想法合理嗎？</h5>
+                        <p class="text-gray-600">AI 真的能取代我跟客戶喝了三年酒建立的信任嗎？</p>
+                    </div>
+                </div>
+                <!-- Q2 -->
+                <div class="bg-white p-5 rounded-xl border border-indigo-100 shadow-sm flex flex-col sm:flex-row sm:items-center gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center font-bold">2</div>
+                    <div>
+                        <h5 class="font-bold text-gray-900">誰在灌輸你這想法？</h5>
+                        <p class="text-gray-600">是不是那個從來不進修的愛抱怨同事？</p>
+                    </div>
+                </div>
+                <!-- Q3 -->
+                <div class="bg-white p-5 rounded-xl border border-indigo-100 shadow-sm flex flex-col sm:flex-row sm:items-center gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center font-bold">3</div>
+                    <div>
+                        <h5 class="font-bold text-gray-900">害怕的「情感代價」是什麼？</h5>
+                        <p class="text-gray-600">每天焦慮到睡不著，值得嗎？</p>
+                    </div>
+                </div>
+                <!-- Q4 -->
+                <div class="bg-white p-5 rounded-xl border border-indigo-100 shadow-sm flex flex-col sm:flex-row sm:items-center gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center font-bold">4</div>
+                    <div>
+                        <h5 class="font-bold text-gray-900">恐懼的「人際代價」呢？</h5>
+                        <p class="text-gray-600">因為害怕而排斥新事物，同事會覺得你很難搞。</p>
+                    </div>
+                </div>
+                <!-- Q5 -->
+                <div class="bg-white p-5 rounded-xl border border-indigo-100 shadow-sm flex flex-col sm:flex-row sm:items-center gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center font-bold">5</div>
+                    <div>
+                        <h5 class="font-bold text-gray-900">逃避的「財務代價」呢？</h5>
+                        <p class="text-gray-600">算算看，拒絕用 AI 讓你少賺了多少接案費？</p>
+                    </div>
+                </div>
+                <!-- Q6 -->
+                <div class="bg-white p-5 rounded-xl border border-indigo-100 shadow-sm flex flex-col sm:flex-row sm:items-center gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center font-bold">6</div>
+                    <div>
+                        <h5 class="font-bold text-gray-900">最終的「健康代價」呢？</h5>
+                        <p class="text-gray-600">壓力大到掉頭髮，這才是真虧了。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Prompt Box -->
+            <div class="bg-gradient-to-br from-indigo-900 to-blue-900 rounded-2xl p-1 shadow-xl">
+                <div class="bg-white rounded-xl p-6 md:p-8 relative">
+                    <div class="absolute -top-4 left-6 bg-yellow-400 text-yellow-900 text-sm font-bold px-4 py-1 rounded-full shadow">
+                        💡 AI 賦能應用
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mt-2 mb-4">把 AI 當成你的「認知行為教練」</h4>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 font-mono text-sm text-gray-800">
+                        <p id="prompt5">「我心裡一直有個聲音說『年紀大了學不會 AI 肯定會被淘汰』。請你扮演一位嚴格的 CBT（認知行為療法）教練，用上述的 6 個維度對我進行連環反問，並給我 3 個大齡轉型成功的真實案例來打醒我。」</p>
+                    </div>
+                    <button id="btn5" onclick="copyToClipboard('prompt5', 'btn5')" class="mt-4 inline-flex items-center px-4 py-2 bg-indigo-100 text-indigo-700 text-sm font-medium rounded hover:bg-indigo-200 transition">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        複製 Prompt 指令
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 6 -->
+    <section id="ch6" class="py-20 bg-gray-50 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-sm font-bold text-indigo-600 tracking-wider uppercase mb-2">第六章</h2>
+            <h3 class="text-3xl font-bold text-gray-900 mb-6">數位斷捨離：別讓 AI 綁架了你的真實人生 🌿</h3>
+            <p class="text-lg text-gray-600 mb-12 max-w-3xl">我們拼命學 AI，是為了成為「高槓桿人才」，而不是「超級機器」。在技術狂飆的時代，我們反而更容易被螢幕綁架，隨時隨地都在處理工作。真正的高手懂得把 AI 省下來的時間，拿去「修復實體生命」（去健身、去冥想、去抱抱家人）。</p>
+            
+            <h4 class="text-2xl font-bold text-center text-gray-900 mb-8">順著「技術的四季」來佈局你的職涯</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <!-- Spring -->
+                <div class="bg-white rounded-2xl p-6 border-t-4 border-green-400 shadow-sm hover:shadow-md transition">
+                    <div class="text-4xl mb-4">🌸</div>
+                    <h5 class="text-lg font-bold text-gray-900 mb-2">春季 <span class="text-sm text-green-600 font-normal bg-green-50 px-2 py-1 rounded ml-2">現在就是！</span></h5>
+                    <p class="text-gray-600 text-sm">AI 百花齊放。多試錯、玩工具，別急著變現，先搞懂遊戲規則。</p>
+                </div>
+                <!-- Summer -->
+                <div class="bg-white rounded-2xl p-6 border-t-4 border-yellow-400 shadow-sm hover:shadow-md transition">
+                    <div class="text-4xl mb-4">☀️</div>
+                    <h5 class="text-lg font-bold text-gray-900 mb-2">夏季 <span class="text-sm text-gray-500 font-normal">建立護城河</span></h5>
+                    <p class="text-gray-600 text-sm">把摸索出來的 AI 技巧，跟你的專業死死綁定，讓別人抄不走。</p>
+                </div>
+                <!-- Autumn -->
+                <div class="bg-white rounded-2xl p-6 border-t-4 border-orange-400 shadow-sm hover:shadow-md transition">
+                    <div class="text-4xl mb-4">🍁</div>
+                    <h5 class="text-lg font-bold text-gray-900 mb-2">秋季 <span class="text-sm text-gray-500 font-normal">指數級收穫</span></h5>
+                    <p class="text-gray-600 text-sm">把能力產品化，用 AI 放大你的影響力，開心賺錢。</p>
+                </div>
+                <!-- Winter -->
+                <div class="bg-white rounded-2xl p-6 border-t-4 border-blue-400 shadow-sm hover:shadow-md transition">
+                    <div class="text-4xl mb-4">❄️</div>
+                    <h5 class="text-lg font-bold text-gray-900 mb-2">冬季 <span class="text-sm text-gray-500 font-normal">沉澱與回歸</span></h5>
+                    <p class="text-gray-600 text-sm">當技術遇到瓶頸，回歸人性的溫度，關注科技倫理，提供情緒價值。</p>
+                </div>
+            </div>
+
+            <!-- AI Prompt Box -->
+            <div class="bg-gradient-to-br from-indigo-900 to-blue-900 rounded-2xl p-1 shadow-xl max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl p-6 md:p-8 relative">
+                    <div class="absolute -top-4 left-6 bg-yellow-400 text-yellow-900 text-sm font-bold px-4 py-1 rounded-full shadow">
+                        💡 AI 賦能應用
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mt-2 mb-4">訂製你的「四季儀表板」</h4>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 font-mono text-sm text-gray-800">
+                        <p id="prompt6">「根據這份最新的 AI 產業報告，我的產業現在處於春夏秋冬哪一個階段？請幫我在『工作變現』跟『身心健康』兩個維度上，規劃一份接地氣的 Q3 行動清單。」</p>
+                    </div>
+                    <button id="btn6" onclick="copyToClipboard('prompt6', 'btn6')" class="mt-4 inline-flex items-center px-4 py-2 bg-indigo-100 text-indigo-700 text-sm font-medium rounded hover:bg-indigo-200 transition">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        複製 Prompt 指令
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Conclusion -->
+    <footer class="bg-slate-900 py-16 border-t border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-white mb-6">總結：比機器更像人，比過去更懂機器 💡</h2>
+            <div class="text-lg text-slate-300 leading-relaxed space-y-6">
+                <p>在 AI 時代談生涯規劃，早就不是改改履歷表那麼簡單了。本文希望帶給你一個全新的視角：<strong>這是一場倒逼我們進化的生存遊戲。</strong></p>
+                <p>放棄舊時代的安逸感吧！用決策框架去擁抱風險，用行為法則去守住你的人性底線。把 AI 當成你最強大的「外腦」，去幫你搞定那些繁瑣的執行工作。</p>
+                <p class="text-xl font-medium text-white border-t border-slate-700 pt-6 mt-6">
+                    當你能把「人類特有的同理心、熱情與判斷力」，與「AI 強大無情的算力」完美結合時，你不僅不會被淘汰，你還會打造出一個既賺錢、又有意義，而且閃閃發光的非凡職涯！
+                </p>
+            </div>
+            <div class="mt-12 text-slate-500 text-sm">
+                &copy; 2026 AI 職涯進化論. Constructed for the modern era.
+            </div>
+        </div>
+    </footer>
+
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ・ 原文遷自 GO GO BRIAN Google Sites</div>
+    </div>
+  </footer>
+</body>
+</html>

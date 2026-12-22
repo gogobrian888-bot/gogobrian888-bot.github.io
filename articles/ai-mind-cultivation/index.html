@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <link rel="canonical" href="https://gogobrian888-bot.github.io/articles/ai-mind-cultivation/" />
+  <meta name="description" content="以每天三分鐘的數位修心練習，整理情緒與注意力。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AI數位修心室" />
+  <meta property="og:description" content="以每天三分鐘的數位修心練習，整理情緒與注意力。" />
+  <meta property="og:url" content="https://gogobrian888-bot.github.io/articles/ai-mind-cultivation/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "AI數位修心室",
+    "name": "AI數位修心室",
+    "description": "以每天三分鐘的數位修心練習，整理情緒與注意力。",
+    "author": {
+      "@type": "Person",
+      "name": "複利行動家 陳證安",
+      "alternateName": "陳證安",
+      "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0001-7776-8742"},
+      "url": "https://orcid.org/0009-0001-7776-8742"
+    },
+    "url": "https://gogobrian888-bot.github.io/articles/ai-mind-cultivation/",
+    "inLanguage": "zh-Hant",
+    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+  }
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI數位修心室｜進階文章</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          },
+          colors: {
+            washi: '#F7F5F0',
+            surface: '#FFFFFF',
+            ink: '#2A2F2D',
+            muted: '#68706C',
+            sage: {
+              50: '#F1F6F3',
+              100: '#DCE9E2',
+              200: '#BAD3C6',
+              500: '#4A6B5D',
+              600: '#3B574B',
+              700: '#2E453B',
+            },
+            amberzen: {
+              50: '#FDF8F1',
+              100: '#F8EBD8',
+              500: '#C88A4B',
+              600: '#B07438',
+            },
+            terracotta: {
+              50: '#FBF3F0',
+              100: '#F5DFD7',
+              500: '#C26D53',
+              600: '#A85840',
+            },
+            dusk: {
+              50: '#F2F4F8',
+              100: '#E1E6F0',
+              600: '#3B4963',
+              700: '#2D384D',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F7F5F0;
+      color: #2A2F2D;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 平滑呼吸引導動畫 */
+    .breath-circle {
+      transition: transform 4s ease-in-out, opacity 2s ease-in-out, background-color 2s ease-in-out;
+    }
+
+    /* 淡入動畫 */
+    @keyframes fadeInSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeInSlide 0.35s ease-out forwards;
+    }
+
+    /* 語音錄製脈衝 */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(194, 109, 83, 0.55); }
+      70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(194, 109, 83, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(194, 109, 83, 0); }
+    }
+    .recording-pulse {
+      animation: pulseRing 1.5s infinite;
+    }
+
+    /* 隱藏水平捲軸但可滑動 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="migrate-bar">
+    <a href="/">複利行動家 陳證安</a>
+    <nav>
+      <a href="/">首頁</a>
+      <a href="/tools/">入門小工具</a>
+      <a href="/articles/">進階文章</a>
+      <a href="/papers/">學術研究</a>
+    </nav>
+  </div>
+  
+
+  <div class="migrate-page min-h-screen font-sans antialiased selection:bg-sage-200 selection:text-ink pb-24 sm:pb-12" style="width:100%">
+
+
+  <!-- Toast 通知元件 (取代 alert) -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
+
+  <!-- 頂部 Hero 與每日三時進度條 -->
+  <header class="bg-white/80 backdrop-blur-md border-b border-[#E8E3D9] sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- 品牌圖示 SVG -->
+        <div class="w-10 h-10 rounded-2xl bg-sage-500 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C9 6 6 9.5 6 13.5C6 16.8137 8.68629 19.5 12 19.5C15.3137 19.5 18 16.8137 18 13.5C18 9.5 15 6 12 2Z"/>
+            <path d="M12 19.5V22"/>
+            <path d="M12 10.5C10.5 12 9.5 13.5 9.5 15C9.5 16.3807 10.6193 17.5 12 17.5C13.3807 17.5 14.5 16.3807 14.5 15C14.5 13.5 13.5 12 12 10.5Z" opacity="0.6"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif text-lg sm:text-xl font-bold tracking-wide text-ink leading-tight">AI 數位修心室</h1>
+          <p class="text-xs text-muted">每天 3 分鐘・防心累、存能量</p>
+        </div>
+      </div>
+
+      <!-- 今日三時打卡指示器 -->
+      <div class="flex items-center gap-1.5 sm:gap-2 bg-washi px-3 py-1.5 rounded-full border border-[#E8E3D9]" title="今日三時修心進度">
+        <span id="badge-morning" class="w-7 h-7 rounded-full flex items-center justify-center text-xs transition-all bg-white text-muted border border-[#E6E1D6]" title="靜養（早晨）">☀️</span>
+        <span id="badge-day" class="w-7 h-7 rounded-full flex items-center justify-center text-xs transition-all bg-white text-muted border border-[#E6E1D6]" title="堅持（日間）">🌤️</span>
+        <span id="badge-night" class="w-7 h-7 rounded-full flex items-center justify-center text-xs transition-all bg-white text-muted border border-[#E6E1D6]" title="默斂（睡前）">🌙</span>
+        <span id="progress-label" class="text-xs font-semibold text-sage-600 pl-1 hidden sm:inline">0/3</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+
+    <!-- 頂部每日問候與經文引導卡 -->
+    <section class="bg-gradient-to-br from-white to-sage-50/70 rounded-3xl p-5 sm:p-6 border border-[#E6E1D6] shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 text-xs font-medium text-sage-600 bg-sage-100/80 px-3 py-1 rounded-full">
+            <span id="greeting-time-badge">今日修心提案</span>
+            <span class="opacity-40">|</span>
+            <span id="today-date-display"></span>
+          </div>
+          <h2 id="greeting-headline" class="font-serif text-xl sm:text-2xl font-bold text-ink">
+            把心顧好，話自然好聽，事自然順手
+          </h2>
+          <p class="text-sm text-muted leading-relaxed">
+            源自《九天玄女治心消孽真經》的現代防內耗實戰：守住冷靜善良的「道心」，不被演算法與情緒雜訊的「人心」牽著走。
+          </p>
+        </div>
+        <button onclick="switchTab('wisdom')" class="shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white hover:bg-washi text-sage-700 border border-[#DFD9CC] text-sm font-medium transition shadow-xs">
+          <span>排雷心法</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 桌面與平板分頁導覽列 -->
+    <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="修心功能選單">
+      <button onclick="switchTab('morning')" id="tab-morning" role="tab" class="tab-btn shrink-0 flex items-center gap-2 px-4 py-3 rounded-2xl text-sm font-medium transition-all border">
+        <span>☀️</span><span>靜養・早晨</span>
+      </button>
+      <button onclick="switchTab('day')" id="tab-day" role="tab" class="tab-btn shrink-0 flex items-center gap-2 px-4 py-3 rounded-2xl text-sm font-medium transition-all border">
+        <span>🌤️</span><span>堅持・日間</span>
+      </button>
+      <button onclick="switchTab('night')" id="tab-night" role="tab" class="tab-btn shrink-0 flex items-center gap-2 px-4 py-3 rounded-2xl text-sm font-medium transition-all border">
+        <span>🌙</span><span>默斂・睡前</span>
+      </button>
+      <button onclick="switchTab('wisdom')" id="tab-wisdom" role="tab" class="tab-btn shrink-0 flex items-center gap-2 px-4 py-3 rounded-2xl text-sm font-medium transition-all border">
+        <span>💣</span><span>四大地雷</span>
+      </button>
+      <button onclick="switchTab('journal')" id="tab-journal" role="tab" class="tab-btn shrink-0 flex items-center gap-2 px-4 py-3 rounded-2xl text-sm font-medium transition-all border">
+        <span>✨</span><span>能量存摺</span>
+        <span id="journal-count-badge" class="ml-0.5 text-xs px-1.5 py-0.5 rounded-full bg-sage-100 text-sage-700 font-semibold">0</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- 分頁 1：☀️ 【靜養】早晨啟動（保其善） -->
+    <!-- ========================================================= -->
+    <section id="panel-morning" class="tab-panel hidden space-y-6 animate-fade-in">
+      <!-- 1-A. 3分鐘靜心呼吸引導 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-[#E6E1D6] shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+          <div>
+            <span class="inline-block text-xs font-semibold text-amberzen-600 bg-amberzen-50 px-2.5 py-1 rounded-full mb-2">Step 1・保其善</span>
+            <h3 class="font-serif text-xl font-bold text-ink">早晨 3 分鐘靜心啟動</h3>
+            <p class="text-sm text-muted mt-1">先靜心、再看訊息，別一睜眼就被社群焦慮綁架。</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="setTimerDuration(60)" id="dur-60" class="dur-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-[#E6E1D6] text-muted hover:bg-washi transition">1 分鐘</button>
+            <button onclick="setTimerDuration(180)" id="dur-180" class="dur-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-amberzen-500 bg-amberzen-50 text-amberzen-600 transition">3 分鐘</button>
+            <button onclick="toggleSound()" id="sound-toggle-btn" class="p-2 rounded-xl border border-[#E6E1D6] text-muted hover:bg-washi transition" title="開關靜心提示音">
+              <svg id="sound-icon-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <svg id="sound-icon-off" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 呼吸圓環視覺 -->
+        <div class="flex flex-col items-center justify-center py-6">
+          <div class="relative w-44 h-44 flex items-center justify-center">
+            <div id="breath-outer" class="breath-circle absolute inset-0 rounded-full bg-amberzen-100/70 scale-75"></div>
+            <div id="breath-inner" class="breath-circle relative w-32 h-32 rounded-full bg-gradient-to-br from-amberzen-500 to-[#D9A268] text-white flex flex-col items-center justify-center shadow-md">
+              <span id="timer-display" class="text-2xl font-semibold tracking-wider font-mono">03:00</span>
+              <span id="breath-guide-text" class="text-xs opacity-90 mt-1">準備靜心</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 mt-6">
+            <button onclick="toggleTimer()" id="timer-toggle-btn" class="px-6 py-3 rounded-2xl bg-amberzen-500 hover:bg-amberzen-600 text-white font-medium text-sm shadow-sm transition active:scale-[0.98]">
+              開始靜養
+            </button>
+            <button onclick="resetTimer()" class="px-4 py-3 rounded-2xl bg-washi hover:bg-[#EDE9E0] text-muted font-medium text-sm transition">
+              重設
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1-B. AI 待辦「理智健檢」 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-[#E6E1D6] shadow-sm">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block text-xs font-semibold text-sage-600 bg-sage-50 px-2.5 py-1 rounded-full mb-2">Step 2・AI 應用</span>
+            <h3 class="font-serif text-xl font-bold text-ink">AI 待辦「理智健檢」</h3>
+            <p class="text-sm text-muted mt-1">把今天的待辦事項或腦中雜念丟進來，讓 AI 幫你分辨哪些是「道心（需要）」，哪些只是焦慮跟風的「人心（想要）」。</p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <textarea id="morning-input" rows="4" placeholder="例如：&#10;1. 完成週報簡報&#10;2. 滑網拍搶限時特價外套&#10;3. 整理客戶回覆信件&#10;4. 看同事都在學的新工具怕落後&#10;5. 預約牙醫並多喝水" class="w-full rounded-2xl border border-[#DDD7C9] bg-washi/60 p-4 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-sage-500/40 focus:border-sage-500 transition resize-y"></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button onclick="fillMorningExample()" class="text-xs text-sage-600 hover:text-sage-700 underline underline-offset-4 px-1 py-1">
+              填入範例清單試試看
+            </button>
+            <button onclick="runMorningAI()" id="btn-morning-ai" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white text-sm font-medium shadow-sm transition active:scale-[0.98] disabled:opacity-60">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+              <span>開始 AI 理智健檢</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Morning AI 結果區 -->
+        <div id="morning-result" class="hidden mt-6 pt-6 border-t border-[#ECE7DC] space-y-5 animate-fade-in">
+          <!-- 今日定錨金句 -->
+          <div class="bg-amberzen-50 border border-amberzen-100 rounded-2xl p-4 flex items-start gap-3">
+            <span class="text-xl shrink-0">🌿</span>
+            <div>
+              <p class="text-xs font-semibold text-amberzen-600 mb-0.5">今日定心錨點</p>
+              <p id="morning-mantra" class="font-serif text-base font-medium text-ink"></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- 道心：真正該做的需要 -->
+            <div class="bg-sage-50/70 border border-sage-100 rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-semibold text-sage-700 text-sm flex items-center gap-1.5">
+                  <span>✅</span> 真正該做的「需要」（道心）
+                </h4>
+              </div>
+              <ul id="morning-needs-list" class="space-y-2.5 text-sm"></ul>
+            </div>
+
+            <!-- 人心：焦慮跟風的想要 -->
+            <div class="bg-terracotta-50/70 border border-terracotta-100 rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-semibold text-terracotta-600 text-sm flex items-center gap-1.5">
+                  <span>🫧</span> 焦慮跟風的「想要」（人心）
+                </h4>
+              </div>
+              <ul id="morning-wants-list" class="space-y-2.5 text-sm"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 分頁 2：🌤️ 【堅持】日間掃描＋慎獨（儲其善） -->
+    <!-- ========================================================= -->
+    <section id="panel-day" class="tab-panel hidden space-y-6 animate-fade-in">
+      <!-- 2-A. 10 秒情緒急煞器 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#E6E1D6] shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="space-y-1 text-center sm:text-left">
+          <span class="inline-block text-xs font-semibold text-terracotta-600 bg-terracotta-50 px-2.5 py-1 rounded-full">遇事急煞・儲其善</span>
+          <h3 class="font-serif text-lg font-bold text-ink">遇到鳥事？先停 10 秒再說話</h3>
+          <p class="text-sm text-muted">守住慎獨底線，不做「怕被別人知道」的事，也不讓一時衝動毀掉格局。</p>
+        </div>
+        <button onclick="startTenSecondPause()" id="btn-10s-pause" class="shrink-0 w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-terracotta-50 hover:bg-terracotta-100 text-terracotta-600 border border-terracotta-100 font-semibold text-sm transition flex items-center justify-center gap-2">
+          <span>🌬️</span>
+          <span id="pause-10s-text">深呼吸停 10 秒</span>
+        </button>
+      </div>
+
+      <!-- 2-B. AI 「情緒冷卻器」 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-[#E6E1D6] shadow-sm">
+        <div class="mb-4">
+          <span class="inline-block text-xs font-semibold text-sage-600 bg-sage-50 px-2.5 py-1 rounded-full mb-2">AI 實戰工具</span>
+          <h3 class="font-serif text-xl font-bold text-ink">AI「情緒冷卻器」</h3>
+          <p class="text-sm text-muted mt-1">氣到想開戰、想發怨氣文或回一封超衝的 Email？先把草稿貼上來，讓 AI 幫你拿掉怨氣與好勝心，改成客觀、解決問題的語氣。</p>
+        </div>
+
+        <!-- 情境選擇 -->
+        <div class="flex flex-wrap gap-2 mb-3">
+          <button onclick="selectDayContext('職場回信／群組')" class="ctx-btn px-3.5 py-2 rounded-xl text-xs font-medium border border-sage-500 bg-sage-50 text-sage-700 transition">💼 職場回信／群組</button>
+          <button onclick="selectDayContext('社群留言／發文')" class="ctx-btn px-3.5 py-2 rounded-xl text-xs font-medium border border-[#E6E1D6] text-muted hover:bg-washi transition">📱 社群留言／發文</button>
+          <button onclick="selectDayContext('伴侶／家人溝通')" class="ctx-btn px-3.5 py-2 rounded-xl text-xs font-medium border border-[#E6E1D6] text-muted hover:bg-washi transition">🏠 伴侶／家人溝通</button>
+          <button onclick="selectDayContext('純粹內心抱怨')" class="ctx-btn px-3.5 py-2 rounded-xl text-xs font-medium border border-[#E6E1D6] text-muted hover:bg-washi transition">💭 純粹內心抱怨</button>
+        </div>
+
+        <div class="space-y-3">
+          <textarea id="day-input" rows="4" placeholder="把你原本想發出去的火爆草稿或滿腹怨氣貼在這裡...&#10;例如：「這份報表我上週就已經給過三次了，為什麼每次都要到最後一刻才說要改？你們部門到底有沒有在看信？我真的受夠每天幫大家擦屁股！」" class="w-full rounded-2xl border border-[#DDD7C9] bg-washi/60 p-4 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-sage-500/40 focus:border-sage-500 transition resize-y"></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button onclick="fillDayExample()" class="text-xs text-sage-600 hover:text-sage-700 underline underline-offset-4 px-1 py-1">
+              填入範例草稿試試看
+            </button>
+            <button onclick="runDayAI()" id="btn-day-ai" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white text-sm font-medium shadow-sm transition active:scale-[0.98] disabled:opacity-60">
+              <span>🧊</span>
+              <span>啟動情緒冷卻</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Day AI 結果區 -->
+        <div id="day-result" class="hidden mt-6 pt-6 border-t border-[#ECE7DC] space-y-4 animate-fade-in">
+          <!-- 偵測到的地雷 -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-muted">掃描到觸發的心靈地雷：</span>
+            <div id="day-mines-tags" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- 同理與覺察 -->
+          <div class="bg-washi rounded-2xl p-4 text-sm text-ink leading-relaxed border border-[#E6E1D6]">
+            <p class="text-xs font-semibold text-muted mb-1">💡 覺察筆記</p>
+            <p id="day-empathy"></p>
+          </div>
+
+          <!-- 冷卻改寫版 -->
+          <div class="bg-sage-50/80 border border-sage-200 rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-bold text-sage-700">✨ 冷卻後的客觀解決版（保住格局）</p>
+              <button onclick="copyCooledText()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-sage-100 text-sage-700 border border-sage-200 text-xs font-medium transition shadow-2xs">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>複製文字</span>
+              </button>
+            </div>
+            <p id="day-cooled-text" class="text-sm sm:text-base text-ink leading-relaxed whitespace-pre-line font-medium"></p>
+          </div>
+
+          <!-- 我現在能掌控什麼 -->
+          <div class="bg-amberzen-50/80 border border-amberzen-100 rounded-2xl p-4 text-sm text-ink">
+            <p class="text-xs font-semibold text-amberzen-600 mb-1">🧭 轉念提問：現在我能掌控什麼？</p>
+            <p id="day-control-q" class="leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 分頁 3：🌙 【默斂】睡前反思（擴其善） -->
+    <!-- ========================================================= -->
+    <section id="panel-night" class="tab-panel hidden space-y-6 animate-fade-in">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-[#E6E1D6] shadow-sm">
+        <div class="mb-5">
+          <span class="inline-block text-xs font-semibold text-dusk-600 bg-dusk-50 px-2.5 py-1 rounded-full mb-2">擴其善・睡前情緒清零</span>
+          <h3 class="font-serif text-xl font-bold text-ink">AI「睡前回顧教練」</h3>
+          <p class="text-sm text-muted mt-1">不把怨氣帶進被窩。花 3 分鐘說說今天發生的事，讓 AI 溫柔但誠實地幫你檢視「有沒有在找藉口」，並記下一件小善舉存進能量存摺。</p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- 語音輸入與文字框 -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="night-input" class="text-xs font-semibold text-ink">1. 今天發生了什麼事？有什麼情緒或疏失？</label>
+              <button onclick="toggleVoiceInput()" id="btn-voice" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-dusk-50 hover:bg-dusk-100 text-dusk-700 text-xs font-medium transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                <span id="voice-btn-label">語音輸入</span>
+              </button>
+            </div>
+            <textarea id="night-input" rows="4" placeholder="可以按右上角用說的，或直接打字：&#10;例如：「今天開會時因為被主管點出漏掉資料，當下覺得很沒面子，就急著推說是對方太晚給，其實我自己昨天也沒先確認。不過下午有幫新同事解決電腦問題，他很開心。」" class="w-full rounded-2xl border border-[#DDD7C9] bg-washi/60 p-4 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-dusk-600/30 focus:border-dusk-600 transition resize-y"></textarea>
+          </div>
+
+          <div class="space-y-2">
+            <label for="night-good-deed" class="text-xs font-semibold text-ink">2. 今天說過的一句好話，或幫過的小忙（選填，AI 也會從上文幫你提煉）</label>
+            <input id="night-good-deed" type="text" placeholder="例如：買咖啡時對店員真誠說了謝謝、幫同事代收包裹..." class="w-full rounded-2xl border border-[#DDD7C9] bg-washi/60 px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-dusk-600/30 focus:border-dusk-600 transition" />
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button onclick="fillNightExample()" class="text-xs text-dusk-600 hover:text-dusk-700 underline underline-offset-4 px-1 py-1">
+              填入範例回顧試試看
+            </button>
+            <button onclick="runNightAI()" id="btn-night-ai" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-dusk-600 hover:bg-dusk-700 text-white text-sm font-medium shadow-sm transition active:scale-[0.98] disabled:opacity-60">
+              <span>🌙</span>
+              <span>開始睡前回顧</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Night AI 結果區 -->
+        <div id="night-result" class="hidden mt-6 pt-6 border-t border-[#ECE7DC] space-y-4 animate-fade-in">
+          <!-- 誠實檢視：無心之過 vs 硬拗成惡 -->
+          <div class="bg-dusk-50/80 border border-dusk-100 rounded-2xl p-4 sm:p-5 space-y-1.5">
+            <p class="text-xs font-bold text-dusk-700">🪞 溫柔而誠實的檢視（察覺藉口・即時止損）</p>
+            <p id="night-excuse-check" class="text-sm text-ink leading-relaxed"></p>
+          </div>
+
+          <!-- 今日小善舉存摺 -->
+          <div class="bg-amberzen-50 border border-amberzen-100 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <p class="text-xs font-bold text-amberzen-600">✨ 今日正向能量存摺</p>
+              <p id="night-good-summary" class="text-sm sm:text-base font-medium text-ink"></p>
+            </div>
+            <button onclick="saveToJournal()" id="btn-save-journal" class="shrink-0 px-4 py-2.5 rounded-xl bg-amberzen-500 hover:bg-amberzen-600 text-white text-xs font-semibold transition shadow-xs">
+              存入能量存摺
+            </button>
+          </div>
+
+          <!-- 睡前清零結語 -->
+          <div class="bg-sage-50/70 border border-sage-100 rounded-2xl p-4 text-sm text-sage-700 leading-relaxed">
+            <p class="text-xs font-semibold mb-1">💤 情緒清零晚安語</p>
+            <p id="night-release-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 分頁 4：💣 四個心靈地雷 & 核心心法 -->
+    <!-- ========================================================= -->
+    <section id="panel-wisdom" class="tab-panel hidden space-y-6 animate-fade-in">
+      <!-- 核心概念：人心 vs 道心 & 過 vs 惡 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-3xl p-5 border border-[#E6E1D6] shadow-sm space-y-2">
+          <span class="text-xs font-semibold text-sage-600 bg-sage-50 px-2.5 py-1 rounded-full">經文白話譯</span>
+          <h3 class="font-serif text-lg font-bold text-ink">「人心惟危，道心惟微」</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            被演算法餵養、在職場較勁、被一時衝動與私心牽著走，這叫<strong class="text-ink">人心</strong>；而內心原本冷靜、善良、有底線的那個自己，常被雜訊蓋過去，這叫<strong class="text-sage-700">道心</strong>。
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 border border-[#E6E1D6] shadow-sm space-y-2">
+          <span class="text-xs font-semibold text-terracotta-600 bg-terracotta-50 px-2.5 py-1 rounded-full">最省業障的活法</span>
+          <h3 class="font-serif text-lg font-bold text-ink">「無心叫過，有心叫惡」</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            凡人難免犯錯，改了就好，這是<strong class="text-ink">過</strong>；最怕明明知道錯了卻愛面子硬拗、找藉口粉飾，久了無心之過就變質成有心之<strong class="text-terracotta-600">惡</strong>。大方認錯、即時止損最輕鬆。
+          </p>
+        </div>
+      </div>
+
+      <!-- 互動排雷卡片：克、伐、怨、欲 -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-ink">日常四大心靈地雷</h3>
+            <p class="text-xs text-muted">點擊卡片查看拆彈心法，或標記你最近最容易踩到哪一顆！</p>
+          </div>
+          <span id="mine-total-tag" class="text-xs text-muted bg-white px-3 py-1 rounded-full border border-[#E6E1D6]">累積自我覺察：0 次</span>
+        </div>
+
+        <div id="mines-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- 由 JS 動態渲染四張互動卡 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 分頁 5：✨ 能量存摺（本地記錄） -->
+    <!-- ========================================================= -->
+    <section id="panel-journal" class="tab-panel hidden space-y-5 animate-fade-in">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-[#E6E1D6] shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-ink">我的正向能量存摺</h3>
+            <p class="text-sm text-muted mt-0.5">記錄你每一次的睡前回顧、小善舉與自我覺察（安全儲存於本機瀏覽器）。</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="copyJournalSummary()" class="px-3.5 py-2 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 text-xs font-medium transition">
+              複製存摺摘要
+            </button>
+          </div>
+        </div>
+
+        <!-- 統計概覽 -->
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-washi rounded-2xl p-3.5 text-center border border-[#ECE7DC]">
+            <p class="text-xs text-muted">累積能量筆記</p>
+            <p id="stat-entries" class="font-serif text-2xl font-bold text-sage-700 mt-1">0</p>
+          </div>
+          <div class="bg-washi rounded-2xl p-3.5 text-center border border-[#ECE7DC]">
+            <p class="text-xs text-muted">今日三時完成</p>
+            <p id="stat-today" class="font-serif text-2xl font-bold text-amberzen-600 mt-1">0/3</p>
+          </div>
+          <div class="bg-washi rounded-2xl p-3.5 text-center border border-[#ECE7DC]">
+            <p class="text-xs text-muted">最常覺察地雷</p>
+            <p id="stat-top-mine" class="font-serif text-lg sm:text-xl font-bold text-terracotta-600 mt-1.5">尚無</p>
+          </div>
+        </div>
+
+        <!-- 記錄列表 -->
+        <div id="journal-list" class="space-y-3">
+          <!-- 動態渲染 -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 手機版底部固定導覽列 -->
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-[#E6E1D6] px-2 py-1.5 z-40 flex justify-around items-center">
+    <button onclick="switchTab('morning')" id="mob-morning" class="mob-btn flex flex-col items-center py-1.5 px-3 rounded-xl text-[11px] font-medium text-muted">
+      <span class="text-lg leading-none mb-1">☀️</span><span>靜養</span>
+    </button>
+    <button onclick="switchTab('day')" id="mob-day" class="mob-btn flex flex-col items-center py-1.5 px-3 rounded-xl text-[11px] font-medium text-muted">
+      <span class="text-lg leading-none mb-1">🌤️</span><span>堅持</span>
+    </button>
+    <button onclick="switchTab('night')" id="mob-night" class="mob-btn flex flex-col items-center py-1.5 px-3 rounded-xl text-[11px] font-medium text-muted">
+      <span class="text-lg leading-none mb-1">🌙</span><span>默斂</span>
+    </button>
+    <button onclick="switchTab('wisdom')" id="mob-wisdom" class="mob-btn flex flex-col items-center py-1.5 px-3 rounded-xl text-[11px] font-medium text-muted">
+      <span class="text-lg leading-none mb-1">💣</span><span>地雷</span>
+    </button>
+    <button onclick="switchTab('journal')" id="mob-journal" class="mob-btn flex flex-col items-center py-1.5 px-3 rounded-xl text-[11px] font-medium text-muted">
+      <span class="text-lg leading-none mb-1">✨</span><span>存摺</span>
+    </button>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // 1. 全域狀態與本地儲存管理 (localStorage)
+    // =========================================================================
+    const apiKey = ""; // 保持空字串，執行環境會自動注入
+    const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+    const STORAGE_KEY = 'zen_ai_mindfulness_v1';
+    const TODAY_STR = new Date().toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' });
+
+    const MINES_DATA = [
+      {
+        id: 'ke',
+        char: '克',
+        title: '察「克」（好勝）',
+        subtitle: '別贏了口舌，輸了格局',
+        desc: '想贏沒錯，但遇到意見不合，別急著在留言區或會議上爭輸贏。把好勝心拿來「超越昨天的自己」才划算。',
+        tip: '拆彈問句：「贏了這場爭辯，對我的長遠目標有幫助嗎？」'
+      },
+      {
+        id: 'fa',
+        char: '伐',
+        title: '察「伐」（誇功）',
+        subtitle: '真正厲害的人不貶低他人',
+        desc: '做成一件事，內心小得意難免，但別急著四處吹噓。有功勞時順手肯定一下隊友，路才會越走越寬。',
+        tip: '拆彈行動：「下次被誇獎時，順口提一位幫過你的人。」'
+      },
+      {
+        id: 'yuan',
+        char: '怨',
+        title: '察「怨」（怨尤）',
+        subtitle: '遇到鳥事，先深呼吸停 10 秒',
+        desc: '一直怪老天、怪老闆、怪環境，只會讓自己越來越心窄。把抱怨的力氣省下來，轉向可控的事情。',
+        tip: '拆彈問句：「扣除我控制不了的，那我現在能掌控什麼？」'
+      },
+      {
+        id: 'yu',
+        char: '欲',
+        title: '察「欲」（情欲）',
+        subtitle: '衝動來襲前先踩煞車',
+        desc: '不管滑網拍、追名利還是想發脾氣，衝動來襲前先停一下，別讓一時的「想要」，毀掉長遠的理智。',
+        tip: '拆彈行動：「想下單或發火前，先等 24 小時（或至少 10 秒）。」'
+      }
+    ];
+
+    let appState = loadState();
+    let selectedDayContext = '職場回信／群組';
+    let lastNightResult = null;
+    let lastCooledText = '';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          // 確保今日打卡結構存在
+          if (!parsed.dailyProgress || parsed.dailyProgress.date !== TODAY_STR) {
+            parsed.dailyProgress = { date: TODAY_STR, morning: false, day: false, night: false };
+          }
+          if (!parsed.mineCounts) parsed.mineCounts = { ke: 0, fa: 0, yuan: 0, yu: 0 };
+          if (!parsed.journal) parsed.journal = [];
+          return parsed;
+        }
+      } catch (e) {
+        console.warn('讀取本地記錄失敗，使用預設狀態');
+      }
+      return {
+        dailyProgress: { date: TODAY_STR, morning: false, day: false, night: false },
+        mineCounts: { ke: 0, fa: 0, yuan: 0, yu: 0 },
+        journal: []
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('無法寫入 localStorage');
+      }
+      updateProgressUI();
+      renderJournal();
+    }
+
+    function markDailyStep(step) {
+      if (!appState.dailyProgress[step]) {
+        appState.dailyProgress[step] = true;
+        saveState();
+        const names = { morning: '☀️ 靜養（早晨）', day: '🌤️ 堅持（日間）', night: '🌙 默斂（睡前）' };
+        showToast(`已完成今日 ${names[step]} 修心！`, 'success');
+      }
+    }
+
+    // =========================================================================
+    // 2. Toast 訊息提示與剪貼簿工具
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        info: 'bg-ink text-white',
+        success: 'bg-sage-600 text-white',
+        error: 'bg-terracotta-600 text-white'
+      };
+      toast.className = `${styles[type] || styles.info} px-4 py-3 rounded-2xl shadow-lg text-sm font-medium text-center pointer-events-auto animate-fade-in`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // 使用 execCommand('copy') 確保在 iframe 內穩定運作
+    function copyToClipboard(text, successMsg = '已複製到剪貼簿') {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        if (ok) {
+          showToast(successMsg, 'success');
+        } else {
+          showToast('複製失敗，請手動選取文字複製', 'error');
+        }
+      } catch (e) {
+        showToast('複製失敗，請手動選取文字複製', 'error');
+      }
+    }
+
+    // =========================================================================
+    // 3. Gemini API 呼叫封裝 (含指數退避重試機制)
+    // =========================================================================
+    async function callGeminiJSON(systemPrompt, userPrompt, responseSchema) {
+      const payload = {
+        contents: [{ parts: [{ text: userPrompt }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: responseSchema
+        }
+      };
+
+      const maxRetries = 4;
+      let delay = 1000;
+
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(GEMINI_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            if (response.status === 429 || response.status >= 500) {
+              throw new Error(`HTTP_${response.status}`);
+            }
+            const errText = await response.text();
+            throw new Error(`API Error: ${response.status} ${errText}`);
+          }
+
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('EMPTY_RESPONSE');
+          return JSON.parse(text);
+
+        } catch (err) {
+          if (attempt === maxRetries) {
+            throw err;
+          }
+          await new Promise(res => setTimeout(res, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. 分頁切換與初始化 UI
+    // =========================================================================
+    function switchTab(tabName) {
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(p => p.classList.add('hidden'));
+
+      const targetPanel = document.getElementById(`panel-${tabName}`);
+      if (targetPanel) targetPanel.classList.remove('hidden');
+
+      // 更新桌面分頁樣式
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-sage-500', 'text-white', 'border-sage-500', 'shadow-sm');
+        btn.classList.add('bg-white', 'text-muted', 'border-[#E6E1D6]', 'hover:bg-washi');
+      });
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-white', 'text-muted', 'border-[#E6E1D6]', 'hover:bg-washi');
+        activeBtn.classList.add('bg-sage-500', 'text-white', 'border-sage-500', 'shadow-sm');
+      }
+
+      // 更新手機底部導覽列樣式
+      document.querySelectorAll('.mob-btn').forEach(btn => {
+        btn.classList.remove('text-sage-600', 'bg-sage-50', 'font-semibold');
+        btn.classList.add('text-muted');
+      });
+      const activeMob = document.getElementById(`mob-${tabName}`);
+      if (activeMob) {
+        activeMob.classList.remove('text-muted');
+        activeMob.classList.add('text-sage-600', 'bg-sage-50', 'font-semibold');
+      }
+    }
+
+    function updateProgressUI() {
+      const p = appState.dailyProgress;
+      const doneCount = [p.morning, p.day, p.night].filter(Boolean).length;
+
+      const updateBadge = (id, done) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (done) {
+          el.classList.remove('bg-white', 'text-muted', 'border-[#E6E1D6]', 'opacity-50');
+          el.classList.add('bg-sage-500', 'text-white', 'border-sage-500', 'shadow-xs');
+        } else {
+          el.classList.remove('bg-sage-500', 'text-white', 'border-sage-500', 'shadow-xs');
+          el.classList.add('bg-white', 'text-muted', 'border-[#E6E1D6]', 'opacity-50');
+        }
+      };
+
+      updateBadge('badge-morning', p.morning);
+      updateBadge('badge-day', p.day);
+      updateBadge('badge-night', p.night);
+
+      document.getElementById('progress-label').textContent = `${doneCount}/3`;
+      document.getElementById('stat-today').textContent = `${doneCount}/3`;
+      document.getElementById('journal-count-badge').textContent = appState.journal.length;
+    }
+
+    // =========================================================================
+    // 5. ☀️ 【靜養】早晨：3 分鐘呼吸引導計時器 + 歌缽音效 + AI 理智健檢
+    // =========================================================================
+    let timerDuration = 180; // 預設 3 分鐘
+    let timerRemaining = 180;
+    let timerInterval = null;
+    let breathInterval = null;
+    let soundEnabled = true;
+
+    // 使用 Web Audio API 產生溫柔的歌缽泛音，不依賴外部音檔
+    function playZenChime() {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        const freqs = [432, 648]; // 和諧泛音
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(idx === 0 ? 0.14 : 0.05, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 2.7);
+        });
+      } catch (e) {
+        // 忽略自動播放限制錯誤
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon-on').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('sound-icon-off').classList.toggle('hidden', soundEnabled);
+      showToast(soundEnabled ? '已開啟靜心提示音' : '已靜音', 'info');
+    }
+
+    function setTimerDuration(sec) {
+      if (timerInterval) resetTimer();
+      timerDuration = sec;
+      timerRemaining = sec;
+      updateTimerDisplay();
+
+      document.querySelectorAll('.dur-btn').forEach(b => {
+        b.classList.remove('border-amberzen-500', 'bg-amberzen-50', 'text-amberzen-600');
+        b.classList.add('border-[#E6E1D6]', 'text-muted');
+      });
+      const active = document.getElementById(`dur-${sec}`);
+      if (active) {
+        active.classList.remove('border-[#E6E1D6]', 'text-muted');
+        active.classList.add('border-amberzen-500', 'bg-amberzen-50', 'text-amberzen-600');
+      }
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timerRemaining / 60)).padStart(2, '0');
+      const s = String(timerRemaining % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+    }
+
+    function startBreathCycle() {
+      const outer = document.getElementById('breath-outer');
+      const guide = document.getElementById('breath-guide-text');
+      let phase = 0; // 0: 吸氣(4s), 1: 停頓(2s), 2: 吐氣(6s)
+
+      const runPhase = () => {
+        if (phase === 0) {
+          guide.textContent = '慢慢吸氣...';
+          outer.style.transitionDuration = '4s';
+          outer.style.transform = 'scale(1.12)';
+          phase = 1;
+          breathInterval = setTimeout(runPhase, 4000);
+        } else if (phase === 1) {
+          guide.textContent = '輕輕停留...';
+          phase = 2;
+          breathInterval = setTimeout(runPhase, 2000);
+        } else {
+          guide.textContent = '緩緩吐氣...';
+          outer.style.transitionDuration = '6s';
+          outer.style.transform = 'scale(0.75)';
+          phase = 0;
+          breathInterval = setTimeout(runPhase, 6000);
+        }
+      };
+      runPhase();
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (timerInterval) {
+        // 暫停
+        clearInterval(timerInterval);
+        clearTimeout(breathInterval);
+        timerInterval = null;
+        btn.textContent = '繼續靜養';
+        document.getElementById('breath-guide-text').textContent = '已暫停';
+      } else {
+        // 開始
+        if (timerRemaining <= 0) timerRemaining = timerDuration;
+        playZenChime();
+        btn.textContent = '暫停';
+        startBreathCycle();
+        timerInterval = setInterval(() => {
+          timerRemaining--;
+          updateTimerDisplay();
+          if (timerRemaining <= 0) {
+            clearInterval(timerInterval);
+            clearTimeout(breathInterval);
+            timerInterval = null;
+            playZenChime();
+            btn.textContent = '再靜心一次';
+            document.getElementById('breath-guide-text').textContent = '靜心完成 🌿';
+            document.getElementById('breath-outer').style.transform = 'scale(0.85)';
+            markDailyStep('morning');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      clearTimeout(breathInterval);
+      timerInterval = null;
+      timerRemaining = timerDuration;
+      updateTimerDisplay();
+      document.getElementById('timer-toggle-btn').textContent = '開始靜養';
+      document.getElementById('breath-guide-text').textContent = '準備靜心';
+      document.getElementById('breath-outer').style.transform = 'scale(0.75)';
+    }
+
+    function fillMorningExample() {
+      document.getElementById('morning-input').value =
+        "1. 完成本週專案進度報告並寄給團隊\n2. 趁午休搶購網拍限時特價的球鞋\n3. 預約拖了很久的健康檢查\n4. 滑社群看看同行最近又發了什麼厲害的成果（有點焦慮）\n5. 提早半小時下班去散步放鬆";
+    }
+
+    async function runMorningAI() {
+      const input = document.getElementById('morning-input').value.trim();
+      if (!input) {
+        showToast('請先輸入今天的待辦清單或腦中想法喔！', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btn-morning-ai');
+      const originalHTML = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>AI 理智健檢中...</span>`;
+
+      const systemPrompt = `你是一位融合現代心理學與《九天玄女治心消孽真經》智慧的「數位修心教練」，語氣溫暖、接地氣、簡潔有力（繁體中文）。
+請將使用者的早晨待辦清單分類為：
+1. needs：真正該做的「需要」（符合冷靜、長遠利益與責任的『道心』）
+2. wants：焦慮、比較、跟風或衝動的「想要」（容易消耗心力的『人心』）
+3. mantra：一句 15~25 字專屬今天的靜心定錨金句。`;
+
+      const schema = {
+        type: "OBJECT",
+        properties: {
+          mantra: { type: "STRING" },
+          needs: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                task: { type: "STRING" },
+                reason: { type: "STRING" }
+              },
+              required: ["task", "reason"]
+            }
+          },
+          wants: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                task: { type: "STRING" },
+                advice: { type: "STRING" }
+              },
+              required: ["task", "advice"]
+            }
+          }
+        },
+        required: ["mantra", "needs", "wants"]
+      };
+
+      try {
+        const data = await callGeminiJSON(systemPrompt, `這是我今天的待辦清單與想法：\n${input}`, schema);
+        renderMorningResult(data);
+        markDailyStep('morning');
+      } catch (err) {
+        showToast('AI 暫時忙碌中，請稍後再試一次', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+      }
+    }
+
+    function renderMorningResult(data) {
+      document.getElementById('morning-mantra').textContent = data.mantra || '先安頓好自己的心，事自然順手。';
+
+      const needsList = document.getElementById('morning-needs-list');
+      needsList.innerHTML = (data.needs || []).map((item, i) => `
+        <li class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-sage-100">
+          <input type="checkbox" id="need-${i}" class="mt-1 w-4 h-4 rounded accent-sage-600 shrink-0 cursor-pointer" onchange="this.nextElementSibling.classList.toggle('line-through'); this.nextElementSibling.classList.toggle('opacity-50');" />
+          <label for="need-${i}" class="cursor-pointer transition">
+            <div class="font-medium text-ink">${escapeHTML(item.task)}</div>
+            <div class="text-xs text-muted mt-0.5">${escapeHTML(item.reason)}</div>
+          </label>
+        </li>
+      `).join('') || '<li class="text-xs text-muted">今天沒有迫切的必要任務，好好休息也是一種需要。</li>';
+
+      const wantsList = document.getElementById('morning-wants-list');
+      wantsList.innerHTML = (data.wants || []).map(item => `
+        <li class="bg-white p-3 rounded-xl border border-terracotta-100">
+          <div class="font-medium text-ink">${escapeHTML(item.task)}</div>
+          <div class="text-xs text-terracotta-600 mt-0.5">💡 ${escapeHTML(item.advice)}</div>
+        </li>
+      `).join('') || '<li class="text-xs text-muted">太棒了！你的清單非常理智，沒有明顯的焦慮跟風項目。</li>';
+
+      document.getElementById('morning-result').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 6. 🌤️ 【堅持】日間：10 秒急煞 + AI 情緒冷卻器
+    // =========================================================================
+    let pause10Interval = null;
+    function startTenSecondPause() {
+      if (pause10Interval) return;
+      const btn = document.getElementById('btn-10s-pause');
+      const label = document.getElementById('pause-10s-text');
+      let sec = 10;
+      playZenChime();
+      label.textContent = `深吸氣... 還有 ${sec} 秒`;
+      btn.classList.add('ring-2', 'ring-terracotta-500/40');
+
+      pause10Interval = setInterval(() => {
+        sec--;
+        if (sec > 5) {
+          label.textContent = `慢慢吸氣... ${sec} 秒`;
+        } else if (sec > 0) {
+          label.textContent = `緩緩吐氣... ${sec} 秒`;
+        } else {
+          clearInterval(pause10Interval);
+          pause10Interval = null;
+          playZenChime();
+          btn.classList.remove('ring-2', 'ring-terracotta-500/40');
+          label.textContent = '深呼吸停 10 秒';
+          showToast('10 秒急煞完成！現在心是不是平靜一點了？', 'success');
+        }
+      }, 1000);
+    }
+
+    function selectDayContext(ctx) {
+      selectedDayContext = ctx;
+      document.querySelectorAll('.ctx-btn').forEach(btn => {
+        if (btn.textContent.includes(ctx)) {
+          btn.classList.remove('border-[#E6E1D6]', 'text-muted', 'hover:bg-washi');
+          btn.classList.add('border-sage-500', 'bg-sage-50', 'text-sage-700');
+        } else {
+          btn.classList.remove('border-sage-500', 'bg-sage-50', 'text-sage-700');
+          btn.classList.add('border-[#E6E1D6]', 'text-muted', 'hover:bg-washi');
+        }
+      });
+    }
+
+    function fillDayExample() {
+      document.getElementById('day-input').value =
+        "這份資料我上週五就已經寄出確認過兩次了，為什麼每次都要等到快下班才突然說要改方向？你們到底有沒有先看信？我一個人要處理三個專案，真的不是專門來幫大家收拾殘局的！";
+    }
+
+    async function runDayAI() {
+      const input = document.getElementById('day-input').value.trim();
+      if (!input) {
+        showToast('請先貼上你想冷卻的草稿或抱怨內容！', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btn-day-ai');
+      const originalHTML = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>正在為情緒降溫...</span>`;
+
+      const systemPrompt = `你是一位擅長非暴力溝通與《九天玄女治心消孽真經》「克、伐、怨、欲」心法的「AI 情緒冷卻器」（繁體中文）。
+請分析使用者在「${selectedDayContext}」情境下想發出的草稿：
+1. detectedMines：從 ["克（好勝）", "伐（誇功）", "怨（怨尤）", "欲（衝動情欲）"] 中挑出 1~2 個最貼近的觸發點（若無明顯地雷可回傳 ["情緒緊繃"]）。
+2. empathyNote：先同理對方的委屈與合理性，再溫柔點出原文哪裡容易引發對立，絕不說教（50~80字）。
+3. cooledVersion：拿掉怨氣、酸言酸語與好勝心，改寫成「不卑不亢、客觀、聚焦解決問題、守住底線與格局」的實用版本，讓使用者可直接複製發出。
+4. controlQuestion：回應「那我現在能掌控什麼？」，給一個具體可執行的下一步小建議（30~60字）。`;
+
+      const schema = {
+        type: "OBJECT",
+        properties: {
+          detectedMines: { type: "ARRAY", items: { type: "STRING" } },
+          empathyNote: { type: "STRING" },
+          cooledVersion: { type: "STRING" },
+          controlQuestion: { type: "STRING" }
+        },
+        required: ["detectedMines", "empathyNote", "cooledVersion", "controlQuestion"]
+      };
+
+      try {
+        const data = await callGeminiJSON(systemPrompt, `情境：${selectedDayContext}\n草稿內容：\n${input}`, schema);
+        renderDayResult(data);
+        markDailyStep('day');
+      } catch (err) {
+        showToast('AI 暫時忙碌中，請稍後再試一次', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+      }
+    }
+
+    function renderDayResult(data) {
+      const tagsContainer = document.getElementById('day-mines-tags');
+      tagsContainer.innerHTML = (data.detectedMines || []).map(tag => `
+        <span class="px-2.5 py-1 rounded-full bg-terracotta-50 text-terracotta-600 border border-terracotta-100 text-xs font-semibold">💣 ${escapeHTML(tag)}</span>
+      `).join('');
+
+      document.getElementById('day-empathy').textContent = data.empathyNote || '';
+      lastCooledText = data.cooledVersion || '';
+      document.getElementById('day-cooled-text').textContent = lastCooledText;
+      document.getElementById('day-control-q').textContent = data.controlQuestion || '';
+
+      document.getElementById('day-result').classList.remove('hidden');
+    }
+
+    function copyCooledText() {
+      if (!lastCooledText) return;
+      copyToClipboard(lastCooledText, '已複製冷卻後的版本！');
+    }
+
+    // =========================================================================
+    // 7. 🌙 【默斂】睡前：語音輸入 + AI 睡前復盤教練 + 能量存摺
+    // =========================================================================
+    let recognition = null;
+    let isRecording = false;
+
+    function toggleVoiceInput() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast('此瀏覽器不支援語音輸入，請直接打字分享喔！', 'info');
+        return;
+      }
+
+      const btn = document.getElementById('btn-voice');
+      const label = document.getElementById('voice-btn-label');
+
+      if (isRecording && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = 'zh-TW';
+      recognition.continuous = true;
+      recognition.interimResults = false;
+
+      recognition.onstart = () => {
+        isRecording = true;
+        btn.classList.add('bg-terracotta-500', 'text-white', 'recording-pulse');
+        btn.classList.remove('bg-dusk-50', 'text-dusk-700');
+        label.textContent = '聆聽中... 點擊停止';
+      };
+
+      recognition.onresult = (event) => {
+        let transcript = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          if (event.results[i].isFinal) {
+            transcript += event.results[i][0].transcript;
+          }
+        }
+        if (transcript) {
+          const box = document.getElementById('night-input');
+          box.value = (box.value ? box.value + ' ' : '') + transcript;
+        }
+      };
+
+      recognition.onerror = () => {
+        showToast('語音辨識中斷，請確認麥克風權限或改用打字', 'error');
+      };
+
+      recognition.onend = () => {
+        isRecording = false;
+        btn.classList.remove('bg-terracotta-500', 'text-white', 'recording-pulse');
+        btn.classList.add('bg-dusk-50', 'text-dusk-700');
+        label.textContent = '語音輸入';
+      };
+
+      try {
+        recognition.start();
+      } catch (e) {
+        showToast('無法啟動麥克風，請改用文字輸入', 'error');
+      }
+    }
+
+    function fillNightExample() {
+      document.getElementById('night-input').value =
+        "今天下午開會被提醒有一份數字算錯，當下超想找理由說是系統匯出有問題，其實是我自己沒複查。後來冷靜下來還是承認疏失重算了。另外回家路上看到鄰居提重物，順手幫她按了電梯並扶了一下門。";
+      document.getElementById('night-good-deed').value = "幫提重物的鄰居按電梯扶門";
+    }
+
+    async function runNightAI() {
+      const input = document.getElementById('night-input').value.trim();
+      const goodDeed = document.getElementById('night-good-deed').value.trim();
+
+      if (!input && !goodDeed) {
+        showToast('請先分享一點今天發生的事或小善舉喔！', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btn-night-ai');
+      const originalHTML = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>復盤教練整理中...</span>`;
+
+      const systemPrompt = `你是一位溫柔但誠實的「睡前復盤教練」，融合《九天玄女治心消孽真經》「無心叫過，有心叫惡」與「默斂・擴其善」的智慧（繁體中文）。
+請根據使用者的今日分享，回覆以下 JSON：
+1. excuseCheck：溫柔但誠實地回答「今天哪裡有在找藉口或硬拗嗎？」。如果使用者有坦誠認錯，大力肯定他把「過」即時止損；如果還在找藉口，用不指責的語氣輕輕點出，幫助他放下防備（60~100字）。
+2. goodDeedSummary：從使用者內容中提煉出一句溫暖、具體的「今日小善舉／正向能量」記錄（若使用者沒寫，則從他願意自我覺察的角度給予肯定，15~35字）。
+3. releaseNote：一段幫助使用者把白天情緒清零、安心入睡的睡前祝福（40~70字）。`;
+
+      const schema = {
+        type: "OBJECT",
+        properties: {
+          excuseCheck: { type: "STRING" },
+          goodDeedSummary: { type: "STRING" },
+          releaseNote: { type: "STRING" }
+        },
+        required: ["excuseCheck", "goodDeedSummary", "releaseNote"]
+      };
+
+      try {
+        const prompt = `今日經歷：${input || '（未填寫）'}\n今日小善舉：${goodDeed || '（未單獨填寫）'}`;
+        const data = await callGeminiJSON(systemPrompt, prompt, schema);
+        lastNightResult = data;
+        renderNightResult(data);
+        markDailyStep('night');
+      } catch (err) {
+        showToast('AI 暫時忙碌中，請稍後再試一次', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+      }
+    }
+
+    function renderNightResult(data) {
+      document.getElementById('night-excuse-check').textContent = data.excuseCheck || '';
+      document.getElementById('night-good-summary').textContent = data.goodDeedSummary || '';
+      document.getElementById('night-release-note').textContent = data.releaseNote || '';
+
+      const saveBtn = document.getElementById('btn-save-journal');
+      saveBtn.disabled = false;
+      saveBtn.textContent = '存入能量存摺';
+      saveBtn.classList.remove('bg-sage-600');
+      saveBtn.classList.add('bg-amberzen-500', 'hover:bg-amberzen-600');
+
+      document.getElementById('night-result').classList.remove('hidden');
+    }
+
+    function saveToJournal() {
+      if (!lastNightResult) return;
+      const entry = {
+        id: Date.now(),
+        date: TODAY_STR,
+        time: new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }),
+        goodDeed: lastNightResult.goodDeedSummary,
+        reflection: lastNightResult.excuseCheck
+      };
+      appState.journal.unshift(entry);
+      saveState();
+
+      const saveBtn = document.getElementById('btn-save-journal');
+      saveBtn.disabled = true;
+      saveBtn.textContent = '✓ 已存入存摺';
+      saveBtn.classList.remove('bg-amberzen-500', 'hover:bg-amberzen-600');
+      saveBtn.classList.add('bg-sage-600');
+
+      showToast('已存入你的正向能量存摺 ✨', 'success');
+    }
+
+    // =========================================================================
+    // 8. 💣 四個心靈地雷互動卡片
+    // =========================================================================
+    function renderMines() {
+      const grid = document.getElementById('mines-grid');
+      const total = Object.values(appState.mineCounts).reduce((a, b) => a + b, 0);
+      document.getElementById('mine-total-tag').textContent = `累積自我覺察：${total} 次`;
+
+      grid.innerHTML = MINES_DATA.map(m => {
+        const count = appState.mineCounts[m.id] || 0;
+        return `
+          <div class="bg-white rounded-3xl p-5 border border-[#E6E1D6] shadow-sm flex flex-col justify-between gap-4 hover:border-sage-200 transition">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-10 h-10 rounded-2xl bg-terracotta-50 text-terracotta-600 font-serif font-bold text-lg flex items-center justify-center border border-terracotta-100">${m.char}</span>
+                  <div>
+                    <h4 class="font-bold text-ink text-base">${m.title}</h4>
+                    <p class="text-xs text-terracotta-600 font-medium">${m.subtitle}</p>
+                  </div>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-washi text-muted border border-[#E6E1D6]">覺察 ${count} 次</span>
+              </div>
+              <p class="text-sm text-muted leading-relaxed">${m.desc}</p>
+              <div class="bg-sage-50/70 rounded-xl p-3 text-xs text-sage-700 leading-relaxed border border-sage-100">
+                ${m.tip}
+              </div>
+            </div>
+            <button onclick="recordMine('${m.id}', '${m.title}')" class="w-full py-2.5 rounded-xl bg-washi hover:bg-terracotta-50 text-ink hover:text-terracotta-600 border border-[#E6E1D6] hover:border-terracotta-100 text-xs font-semibold transition active:scale-[0.98]">
+              🙋 我最近踩到這顆地雷（+1 自我覺察）
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      updateTopMineStat();
+    }
+
+    function recordMine(id, title) {
+      appState.mineCounts[id] = (appState.mineCounts[id] || 0) + 1;
+      saveState();
+      renderMines();
+      showToast(`看見就是改變的開始！已記錄「${title}」覺察 +1`, 'success');
+    }
+
+    function updateTopMineStat() {
+      const entries = Object.entries(appState.mineCounts).filter(([, v]) => v > 0);
+      const statEl = document.getElementById('stat-top-mine');
+      if (entries.length === 0) {
+        statEl.textContent = '尚無';
+        return;
+      }
+      entries.sort((a, b) => b[1] - a[1]);
+      const topId = entries[0][0];
+      const found = MINES_DATA.find(m => m.id === topId);
+      statEl.textContent = found ? `「${found.char}」(${entries[0][1]})` : '尚無';
+    }
+
+    // =========================================================================
+    // 9. ✨ 能量存摺渲染與管理
+    // =========================================================================
+    function renderJournal() {
+      document.getElementById('stat-entries').textContent = appState.journal.length;
+      updateTopMineStat();
+
+      const list = document.getElementById('journal-list');
+      if (appState.journal.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-10 px-4 bg-washi/70 rounded-2xl border border-dashed border-[#D8D2C5]">
+            <p class="text-2xl mb-2">🌱</p>
+            <p class="text-sm font-medium text-ink">能量存摺目前還是空的</p>
+            <p class="text-xs text-muted mt-1 mb-4">今晚睡前到「默斂・睡前」找 AI 陪你復盤一次，存下第一筆正向能量吧！</p>
+            <button onclick="switchTab('night')" class="px-4 py-2 rounded-xl bg-dusk-600 hover:bg-dusk-700 text-white text-xs font-medium transition">
+              前往睡前復盤
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = appState.journal.map(item => `
+        <article class="bg-washi/60 rounded-2xl p-4 border border-[#E6E1D6] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-amberzen-600 bg-amberzen-50 px-2.5 py-0.5 rounded-full border border-amberzen-100">✨ ${escapeHTML(item.date)} ${escapeHTML(item.time || '')}</span>
+            <button onclick="deleteJournalEntry(${item.id})" class="text-xs text-muted hover:text-terracotta-600 px-2 py-1 rounded-lg transition" title="刪除此筆記錄">刪除</button>
+          </div>
+          <p class="text-sm font-semibold text-ink">${escapeHTML(item.goodDeed)}</p>
+          <p class="text-xs text-muted leading-relaxed">${escapeHTML(item.reflection)}</p>
+        </article>
+      `).join('');
+    }
+
+    function deleteJournalEntry(id) {
+      appState.journal = appState.journal.filter(j => j.id !== id);
+      saveState();
+      showToast('已移除該筆記錄', 'info');
+    }
+
+    function copyJournalSummary() {
+      if (appState.journal.length === 0) {
+        showToast('存摺目前還沒有記錄可以複製喔！', 'info');
+        return;
+      }
+      const lines = appState.journal.slice(0, 10).map(j => `【${j.date}】✨ ${j.goodDeed}\n反思：${j.reflection}`).join('\n\n');
+      copyToClipboard(`🌿 我的 AI 數位修心・能量存摺\n\n${lines}`, '已複製最近 10 筆能量存摺摘要！');
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // 10. 啟動初始化：依時段自動切換最適合的修心分頁
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      // 顯示今日日期
+      document.getElementById('today-date-display').textContent = new Date().toLocaleDateString('zh-TW', {
+        month: 'long', day: 'numeric', weekday: 'short'
+      });
+
+      // 根據當地時間自動推薦對應時段
+      const hour = new Date().getHours();
+      let initialTab = 'morning';
+      if (hour >= 5 && hour < 11) {
+        initialTab = 'morning';
+        document.getElementById('greeting-time-badge').textContent = '☀️ 早安・靜養時段';
+        document.getElementById('greeting-headline').textContent = '先靜心 3 分鐘，再開啟今天的世界';
+      } else if (hour >= 11 && hour < 19) {
+        initialTab = 'day';
+        document.getElementById('greeting-time-badge').textContent = '🌤️ 午安・堅持時段';
+        document.getElementById('greeting-headline').textContent = '守住心靈底線，讓 AI 幫你為情緒降溫';
+      } else {
+        initialTab = 'night';
+        document.getElementById('greeting-time-badge').textContent = '🌙 晚安・默斂時段';
+        document.getElementById('greeting-headline').textContent = '把白天的情緒清零，存進一點正向能量';
+      }
+
+      updateProgressUI();
+      renderMines();
+      renderJournal();
+      switchTab(initialTab);
+    });
+  </script>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ・ 原文遷自 GO GO BRIAN Google Sites</div>
+    </div>
+  </footer>
+</body>
+</html>

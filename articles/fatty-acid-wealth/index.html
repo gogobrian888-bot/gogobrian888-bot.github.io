@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <link rel="canonical" href="https://gogobrian888-bot.github.io/articles/fatty-acid-wealth/" />
+  <meta name="description" content="以脂肪酸代謝作比喻，說明收入、消耗與長期累積的節奏。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="財富的生化代謝：從脂肪酸氧化看投資理財" />
+  <meta property="og:description" content="以脂肪酸代謝作比喻，說明收入、消耗與長期累積的節奏。" />
+  <meta property="og:url" content="https://gogobrian888-bot.github.io/articles/fatty-acid-wealth/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "財富的生化代謝：從脂肪酸氧化看投資理財",
+    "name": "財富的生化代謝：從脂肪酸氧化看投資理財",
+    "description": "以脂肪酸代謝作比喻，說明收入、消耗與長期累積的節奏。",
+    "author": {
+      "@type": "Person",
+      "name": "複利行動家 陳證安",
+      "alternateName": "陳證安",
+      "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0001-7776-8742"},
+      "url": "https://orcid.org/0009-0001-7776-8742"
+    },
+    "url": "https://gogobrian888-bot.github.io/articles/fatty-acid-wealth/",
+    "inLanguage": "zh-Hant",
+    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+  }
+  </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>財富的生化代謝：從脂肪酸氧化看投資理財｜進階文章</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #FAFAF9; /* Tailwind stone-50 */
+            color: #292524; /* Tailwind stone-800 */
+        }
+        
+        /* Required Chart Container Styling */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 50vh;
+            max-height: 450px;
+            min-height: 300px;
+        }
+
+        /* Custom Range Slider Styling for modern look */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2px solid #059669; /* emerald-600 */
+            cursor: pointer;
+            margin-top: -10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #d6d3d1; /* stone-300 */
+            border-radius: 3px;
+        }
+        input[type=range]:focus {
+            outline: none;
+        }
+
+        .tab-btn.active {
+            border-bottom: 4px solid #059669; /* emerald-600 */
+            color: #059669;
+            font-weight: 700;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+    <!-- Chosen Palette: Warm Neutrals (Stone 50/100/800) with Biological/Financial Accents (Emerald 600 for growth/ATP, Rose 500 for costs/insulin, Blue 600 for finance concepts). -->
+    
+    <!-- Application Structure Plan: 
+         The SPA is structured as a 4-step interactive narrative journey (Tabs). 
+         Why this structure? The source text describes a sequential biological process (Lipolysis -> Transport -> Beta-Oxidation) mapping to a financial journey (Earn -> Budget -> Invest). A tabbed, linear story flow ensures users grasp the prerequisite steps (e.g., you can't invest if Malonyl-CoA blocks transport).
+         - Tab 1 (Lipolysis/Income): Interactive sliders to balance hormones (income vs. lifestyle).
+         - Tab 2 (Transport/Friction): Interactive toggle to understand transaction costs and the Malonyl-CoA block.
+         - Tab 3 (Beta-Oxidation/Compounding): Dynamic Chart.js showing the exponential growth of ATP (Wealth) over cycles (Years).
+         - Tab 4 (Summary): The actionable formula derived from the insights.
+    -->
+
+    <!-- Visualization & Content Choices: 
+         - Goal: Inform on Hormone Balance -> Viz: Range sliders & dynamic progress bars -> Interaction: User slides to see HSL activation status -> Justification: Shows the delicate balance of active income vs. lifestyle inflation physically.
+         - Goal: Explain Friction -> Viz: Interactive Toggle and Math block -> Interaction: Toggling "High Carb" immediately zeroes out the ATP, simulating blocked investment -> Justification: Makes the abstract concept of Malonyl-CoA financially tangible (zero investment possible).
+         - Goal: Demonstrate Compounding -> Viz: Line Chart (Chart.js) -> Interaction: "Simulate cycle" button adds data points sequentially -> Justification: Visually mimics both biological cyclical cutting and financial year-over-year compounding. NO SVG/Mermaid used.
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body>
+
+  <div class="migrate-bar">
+    <a href="/">複利行動家 陳證安</a>
+    <nav>
+      <a href="/">首頁</a>
+      <a href="/tools/">入門小工具</a>
+      <a href="/articles/">進階文章</a>
+      <a href="/papers/">學術研究</a>
+    </nav>
+  </div>
+  <div class="disclaimer" style="margin:16px">本頁僅供教育與自我檢視參考，內容建立在簡化假設之上，不構成投資、保險或稅務建議。實際結果會因個人情境、市場波動與制度條件而異。</div>
+
+  <div class="migrate-page antialiased selection:bg-emerald-200 selection:text-emerald-900" style="width:100%">
+
+
+    <!-- Header Section -->
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <h1 class="text-3xl md:text-4xl font-black text-stone-800 flex items-center gap-3">
+                <span class="text-emerald-600 text-4xl">⚗️</span> 財富的生化代謝
+            </h1>
+            <p class="mt-2 text-stone-500 text-lg md:text-xl font-medium">從脂肪酸 <span class="font-bold text-stone-700">β-氧化</span> 看懂人體內建的投資理財哲學</p>
+        </div>
+        
+        <!-- Navigation Tabs -->
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-1 sm:space-x-8 overflow-x-auto whitespace-nowrap">
+            <button onclick="switchTab('tab1')" id="btn-tab1" class="tab-btn active px-4 py-3 text-stone-500 hover:text-emerald-600 font-medium transition-colors">1. 開源與通膨 (脂解作用)</button>
+            <button onclick="switchTab('tab2')" id="btn-tab2" class="tab-btn px-4 py-3 text-stone-500 hover:text-emerald-600 font-medium transition-colors">2. 摩擦與阻力 (肉鹼穿梭)</button>
+            <button onclick="switchTab('tab3')" id="btn-tab3" class="tab-btn px-4 py-3 text-stone-500 hover:text-emerald-600 font-medium transition-colors">3. 複利引擎 (β-氧化)</button>
+            <button onclick="switchTab('tab4')" id="btn-tab4" class="tab-btn px-4 py-3 text-stone-500 hover:text-emerald-600 font-medium transition-colors">📝 你的致富方程式</button>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+
+        <!-- TAB 1: 脂解作用 (Lipolysis) -->
+        <section id="tab1" class="tab-content block fade-in">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-stone-800 mb-4 flex items-center gap-2">
+                    <span class="text-2xl">⚖️</span> 創造可支配現金流：荷爾蒙的拔河
+                </h2>
+                <p class="text-stone-600 leading-relaxed text-lg bg-white p-6 rounded-xl shadow-sm border border-stone-100">
+                    <strong class="text-stone-800">生化背景：</strong>要讓脂肪細胞吐出脂肪酸（產生游離資金），需要荷爾蒙的配合。運動時分泌的<strong>腎上腺素</strong>會活化 HSL（激素敏感性脂肪酶）剪開脂肪；而進食高碳水產生的<strong>胰島素</strong>則會強烈抑制這個過程，讓身體傾向合成脂肪。<br><br>
+                    <strong class="text-blue-700">理財對應：</strong>這完全對應到我們如何創造可支配資金。腎上腺素代表「主動開源（提升本業、副業）」，胰島素代表「生活通膨（賺多花多）」。動手調整下方滑桿，看看你的財務荷爾蒙狀態！
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Controls -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200">
+                    <h3 class="text-xl font-bold mb-6 text-stone-800">調整你的財務狀態</h3>
+                    
+                    <div class="mb-8">
+                        <div class="flex justify-between mb-2">
+                            <label class="font-bold text-emerald-700">💪 腎上腺素 (開源努力)</label>
+                            <span id="epi-val" class="font-mono text-emerald-700 bg-emerald-100 px-2 rounded">50%</span>
+                        </div>
+                        <input type="range" id="epi-slider" min="0" max="100" value="50" oninput="updateLipolysis()">
+                        <p class="text-sm text-stone-400 mt-1">提升技能、兼差、談加薪</p>
+                    </div>
+
+                    <div class="mb-8">
+                        <div class="flex justify-between mb-2">
+                            <label class="font-bold text-rose-600">🍰 胰島素 (生活通膨)</label>
+                            <span id="ins-val" class="font-mono text-rose-600 bg-rose-100 px-2 rounded">50%</span>
+                        </div>
+                        <input type="range" id="ins-slider" min="0" max="100" value="50" oninput="updateLipolysis()">
+                        <p class="text-sm text-stone-400 mt-1">換新車、吃大餐、買名牌</p>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="bg-stone-800 p-6 rounded-2xl shadow-lg text-white flex flex-col justify-center">
+                    <h3 class="text-stone-300 text-sm font-bold tracking-widest uppercase mb-2">體內 / 財務 狀態模擬</h3>
+                    
+                    <div class="mb-6">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>HSL 脂肪酶活性 (釋放資金能力)</span>
+                            <span id="hsl-percent" class="font-mono font-bold">0%</span>
+                        </div>
+                        <div class="w-full bg-stone-700 rounded-full h-4">
+                            <div id="hsl-bar" class="bg-emerald-500 h-4 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div id="status-card" class="p-4 rounded-xl bg-stone-700 border-l-4 border-stone-500 transition-colors duration-300">
+                        <h4 id="status-title" class="font-bold text-lg mb-1">狀態評估中...</h4>
+                        <p id="status-desc" class="text-stone-300 text-sm">請調整左側數值。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: 肉鹼穿梭 (Friction & Blockers) -->
+        <section id="tab2" class="tab-content hidden fade-in">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-stone-800 mb-4 flex items-center gap-2">
+                    <span class="text-2xl">🚧</span> 投資的摩擦成本與過度消費陷阱
+                </h2>
+                <p class="text-stone-600 leading-relaxed text-lg bg-white p-6 rounded-xl shadow-sm border border-stone-100">
+                    <strong class="text-stone-800">生化背景：</strong>脂肪酸不能直接燃燒，進入粒線體前需要先活化（消耗 2 ATP），接著需要接駁車（CPT-I 肉鹼轉移酶）。如果處於高血糖狀態，身體會產生 <strong>Malonyl-CoA</strong>，直接鎖死粒線體大門！<br><br>
+                    <strong class="text-blue-700">理財對應：</strong>2 ATP 是你的「交易摩擦成本」（手續費、管理費）。而 Malonyl-CoA 就是你的「衝動購物與短期負債」，它會徹底阻斷你的資金進入投資市場（粒線體）！
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden">
+                <div class="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-stone-200">
+                    
+                    <!-- Column 1: Gross -->
+                    <div class="p-8 flex flex-col items-center justify-center text-center">
+                        <div class="text-5xl mb-4">💰</div>
+                        <h3 class="text-stone-500 font-bold mb-1">潛在總報酬 (毛利)</h3>
+                        <div class="text-4xl font-black text-stone-800">108 <span class="text-xl font-normal text-stone-500">ATP</span></div>
+                        <p class="text-xs text-stone-400 mt-2">16碳軟脂酸完全氧化預期值</p>
+                    </div>
+
+                    <!-- Column 2: Fee -->
+                    <div class="p-8 flex flex-col items-center justify-center text-center bg-stone-50">
+                        <div class="text-4xl mb-4 text-rose-500">➖</div>
+                        <h3 class="text-stone-500 font-bold mb-1">活化消耗 (摩擦成本)</h3>
+                        <div class="text-3xl font-black text-rose-600">-2 <span class="text-xl font-normal text-stone-500">ATP</span></div>
+                        <p class="text-xs text-stone-400 mt-2">手續費、內扣管理費、稅金</p>
+                    </div>
+
+                    <!-- Column 3: Net -->
+                    <div class="p-8 flex flex-col items-center justify-center text-center bg-emerald-50">
+                        <div class="text-4xl mb-4 text-emerald-500">✨</div>
+                        <h3 class="text-emerald-700 font-bold mb-1">實際淨產出</h3>
+                        <div id="net-output-value" class="text-5xl font-black text-emerald-600">106 <span class="text-xl font-normal text-emerald-600/70">ATP</span></div>
+                        <p class="text-xs text-emerald-600/70 mt-2">這才是你真正能帶走的財富</p>
+                    </div>
+                </div>
+
+                <!-- Malonyl-CoA Blocker -->
+                <div class="p-8 bg-stone-100 border-t border-stone-200">
+                    <div class="max-w-2xl mx-auto text-center">
+                        <h3 class="text-xl font-bold text-stone-800 mb-4">致命的投資阻礙：Malonyl-CoA 陷阱</h3>
+                        <div class="flex items-center justify-center gap-4 mb-6">
+                            <span class="font-bold text-stone-500">低碳飲食 (節流編列預算)</span>
+                            
+                            <!-- Toggle Switch HTML -->
+                            <button id="malonyl-toggle" onclick="toggleMalonyl()" class="relative inline-flex h-8 w-16 items-center rounded-full bg-stone-300 transition-colors focus:outline-none">
+                                <span id="toggle-knob" class="inline-block h-6 w-6 translate-x-1 transform rounded-full bg-white transition-transform"></span>
+                            </button>
+
+                            <span class="font-bold text-rose-600">高糖飲食 (過度消費/負債)</span>
+                        </div>
+
+                        <div id="malonyl-alert" class="hidden bg-rose-100 text-rose-800 p-4 rounded-lg border border-rose-200 font-medium">
+                            🚨 警告：偵測到 Malonyl-CoA 濃度過高！<br>
+                            <span class="text-sm font-normal">你的「衝動消費/卡債」已經抑制了 CPT-I (肉鹼接駁車)，脂肪酸無法進入粒線體！實際淨產出歸零，無法進行任何複利投資！</span>
+                        </div>
+                        <div id="malonyl-safe" class="bg-emerald-100 text-emerald-800 p-4 rounded-lg border border-emerald-200 font-medium">
+                            ✅ 粒線體大門敞開！<br>
+                            <span class="text-sm font-normal">你透過節流清除了 Malonyl-CoA，資金已順利搭上「肉鹼接駁車」進入投資帳戶，準備開始 β-氧化！</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: 複利引擎 (Beta-Oxidation) -->
+        <section id="tab3" class="tab-content hidden fade-in">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-stone-800 mb-4 flex items-center gap-2">
+                    <span class="text-2xl">📈</span> 時間的魔法：β-氧化複利引擎
+                </h2>
+                <p class="text-stone-600 leading-relaxed text-lg bg-white p-6 rounded-xl shadow-sm border border-stone-100">
+                    <strong class="text-stone-800">生化背景：</strong>一個 16 碳的軟脂酸，每次切下 2 個碳（1輪 β-氧化），產生 Acetyl-CoA、NADH、FADH₂。經過 7 次循環，最終爆發出 108 個 ATP 的驚人能量。<br><br>
+                    <strong class="text-blue-700">理財對應：</strong>這就是「長期投資與複利」。本金投入市場後，每一次的配息與資本利得再投入，都需要「時間」來發酵。頻繁中斷，就無法獲得最終的豐碩果實。
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-stone-800">16碳軟脂酸能量提煉圖 (複利成長)</h3>
+                        <p class="text-sm text-stone-500 mt-1">每輪循環 = 14 ATP，最後一輪剩下兩個 Acetyl-CoA 產生 24 ATP。</p>
+                    </div>
+                    <button onclick="simulateCompounding()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-transform transform hover:scale-105 active:scale-95 flex items-center gap-2">
+                        <span>▶</span> 開始 β-氧化 (投入市場)
+                    </button>
+                </div>
+
+                <!-- CRITICAL: Chart Container specifically styled for layout management -->
+                <div class="chart-container border border-stone-100 rounded-xl bg-stone-50 p-2 md:p-4">
+                    <canvas id="compoundingChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: 總結 (Summary Formula) -->
+        <section id="tab4" class="tab-content hidden fade-in">
+            <div class="mb-8 text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl font-black text-stone-800 mb-4">你的財務健康方程式</h2>
+                <p class="text-stone-600 text-lg">把複雜的生化代謝，轉化為日常可執行的致富三步驟。</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <!-- Step 1 -->
+                <div class="bg-white p-8 rounded-2xl border-t-8 border-emerald-500 shadow-sm relative hover:shadow-md transition-shadow">
+                    <div class="absolute -top-6 left-8 bg-emerald-500 text-white text-2xl font-black w-12 h-12 flex items-center justify-center rounded-full border-4 border-white">1</div>
+                    <h3 class="text-xl font-bold text-stone-800 mt-4 mb-2">製造腎上腺素 (開源)</h3>
+                    <p class="text-stone-600 text-sm mb-4">保持職場競爭力，努力提高主動收入。活化你的「財務 HSL」，主動擠出更多游離資金。</p>
+                    <ul class="text-sm text-stone-500 space-y-2">
+                        <li class="flex items-center gap-2"><span>✅</span> 投資自我技能</li>
+                        <li class="flex items-center gap-2"><span>✅</span> 發展第二專長/副業</li>
+                    </ul>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white p-8 rounded-2xl border-t-8 border-rose-500 shadow-sm relative hover:shadow-md transition-shadow">
+                    <div class="absolute -top-6 left-8 bg-rose-500 text-white text-2xl font-black w-12 h-12 flex items-center justify-center rounded-full border-4 border-white">2</div>
+                    <h3 class="text-xl font-bold text-stone-800 mt-4 mb-2">維持低胰島素 (節流)</h3>
+                    <p class="text-stone-600 text-sm mb-4">對抗生活通膨，延遲享樂。絕不能讓「過度消費 (Malonyl-CoA)」阻斷資金進入投資帳戶的去路。</p>
+                    <ul class="text-sm text-stone-500 space-y-2">
+                        <li class="flex items-center gap-2"><span>✅</span> 編列嚴格預算</li>
+                        <li class="flex items-center gap-2"><span>✅</span> 避免不必要的消費升級</li>
+                    </ul>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white p-8 rounded-2xl border-t-8 border-blue-500 shadow-sm relative hover:shadow-md transition-shadow">
+                    <div class="absolute -top-6 left-8 bg-blue-500 text-white text-2xl font-black w-12 h-12 flex items-center justify-center rounded-full border-4 border-white">3</div>
+                    <h3 class="text-xl font-bold text-stone-800 mt-4 mb-2">送入粒線體 (投資)</h3>
+                    <p class="text-stone-600 text-sm mb-4">將省下的資金，選擇低摩擦成本的工具，投入市場進行 β-氧化，耐心等待 108 ATP 的爆發。</p>
+                    <ul class="text-sm text-stone-500 space-y-2">
+                        <li class="flex items-center gap-2"><span>✅</span> 選擇低內扣 ETF</li>
+                        <li class="flex items-center gap-2"><span>✅</span> 長期持有，不隨意中斷</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- Core Application State ---
+        const state = {
+            epinephrine: 50,
+            insulin: 50,
+            hasMalonyl: false,
+            chartAnimated: false
+        };
+
+        // --- Navigation Logic ---
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // Show target tab
+            document.getElementById(tabId).classList.remove('hidden');
+            
+            // Update button styles
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('active', 'border-b', 'border-emerald-600');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.add('active');
+
+            // Render chart if tab 3 is clicked and not rendered
+            if(tabId === 'tab3' && compoundingChartInstance && !state.chartAnimated) {
+                // Initial empty state already drawn. Ready for simulation.
+            }
+        }
+
+        // --- Tab 1: Lipolysis Logic ---
+        function updateLipolysis() {
+            state.epinephrine = parseInt(document.getElementById('epi-slider').value);
+            state.insulin = parseInt(document.getElementById('ins-slider').value);
+            
+            document.getElementById('epi-val').textContent = state.epinephrine + '%';
+            document.getElementById('ins-val').textContent = state.insulin + '%';
+
+            // Formula: HSL Activity increases with Epi, strongly decreases with Ins.
+            // Simplified logic: Base 0, max 100.
+            let hslActivity = state.epinephrine - (state.insulin * 1.2); 
+            if (hslActivity < 0) hslActivity = 0;
+            if (hslActivity > 100) hslActivity = 100;
+
+            const hslPercent = Math.round(hslActivity);
+            document.getElementById('hsl-percent').textContent = hslPercent + '%';
+            document.getElementById('hsl-bar').style.width = hslPercent + '%';
+
+            const statusCard = document.getElementById('status-card');
+            const statusTitle = document.getElementById('status-title');
+            const statusDesc = document.getElementById('status-desc');
+
+            // Update UI based on physiological/financial state
+            statusCard.classList.remove('border-stone-500', 'bg-stone-700', 'border-emerald-500', 'bg-emerald-900/50', 'border-rose-500', 'bg-rose-900/50');
+
+            if (state.insulin > 70) {
+                statusCard.classList.add('border-rose-500', 'bg-rose-900/50');
+                statusTitle.innerHTML = '🚨 脂肪合成中 (生活通膨過高)';
+                statusTitle.className = "font-bold text-lg mb-1 text-rose-400";
+                statusDesc.textContent = '胰島素過高，強烈抑制 HSL！你的開銷過大，資金被鎖死在固定支出中，無法產生游離資金。';
+                document.getElementById('hsl-bar').className = "bg-rose-500 h-4 rounded-full transition-all duration-300";
+            } else if (hslPercent > 60) {
+                statusCard.classList.add('border-emerald-500', 'bg-emerald-900/50');
+                statusTitle.innerHTML = '🔥 高效脂解中 (大量游離資金產生)';
+                statusTitle.className = "font-bold text-lg mb-1 text-emerald-400";
+                statusDesc.textContent = '極佳狀態！腎上腺素活躍且無過度通膨，HSL 成功剪開脂肪，釋放大量資金準備進入投資帳戶！';
+                document.getElementById('hsl-bar').className = "bg-emerald-500 h-4 rounded-full transition-all duration-300";
+            } else {
+                statusCard.classList.add('border-stone-500', 'bg-stone-700');
+                statusTitle.innerHTML = '⚖️ 維持現狀 (收支打平)';
+                statusTitle.className = "font-bold text-lg mb-1 text-stone-300";
+                statusDesc.textContent = '目前的收入與開銷處於平衡，有少量的資金被釋放。可以嘗試再降低一點開銷或增加收入。';
+                document.getElementById('hsl-bar').className = "bg-stone-400 h-4 rounded-full transition-all duration-300";
+            }
+        }
+        // Initialize Tab 1
+        updateLipolysis();
+
+        // --- Tab 2: Malonyl-CoA Logic ---
+        function toggleMalonyl() {
+            state.hasMalonyl = !state.hasMalonyl;
+            const toggleBtn = document.getElementById('malonyl-toggle');
+            const knob = document.getElementById('toggle-knob');
+            const alertBox = document.getElementById('malonyl-alert');
+            const safeBox = document.getElementById('malonyl-safe');
+            const netOutput = document.getElementById('net-output-value'); // Gross target
+
+            if (state.hasMalonyl) {
+                // High Carb / Debt state
+                toggleBtn.classList.replace('bg-stone-300', 'bg-rose-500');
+                knob.classList.replace('translate-x-1', 'translate-x-9');
+                safeBox.classList.add('hidden');
+                alertBox.classList.remove('hidden');
+                netOutput.innerHTML = '0 <span class="text-xl font-normal text-emerald-600/70">ATP</span>';
+                netOutput.parentElement.classList.replace('bg-emerald-50', 'bg-stone-200');
+                netOutput.classList.replace('text-emerald-600', 'text-stone-400');
+            } else {
+                // Low Carb / Budget state
+                toggleBtn.classList.replace('bg-rose-500', 'bg-stone-300');
+                knob.classList.replace('translate-x-9', 'translate-x-1');
+                alertBox.classList.add('hidden');
+                safeBox.classList.remove('hidden');
+                netOutput.innerHTML = '106 <span class="text-xl font-normal text-emerald-600/70">ATP</span>';
+                netOutput.parentElement.classList.replace('bg-stone-200', 'bg-emerald-50');
+                netOutput.classList.replace('text-stone-400', 'text-emerald-600');
+            }
+        }
+
+        // --- Tab 3: Chart.js Logic ---
+        let compoundingChartInstance = null;
+        const cyclesData = ['進入市場', '第 1 輪 (切下2碳)', '第 2 輪', '第 3 輪', '第 4 輪', '第 5 輪', '第 6 輪', '第 7 輪 (最終分解)'];
+        // Biological math: each cycle adds ~14 ATP (1 AcetylCoA(10) + 1 NADH(2.5) + 1 FADH2(1.5)). Last cycle leaves 2 AcetylCoA so it jumps by 24 (10+10+2.5+1.5).
+        const atpAccumulation = [0, 14, 28, 42, 56, 70, 84, 108]; 
+
+        function initChart() {
+            const ctx = document.getElementById('compoundingChart').getContext('2d');
+            
+            // Initial empty data
+            const initialData = {
+                labels: cyclesData,
+                datasets: [{
+                    label: '累積財富 (ATP 毛利)',
+                    data: [0, null, null, null, null, null, null, null],
+                    borderColor: '#059669', // emerald-600
+                    backgroundColor: 'rgba(5, 150, 105, 0.1)',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#059669',
+                    pointRadius: 6,
+                    pointHoverRadius: 8,
+                    fill: true,
+                    tension: 0.3 // Smooth curves
+                }]
+            };
+
+            const config = {
+                type: 'line',
+                data: initialData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // CRITICAL for Tailwind container control
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.parsed.y + ' ATP (財富單位)';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 120,
+                            title: {
+                                display: true,
+                                text: '總計 ATP (財富)'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'β-氧化循環次數 (投資時間)'
+                            }
+                        }
+                    }
+                }
+            };
+
+            compoundingChartInstance = new Chart(ctx, config);
+        }
+
+        function simulateCompounding() {
+            if (!compoundingChartInstance || state.hasMalonyl) {
+                if(state.hasMalonyl) {
+                    alert("目前處於高 Malonyl-CoA 狀態，無法進入粒線體！請先回上一步「編列預算」清除阻礙。");
+                    switchTab('tab2');
+                }
+                return;
+            }
+
+            state.chartAnimated = true;
+            let currentStep = 1;
+            
+            // Reset chart
+            compoundingChartInstance.data.datasets[0].data = [0, null, null, null, null, null, null, null];
+            compoundingChartInstance.update();
+
+            // Animate data addition (simulating time passing)
+            const interval = setInterval(() => {
+                if (currentStep < atpAccumulation.length) {
+                    compoundingChartInstance.data.datasets[0].data[currentStep] = atpAccumulation[currentStep];
+                    compoundingChartInstance.update();
+                    currentStep++;
+                } else {
+                    clearInterval(interval);
+                }
+            }, 500); // 500ms per cycle
+        }
+
+        // Initialize App
+        window.onload = function() {
+            initChart();
+        };
+
+    </script>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ・ 原文遷自 GO GO BRIAN Google Sites</div>
+    </div>
+  </footer>
+</body>
+</html>

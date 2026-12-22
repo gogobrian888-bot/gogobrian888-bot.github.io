@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <link rel="canonical" href="https://gogobrian888-bot.github.io/articles/compound-life-system/" />
+  <meta name="description" content="把 AI 槓桿與資產護城河放進同一套可回顧的人生系統。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="複利人生系統" />
+  <meta property="og:description" content="把 AI 槓桿與資產護城河放進同一套可回顧的人生系統。" />
+  <meta property="og:url" content="https://gogobrian888-bot.github.io/articles/compound-life-system/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "複利人生系統",
+    "name": "複利人生系統",
+    "description": "把 AI 槓桿與資產護城河放進同一套可回顧的人生系統。",
+    "author": {
+      "@type": "Person",
+      "name": "複利行動家 陳證安",
+      "alternateName": "陳證安",
+      "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0001-7776-8742"},
+      "url": "https://orcid.org/0009-0001-7776-8742"
+    },
+    "url": "https://gogobrian888-bot.github.io/articles/compound-life-system/",
+    "inLanguage": "zh-Hant",
+    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+  }
+  </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>複利人生系統｜進階文章</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+        }
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        .prose h2 {
+            scroll-margin-top: 5rem;
+            color: #1e293b;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+            margin-top: 3rem;
+        }
+        .prose h3 {
+            scroll-margin-top: 5rem;
+            color: #334155;
+            margin-top: 2.5rem;
+        }
+        .prose h4 {
+            color: #475569;
+        }
+        /* Active TOC link styling */
+        .toc-link.active {
+            color: #4f46e5; /* Indigo 600 */
+            font-weight: 600;
+            background-color: #e0e7ff; /* Indigo 100 */
+            border-right: 3px solid #4f46e5;
+        }
+        
+        /* Reading Progress Bar */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: #4f46e5;
+            width: 0%;
+            z-index: 1000;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Toast notification */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 12px;
+            position: fixed;
+            z-index: 1001;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s, visibility 0.3s;
+        }
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+    </style>
+</head>
+<body>
+
+  <div class="migrate-bar">
+    <a href="/">複利行動家 陳證安</a>
+    <nav>
+      <a href="/">首頁</a>
+      <a href="/tools/">入門小工具</a>
+      <a href="/articles/">進階文章</a>
+      <a href="/papers/">學術研究</a>
+    </nav>
+  </div>
+  <div class="disclaimer" style="margin:16px">本頁僅供教育與自我檢視參考，內容建立在簡化假設之上，不構成投資、保險或稅務建議。實際結果會因個人情境、市場波動與制度條件而異。</div>
+
+  <div class="migrate-page bg-slate-50 text-slate-800 antialiased selection:bg-indigo-200 selection:text-indigo-900" style="width:100%">
+
+    <div id="progress-bar"></div>
+
+    <!-- Mobile Header & Menu Toggle -->
+    <header class="md:hidden fixed top-0 left-0 right-0 bg-white shadow-sm z-50 px-4 py-3 flex justify-between items-center">
+        <h1 class="font-bold text-slate-800 truncate text-sm">複利人生系統</h1>
+        <button id="mobile-menu-btn" class="text-slate-600 focus:outline-none p-2 rounded-md hover:bg-slate-100">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </header>
+
+    <div class="max-w-8xl mx-auto flex flex-col md:flex-row">
+        
+        <!-- Sidebar / Table of Contents -->
+        <aside id="sidebar" class="w-full md:w-72 fixed md:sticky top-0 h-screen bg-white md:bg-transparent border-r border-slate-200 shadow-xl md:shadow-none z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out overflow-y-auto pb-20 md:pb-8 pt-16 md:pt-12 px-6">
+            <div class="mb-8 hidden md:block">
+                <h1 class="text-2xl font-bold tracking-tight text-slate-900 leading-snug">複利人生系統</h1>
+                <p class="text-sm text-slate-500 mt-2 font-medium">AI 槓桿 × 資產護城河</p>
+            </div>
+            
+            <nav class="space-y-1 text-sm font-medium text-slate-600" id="toc-container">
+                <p class="uppercase tracking-wider text-xs font-semibold text-slate-400 mb-3 mt-6">目錄</p>
+                <a href="#part-1" class="toc-link block px-3 py-2 rounded-l-lg hover:bg-slate-100 transition-colors">第一部：破局</a>
+                <div class="pl-4 border-l border-slate-200 ml-3 space-y-1 my-1">
+                    <a href="#section-1-1" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">1-1 覺醒</a>
+                    <a href="#section-1-2" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">1-2 邊界</a>
+                    <a href="#section-1-3" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">1-3 歸零</a>
+                    <a href="#section-1-4" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">1-4 迭代</a>
+                </div>
+
+                <a href="#part-2" class="toc-link block px-3 py-2 rounded-l-lg hover:bg-slate-100 transition-colors mt-2">第二部：佈局</a>
+                <div class="pl-4 border-l border-slate-200 ml-3 space-y-1 my-1">
+                    <a href="#section-2-1" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">2-1 借勢</a>
+                    <a href="#section-2-2" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">2-2 洞察</a>
+                    <a href="#section-2-3" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">2-3 順流</a>
+                    <a href="#section-2-4" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">2-4 破局</a>
+                </div>
+
+                <a href="#part-3" class="toc-link block px-3 py-2 rounded-l-lg hover:bg-slate-100 transition-colors mt-2">第三部：穩健</a>
+                <div class="pl-4 border-l border-slate-200 ml-3 space-y-1 my-1">
+                    <a href="#section-3-1" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">3-1 數字</a>
+                    <a href="#section-3-2" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">3-2 數學</a>
+                    <a href="#section-3-3" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">3-3 系統</a>
+                    <a href="#section-3-4" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">3-4 追蹤</a>
+                </div>
+
+                <a href="#part-4" class="toc-link block px-3 py-2 rounded-l-lg hover:bg-slate-100 transition-colors mt-2">第四部：防禦</a>
+                <div class="pl-4 border-l border-slate-200 ml-3 space-y-1 my-1">
+                    <a href="#section-4-1" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">4-1 基石</a>
+                    <a href="#section-4-2" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">4-2 槓桿</a>
+                    <a href="#section-4-3" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">4-3 護城河</a>
+                    <a href="#section-4-4" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">4-4 終極底線</a>
+                </div>
+
+                <a href="#part-5" class="toc-link block px-3 py-2 rounded-l-lg hover:bg-slate-100 transition-colors mt-2">第五部：飛輪</a>
+                <div class="pl-4 border-l border-slate-200 ml-3 space-y-1 my-1">
+                    <a href="#section-5-1" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">5-1 工具</a>
+                    <a href="#section-5-2" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">5-2 潛意識</a>
+                    <a href="#section-5-3" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">5-3 社群</a>
+                    <a href="#section-5-4" class="toc-link block px-3 py-1.5 text-slate-500 hover:text-slate-900">5-4 變現</a>
+                </div>
+
+                <a href="#conclusion" class="toc-link block px-3 py-2 rounded-l-lg hover:bg-slate-100 transition-colors mt-4 font-bold text-slate-800">結語</a>
+            </nav>
+        </aside>
+
+        <!-- Overlay for mobile sidebar -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 z-30 hidden md:hidden transition-opacity"></div>
+
+        <!-- Main Content -->
+        <main class="flex-1 min-w-0 py-20 md:py-12 px-6 md:px-12 lg:px-20 xl:px-32 relative">
+            
+            <article class="prose prose-slate max-w-3xl mx-auto prose-headings:font-bold prose-a:text-indigo-600 hover:prose-a:text-indigo-500 prose-img:rounded-xl">
+                
+                <div class="text-center mb-16 md:hidden">
+                    <h1 class="text-3xl font-extrabold text-slate-900 mb-4">複利人生系統</h1>
+                    <p class="text-lg text-slate-600">AI 槓桿 × 資產護城河，做自己的人生設計師</p>
+                </div>
+
+                <h2 id="part-1" class="text-3xl">第一部：破局 —— 擺脫職場內耗，奪回心理主導權</h2>
+                
+                <h3 id="section-1-1">1-1 覺醒：別再盲目「用時間換薪水」</h3>
+                <p>多數人的財務焦慮，往往不是因為不夠努力，而是源自於一個根本性的思維謬誤：將「時間」視為唯一可交易的籌碼。</p>
+                <p>在我的職涯引導與經驗中，最常看見的是那些在辦公室裡待得最晚、回訊息最快、永遠把公司需求擺在個人生活之前的人，最終卻往往是財務最不自由、身心耗損最嚴重的群體。他們陷入了一個被社會默許的倉鼠迴圈，你以為用肝指數和青春能換來未來的安穩，但現實是，當你的收入完全與「工時」呈正相關時，你的人生就已經觸碰到了天花板。因為時間，是全宇宙最無法擴增的剛性資源。</p>
+
+                <h4>勞動力思維與資產建立思維的楚河漢界</h4>
+                <p>為什麼越努力卻越貧窮？這涉及到底層邏輯的差異。</p>
+                <p><strong>「勞動力思維」</strong>的人，專注於提升「單位時間的售價」。他們考取證照、加班表現、爭取升遷，核心目標都是讓老闆願意為自己的每一小時多付一點錢。這種模式的致命傷在於：一旦你停止出賣時間（生病、裁員、想休息），現金流就會瞬間斷裂。你的安全感建立在別人的施捨與恩准之上。</p>
+                <p>相反地，<strong>「資產建立思維」</strong>的人，專注於創造「不需他人授權的槓桿」。他們在工作時，思考的不是這份專案能拿多少獎金，而是這份專案的經驗能否模組化？能否轉化為自己未來的商業框架？他們懂得把賺來的薪水，轉換成不受通膨侵蝕的指數型資產，或是用微小的保費鎖定未來的巨大資金（壽險槓桿）。他們在打造一台機器，一台即使自己躺平睡覺，依然能自動運轉的機器。</p>
+                <p>「躺平」不是消極怠工，而是一種極致的防禦姿態。當你不再需要為了下個月的房租向不合理的要求低頭時，你才有真正的底氣去選擇你熱愛的生活方式。</p>
+
+                <h4>從今天起，停止販賣你的注意力</h4>
+                <p>覺醒的第一步，是殘酷地盤點你現在的時間分配。你必須誠實面對自己：過去一週，你花了多少時間在「產生複利」的事情上？又花了多少時間在處理那些「低價值、高耗能、且無助於累積資產」的無效勞務上？</p>
+                <p>唯有當你意識到「時間比金錢更稀缺」時，你才會開始拒絕不屬於你的責任，拒絕無意義的會議，拒絕成為別人情緒的垃圾袋。奪回人生主導權的戰役，就從停止盲目出賣時間開始。</p>
+
+                <!-- Prompt Block -->
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">個人價值提煉器</h4>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-4">不要只憑感覺評估自己的時間價值，讓科技來為你作帳。請打開 Gemini，輸入你過去一週的工作流水帳（包含開會、回信、寫企劃、通勤等），並貼上以下這段專屬提示詞，讓 AI 幫你揪出時間黑洞：</p>
+                    
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1" title="複製提示詞">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">你現在是一位冷靜且嚴格的職涯精算師。以下是我過去一週的工作流水帳。請幫我將這些事項分類為『高槓桿/資產累積（能產生長期複利、提升核心技能）』與『低價值勞務（重複性高、純粹消耗時間、無助於個人品牌累積）』兩大類。
+請為我計算這兩大類的時間佔比，並具體建議我下週應該如何利用 AI 工具或自動化流程，將『低價值勞務』的時間縮減 30%。</div>
+                    </div>
+                </div>
+                <p>透過 AI 的客觀審視，你將清晰看見自己有多少寶貴的籌碼，被浪費在毫無意義的消磨中。</p>
+
+                <h3 id="section-1-2">1-2 邊界：拒絕成為他人的「情緒垃圾袋」</h3>
+                <p>你是否曾經有過這樣的經驗：明明一整天坐在辦公室裡，沒有搬運重物，也沒有跑外務，下班時卻覺得靈魂彷彿被掏空，連說話的力氣都沒有？這不是身體的疲憊，而是你的心理防護罩被擊穿，任由外界「吸乾你的能量」。</p>
+                <p>在職場與人際關係中，有一種隱形的時間與精力殺手，我們稱之為「能量吸血鬼」。他們可能是習慣推卸責任的同事、總是在抱怨且充滿負能量的客戶，或是習慣在下班後傳通訊軟體交辦瑣事的主管。當你為了維持表面的和平，或是因為害怕衝突而選擇無限度地包容時，你實質上就是同意讓自己成為他們的「情緒垃圾袋」。</p>
+
+                <h4>拒絕成為職場中的「無聲者」</h4>
+                <p>許多人在職場中會不自覺地退化成「無聲者」。面對不合理的工作分配或情緒勒索，他們心裡千百個不願意，嘴上卻只能吐出「好」、「沒問題」、「我來處理」。無聲者之所以無聲，往往是因為誤以為「吃虧就是占便宜」，或者認為自己的妥協能換來未來的認可。</p>
+                <p>但職場的殘酷真相是：沒有底線的善良，只會換來得寸進尺的壓榨。 當你不敢為自己的時間與精力標價，別人就會把你當作免費的耗材。建立邊界，不是要你變得充滿攻擊性，而是要學會「溫和而堅定」地劃出楚河漢界。</p>
+
+                <h4>實戰溝通劇本：優雅拒絕的藝術</h4>
+                <p>建立邊界需要練習。下次當有人試圖把不屬於你的責任與情緒丟到你身上時，請套用這個「三段式防護話術」：</p>
+                <ol>
+                    <li><strong>客觀共情（緩衝）：</strong> 「我理解這個專案目前真的很緊急，也知道你現在壓力很大……」</li>
+                    <li><strong>陳述事實與邊界（立規矩）：</strong> 「但我目前手上有 A 與 B 專案正在進行，且時間已經排滿到週五，無法確保能給予這件事應有的處理品質……」</li>
+                    <li><strong>拋出選擇權或替代方案（推回責任）：</strong> 「如果這個任務需要我優先處理，我們可能需要請主管協調暫緩 A 專案；或者，我可以提供你上次類似專案的參考範本，讓你先初步架構？」</li>
+                </ol>
+                <p>把問題的選擇權丟回給對方，你就不再是被動承受的無聲者。</p>
+
+                <!-- Prompt Block -->
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">無聲者溝通模擬器</h4>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-4">知道理論與實際開口完全是兩回事。在面對真實的主管或客戶前，讓 AI 成為你的陪練員。請打開 Gemini，輸入以下提示詞進行實戰模擬：</p>
+                    
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">你現在是一位習慣在週末傳訊息交辦瑣事、且態度強勢的職場主管。而我是你的下屬，我正在學習建立心理邊界。
+請開啟一場對話，模擬你在週六早上臨時要我處理一份不緊急的報告。我會試著回覆你。請根據我的回覆，給予適當的壓力或情緒勒索反應，我們來回對話 3 次。
+對話結束後，請以『溝通教練』的身分，針對我的回覆給出具體的最佳化建議，教我如何能更不卑不亢地拒絕，且不破壞職場關係。</div>
+                    </div>
+                </div>
+                <p>透過 AI 不斷的反覆對練，你會建立起大腦的神經迴路。下一次在現實中遇到越界行為時，你將能反射性地給出完美的回擊。</p>
+
+                <h3 id="section-1-3">1-3 歸零：打破自我損耗（Ego Depletion）的生理重置</h3>
+                <p>經歷了一整天的高壓工作，好不容易回到家，你明知道該早點休息或進修，卻還是忍不住癱在沙發上狂刷短影音，甚至打開購物 APP 報復性消費。隔天早上醒來，伴隨而來的是更深的自責與疲憊。</p>
+                <p>這不是因為你缺乏時間管理能力，更不是因為你懶惰，而是你陷入了心理學上的「自我損耗（Ego Depletion）」狀態。</p>
+                <p>意志力與自控力就像是手機的電池容量，它是有限的。白天在辦公室裡，你為了維持專業形象、應付難搞的客戶、壓抑對不合理制度的憤怒，已經將這顆電池消耗殆盡。當意志力歸零時，大腦會本能地尋求最快速的多巴胺補償，這就是為什麼我們會在深夜做出最糟糕的決策。</p>
+
+                <h4>從神經科學切入的強效干預法</h4>
+                <p>要打破這個惡性循環，單靠「我要更自律」的心戰喊話是無效的。我們必須從生理層面強制介入，直接切換神經系統的運作模式。</p>
+                <p>當人處於焦慮與耗損狀態時，交感神經會過度活化，身體處於隨時準備「戰鬥或逃跑」的緊繃感中。這時，最簡單且不需任何設備的重置開關，就是「4-7-8 呼吸法」。</p>
+                <ol>
+                    <li><strong>吸氣 4 秒：</strong> 透過鼻子平靜吸氣。</li>
+                    <li><strong>憋氣 7 秒：</strong> 讓氧氣充分進入血液。</li>
+                    <li><strong>吐氣 8 秒：</strong> 透過嘴巴用力將空氣完全呼出，發出「呼」的聲音。</li>
+                </ol>
+                <p>這不僅僅是放鬆技巧，而是一個生物學駭客手法。透過刻意延長的吐氣時間，能直接刺激迷走神經，強迫副交感神經接管身體，降低心率，並明確地向大腦傳遞一個訊號：「現在環境很安全，你可以卸下防備了。」每天下班前或睡前進行四個循環，就能有效中斷自我損耗的慣性。</p>
+
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">客製化放鬆引導腳本</h4>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">我今天在工作上遇到（填入具體事件，例如：一個一直在會議上打斷我的客戶），我現在覺得非常沮喪且胸口緊繃。
+請為我撰寫一段結合 4-7-8 呼吸法的語音引導腳本。在文字中，請先用同理的語氣接住我的情緒，接著用平靜且具備畫面感的文字，引導我完成四個循環的呼吸。文字排版請適合我一邊看、一邊跟著做。</div>
+                    </div>
+                </div>
+
+                <h3 id="section-1-4">1-4 迭代：建立個人檢討機制，拒絕無效忙碌</h3>
+                <p>擺脫了情緒與生理的內耗後，我們必須確保接下來投入的每一分精力，都在累積真實的資產。</p>
+                <p>許多人在遇到挫折時，習慣在深夜裡反覆懊悔，這只會徒增焦慮；真正的成長，來自於建立一套沒有情緒、只有客觀資料的定期回顧與檢討機制。</p>
+                <p>如果一家企業每個季度都要檢視財報，那你作為自己這家「一人公司」的 CEO，怎麼能不定期檢視自己的時間與精力投資報酬率？</p>
+
+                <h4>將反省結構化</h4>
+                <p>請在每週五下午，為自己預留 15 分鐘的「神聖檢討時間」。這個時候不需要指責自己這週哪裡沒做好，而是客觀地回答以下三個問題：</p>
+                <ol>
+                    <li>本週哪一項任務，為我創造了最高的槓桿效應？（例如：最佳化了某個流程、建立了一個有價值的連結）</li>
+                    <li>本週哪一項任務，嚴重消耗了我的精力且價值極低？（例如：參與了一場沒有結論的兩小時會議）</li>
+                    <li>下週我該如何運用工具或授權，將上述的低價值勞務減少一半？</li>
+                </ol>
+                <p>將主觀的情緒感受，轉化為客觀的行動最佳化清單，這才是真正的迭代。</p>
+
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">AI 自動回顧助理</h4>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">這是我本週隨手記錄的工作流水帳與心情筆記（貼上筆記）。
+請扮演我的個人策略顧問，幫我將這些雜亂的資訊整理成一份『每週檢討報告』。
+報告需包含三個區塊：1. 本週高價值產出總結；2. 本週耗能事件分析（請指出我可以如何建立更好的邊界）；3. 下週的 3 個具體最佳化行動建議。請用精煉、條理分明的語氣回覆。</div>
+                    </div>
+                </div>
+
+                <h2 id="part-2" class="text-3xl">第二部：佈局 —— 東方戰略與選擇權思維</h2>
+                
+                <h3 id="section-2-1">2-1 借勢：《孫子兵法》與個人市場身價評估</h3>
+                <p>當我們成功在職場中建立心理邊界，停止盲目地「用時間換薪水」後，下一步不是立刻遞出辭呈，而是要重新盤點手上的籌碼。</p>
+                <p>許多人在面臨職涯瓶頸或思考創業時，習慣向外尋求解答，四處考取熱門證照，卻忘了最核心的戰略原則。《孫子兵法》有云：「知己知彼，百戰不殆。」在評估個人市場身價時，我們必須跳脫單一技能的框架，改用孫子的「道、天、地、將、法」五個維度來進行立體掃描：</p>
+                <ul>
+                    <li><strong>道（核心願景與價值觀）：</strong> 你的專業技能是否能解決市場真正的痛點？例如，單純會做簡報是一項技能，但能將複雜的保險信託條文，轉化為客戶能秒懂的視覺化提案，這就是能產生共鳴的「道」。</li>
+                    <li><strong>天（產業趨勢與時機）：</strong> 順勢而為遠比逆風前行輕鬆。目前 AI 應用的爆發就是最大的「天時」，你的專業能否與之結合？</li>
+                    <li><strong>地（市場生態位與資源）：</strong> 你所處的產業競爭激烈程度為何？與其在純粹的業務紅海中廝殺，不如尋找跨領域的交集地帶。</li>
+                    <li><strong>將（個人領導力與跨界能力）：</strong> 你是否具備整合資源的能力？如同物理治療所的經營，不只要懂技術，更要懂營運管理與定價策略，這就是將才的展現。</li>
+                    <li><strong>法（系統化與紀律）：</strong> 你是否有一套標準作業流程（SOP）？能否將你的成功經驗模組化，讓別人也能複製？</li>
+                </ul>
+                <p>真正的高薪與高身價，從來不是來自於你在單一領域做到前 1%，而是你在三個不同的領域做到前 20%，並將它們交疊出無人能及的稀缺性。</p>
+
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">跨界競爭力掃描</h4>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">你是一位深諳《孫子兵法》與現代商業策略的職涯引導師。以下是我過去的履歷、專案經驗與擅長的技能清單（貼上你的經歷）。
+請運用『道天地將法』五個維度為我進行客觀的市場身價評估。同時，請為我找出這些經驗中隱藏的『跨領域優勢』，並列出 3 個我目前可以切入、且競爭者較少的藍海利基市場。</div>
+                    </div>
+                </div>
+
+                <h3 id="section-2-2">2-2 洞察：在地化市場調查與藍海定位</h3>
+                <p>確認了自身的籌碼後，接下來要面對的是真實的商業戰場。多數人在這一步常犯的致命傷，是憑藉「直覺」或「熱情」來決定方向，而非客觀的資料。</p>
+                <p>尋找藍海定位的關鍵，在於找出市場上的「未被滿足的痛點」與「過度服務的盲區」。例如，許多理財顧問一味推銷複雜的投資型商品，卻忽略了客戶最底層的需求，其實只是想知道「當我生病時，我的資產會不會瞬間歸零」。當你洞察到這一點，就能精準切入，將防禦型的保險與信託規劃，包裝成不可或缺的護城河服務。</p>
+
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">NotebookLM 產業報告分析</h4>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">請綜合分析這些文件，為我整理出該產業目前最常被抱怨的 3 大客戶痛點，以及現有競爭者最容易忽略的服務盲區。並根據這些盲區，建議我如何利用自身的專業（例如：財務規劃/健康照護），設計出一項具備差異化的微型服務或產品。</div>
+                    </div>
+                </div>
+
+                <h3 id="section-2-3">2-3 順流：《道德經》與《易經》的進退決策樹</h3>
+                <p>這時，我們需要引入《道德經》中「無為」與《易經》中「順勢而為」的哲學。</p>
+                <p>「無為」不是什麼都不做，而是「不妄為」——在局勢不明朗時，不要隨意消耗手中的底牌。當產業處於下行週期，強行突破往往會遭受重創。此時的最佳策略是「潛龍勿用」，將精力轉移到內部系統的最佳化。</p>
+
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">情境決策樹生成器</h4>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">我目前正面臨一個重大的職涯/商業決策：（具體描述你的兩難，例如：該繼續留在原公司爭取升遷，還是接受另一家新創公司的降薪邀約）。
+請結合《易經》中『順勢與潛伏』的哲學，為我畫出這兩個選擇的『決策樹』。請分別推演出選擇 A 與選擇 B 在未來 6 個月、1 年與 3 年的最理想發展與最壞情況，並給我一個客觀的評估建議。</div>
+                    </div>
+                </div>
+
+                <h3 id="section-2-4">2-4 破局：《漁樵問對》的本質洞察力</h3>
+                <p>看透本質，你就能用最少的力氣，撬動最大的資源。在追求躺平富裕的路上，缺乏本質洞察力的人，會把精力耗費在解決表面問題上；而具備洞察力的人，懂得直接拔除引發火災的源頭。</p>
+
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">底層邏輯剝洋蔥法</h4>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">我目前遇到一個問題：（描述一個你在工作或營運上遇到的瓶頸）。
+請扮演一位犀利且直指核心的戰略顧問。不要直接給我解答，而是連續對我提出 5 個『為什麼（Why）』，每當我回答一個，你再根據我的回答提出下一個為什麼，直到我們一起挖出這個瓶頸的『真正底層邏輯』為止。請開始你的第一個提問。</div>
+                    </div>
+                </div>
+
+                <h2 id="part-3" class="text-3xl">第三部：穩健 —— 科學化現金流與資產修復數學</h2>
+
+                <h3 id="section-3-1">3-1 數字：台灣版 4% 法則與財務獨立底線</h3>
+                <p>解開這個焦慮的鑰匙，是源自於財務獨立（FIRE）運動的核心基礎：4% 法則（The 4% Rule）。這個法則的底層邏輯是：如果你的資產配置能產生穩定且高於通膨的長期報酬，只要你每年的提領率不超過總資產的 4%，這筆錢就能源源不絕地支撐你度過一生。</p>
+                <div class="bg-slate-100 p-4 rounded-lg text-center font-mono text-slate-800 my-4 shadow-inner">
+                    每年預估總支出 ÷ 4% = 財務獨立目標數字（本金）<br>
+                    <span class="text-sm text-slate-500">(等同於每年總支出 × 25 倍)</span>
+                </div>
+
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">專屬網頁計算機開發</h4>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">我想要製作一個單頁式的『財務獨立缺口計算機』網頁，來幫助我視覺化 4% 法則的目標。
+請使用 HTML 結合 Tailwind CSS 與簡單的 JavaScript，幫我寫出完整的網頁程式碼。
+這個計算機需要有以下輸入欄位：1. 目前每月平均支出、2. 預估未來通膨率、3. 期待的提領率（預設 4%）。
+送出後，請在畫面上清晰地顯示『達成財務獨立所需的總本金數字』，並給予一段簡短的財務建議。</div>
+                    </div>
+                </div>
+
+                <h3 id="section-3-2">3-2 數學：資產修復非對稱理論的殘酷真相</h3>
+                <p>假設你有 100 萬的本金。 如果市場大跌，你虧損了 50%，你的資產剩下 50 萬。 現在，你要從 50 萬賺回 100 萬，你需要多高的報酬率？答案不是 50%，而是 100%。如果你虧損了 80%（剩下 20 萬），你需要高達 400% 的報酬率才能勉強回本。</p>
+                
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">歷史回測驗證助手</h4>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">我想要了解『資產修復非對稱理論』在實際投資上的殺傷力。
+請用 Python 寫一段簡單的模擬腳本。設定兩個投資組合：組合 A 每年穩定獲利 6%；組合 B 第一年獲利 40%、第二年虧損 30%、第三年獲利 40%、第四年虧損 30%。
+請幫我計算並印出這兩個組合在 20 年後的總資產變化差異。我不需要執行環境，請直接提供程式碼並用語音導覽的方式解釋最終的資料結果給我就好。</div>
+                    </div>
+                </div>
+
+                <h3 id="section-3-3">3-3 系統：打造全天候運轉的資產配置邏輯</h3>
+                <p>我們必須建立一套全天候運轉的資產配置系統。其核心概念是：</p>
+                <ol>
+                    <li><strong>持有整體市場的增長：</strong> 透過廣泛涵蓋全市場的指數型投資工具，直接參與全球或大型經濟體的長期經濟成長。</li>
+                    <li><strong>建立負相關的避震器：</strong> 將資金按比例分配到不同特性的資產類別。</li>
+                    <li><strong>紀律性的再平衡：</strong> 當某項資產大漲導致比例失衡時，有紀律地賣出超額部分，買入被低估的資產。</li>
+                </ol>
+
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">資產配置壓力測試</h4>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">我目前的資產配置大約是 70% 廣泛市場指數型資產，以及 30% 固定收益防禦型資產。
+請扮演一位嚴格的總體經濟分析師，設定三種極端經濟情境（例如：嚴重停滯性通膨、全球性金融海嘯、長時間的低利環境）。
+請針對這三種情境，分析我目前的配置邏輯可能會遭遇什麼風險？並提出我可以在配置上微調或補強的具體建議。</div>
+                    </div>
+                </div>
+
+                <h3 id="section-3-4">3-4 追蹤：建立專屬的現金流數位儀表板</h3>
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">現金流追蹤自動化</h4>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">我平常使用 Google Sheets 來追蹤我的被動現金流與日常支出。
+我希望建立一個『數位儀表板』分頁，能自動讀取其他分頁的資料。請教我如何下達 Google Sheets 的進階函數（如 QUERY 或 FILTER），或者幫我寫一段 Google Apps Script (GAS)。
+我的需求是：只要我在『明細表』輸入每筆被動收入與支出，『儀表板』就能自動算出當月的淨現金流，並以長條圖視覺化呈現目前的財務獨立達成率。</div>
+                    </div>
+                </div>
+
+                <h2 id="part-4" class="text-3xl">第四部：防禦 —— 不需授權的槓桿與信託護城河</h2>
+                
+                <h3 id="section-4-1">4-1 基石：保險是進入信託管理前的絕對前提</h3>
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">條文白話翻譯機</h4>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">我準備規劃一份長照險/失能險，這是其中的理賠條款內容：（貼上條文）。
+請用國中生都能聽懂的台灣慣用語，幫我總結這份條款的『絕對會理賠的範圍』以及『絕對不賠的除外責任』。請用條列式說明，純作釐清保障範圍之用，不要使用過度複雜的專有名詞。</div>
+                    </div>
+                </div>
+
+                <h3 id="section-4-2">4-2 槓桿：善用壽險，建立「不需他人授權的槓桿」</h3>
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">槓桿倍數檢測器</h4>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">請扮演一位嚴格的財務風險控管師。我目前的年收入大約是（填寫金額），每年的家庭總開銷（包含房貸/生活費）約為（填寫金額）。我目前手邊的流動現金與投資約有（填寫金額），但我名下的壽險保額只有（填寫金額）。
+假設我明天突然因為意外或疾病永久離開，請幫我試算：以我目前的保額加上現有資產，能支撐我的家庭維持現有生活品質多少年？我的『不需他人授權的槓桿（壽險保額）』倍數是否充足？請給我具體的保額缺口數字與補強建議。</div>
+                    </div>
+                </div>
+
+                <h3 id="section-4-3">4-3 護城河：保險金信託與安養信託的實戰佈署</h3>
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">信託規費比對助手</h4>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">（請先將 A 銀行與 B 銀行的信託業務公開說明書 PDF 上傳至 NotebookLM）
+「請幫我交叉比對這兩家銀行的安養信託服務。請整理出一個對比表格，比較項目包含：1. 開辦手續費、2. 每年管理費率、3. 是否支援保險金匯入、4. 信託監察人的資格限制條件。請用最精煉的語言指出哪一家的方案對於『長期長照給付』更具優勢。」</div>
+                    </div>
+                </div>
+
+                <h3 id="section-4-4">4-4 終極底線：意定監護奪回人生最後的決策權</h3>
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">法律權責對照與溝通腳本</h4>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">我打算將我的『安養信託監察人』交給我的弟弟擔任，並將『意定監護人』交給我的配偶擔任。
+請幫我產出一份這兩個角色的『職責對照表』，清楚列出他們各自的權限邊界在哪裡（誰管錢、誰管事）。
+接著，請幫我寫一段得體、溫暖且具備法律邏輯的『溝通腳本』，讓我可以在週末的家庭聚會上，向他們提出這個請求，並讓他們明白這樣的安排是為了不增加他們的負擔。</div>
+                    </div>
+                </div>
+
+                <h2 id="part-5" class="text-3xl">第五部：飛輪 —— AI 賦能與個人品牌的時間複利</h2>
+                
+                <h3 id="section-5-1">5-1 工具：用 AI 打造自動化工作流</h3>
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">高階會議總結</h4>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">以下是我剛剛與客戶/團隊開會時隨手記下的雜亂筆記，以及一段會議語音的逐字稿（貼上內容）。
+請扮演一位頂級的專案經理，幫我將這些內容整理成一份專業的『會議總結與行動清單』。
+格式要求：
+1. 會議核心結論（3 句話以內）。
+2. 待辦事項矩陣（請標明任務負責人與預計完成時間）。
+3. 需要後續持續追蹤的潛在風險或盲點。
+4. 語氣請保持專業、簡潔，能直接複製貼上發送給客戶。</div>
+                    </div>
+                </div>
+
+                <h3 id="section-5-2">5-2 潛意識：30 天「富頻率・咒語卡」重塑計畫</h3>
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">咒語卡矩陣批量產出</h4>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">我想要執行一個為期 30 天的『富頻率・咒語卡』計畫，目的是重塑我對金錢、個人品牌與時間價值的潛意識。
+我目前的痛點是常常覺得時間不夠用、對於拒絕別人的不合理要求有罪惡感。
+請為我批量生成這 30 天的每日咒語卡文案。每一天請包含：
+1. 一句強而有力的簡短肯定句（咒語本身）。
+2. 一小段結合心理學或行為科學的短文，解釋為什麼這句話有效。請用溫暖但堅定的語氣撰寫。</div>
+                    </div>
+                </div>
+
+                <h3 id="section-5-3">5-3 社群：從零建立你的微型部落</h3>
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">線上活動企劃生成器</h4>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">我打算發起一個每雙週舉辦一次的線上『晨讀複利實驗室』，每次時間為 30 分鐘。目標受眾是希望突破職涯瓶頸、學習時間槓桿的上班族。
+請幫我企劃下一次的活動流程，主題是『如何將工作經驗模組化』。
+我需要：
+1. 吸引人的活動預告短文（包含痛點、價值與報名 CTA）。
+2. 30 分鐘的時間分配表（包含開場破冰、核心觀點分享與 QA 互動）。
+3. 2 個能引發受眾熱烈討論的互動提問設計。</div>
+                    </div>
+                </div>
+
+                <h3 id="section-5-4">5-4 變現：將經驗模組化，啟動長尾效應</h3>
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">經驗模組化 Prompt</h4>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">我過去在輔導客戶處理財務風險與職涯規劃時，累積了許多成功案例與 SOP（貼上你常用的輔導框架或問卷題目）。
+請幫我將這些雜亂的經驗，梳理成一套具有三個階段的『標準化顧問諮詢服務模組』。
+請為這個模組命名一個具備專業感的名稱，並詳細列出：
+1. 第一階段（發現問題）：客戶需要填寫什麼表單？
+2. 第二階段（核心診斷）：我將用什麼框架幫他分析？
+3. 第三階段（落地執行）：最終我會交付給他什麼樣的具體報告？
+4. 這套模組必須讓客戶覺得具備高度的價值感與專業度。</div>
+                    </div>
+                </div>
+
+                <hr class="my-12 border-slate-200">
+                <h2 id="conclusion" class="text-3xl">結語：財務自由不是終點，而是做自己人生設計師的起點</h2>
+                <p>當你不再需要用命、用時間去換取基本生存的薪水時，你的身分就不再只是別人的員工。你終於有了底氣，去創辦你心中理想的事業，去擔任別人的職涯引導師，或是單純地花一整個下午，研究一首經典的吉他譜，為家人煮一鍋比例完美的蒸蛋。</p>
+
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 my-8 relative group">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">AI 實戰應用</span>
+                        <h4 class="m-0 text-indigo-900 font-semibold text-lg">來自未來的信</h4>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 rounded-lg p-4 font-mono text-sm text-slate-700 shadow-sm">
+                        <button class="copy-btn absolute top-2 right-2 bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>複製</span>
+                        </button>
+                        <div class="prompt-content pr-16 whitespace-pre-wrap">請扮演『三年後已經達成複利自由狀態，並成功設計出理想生活的我』。我已經成功建構了被動現金流系統、完善了保險與信託防禦網，並利用 AI 實現了每週只工作 15 小時的目標。
+請以『未來的我』的口吻，寫一封信給『現在正在閱讀這本書、剛準備起步的我』。
+信件內容請包含：
+1. 感謝『現在的我』做出了不再用時間換薪水的勇敢決定，並開始著手設計自己的人生。
+2. 描述一段『未來的我』目前充滿掌控感、能夠將時間專注於陪伴家人與投入熱愛事物（如創作、輔導他人）的具體生活畫面。
+3. 給予一句能陪伴我度過未來挑戰的終極咒語。語氣請溫暖、堅定且充滿力量。</div>
+                    </div>
+                </div>
+
+            </article>
+            
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast">Prompt copied to clipboard!</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Copy to Clipboard Functionality
+            const copyButtons = document.querySelectorAll('.copy-btn');
+            const toast = document.getElementById('toast');
+
+            copyButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const promptText = this.nextElementSibling.innerText;
+                    
+                    // Fallback clipboard execution as requested
+                    const textArea = document.createElement("textarea");
+                    textArea.value = promptText;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    try {
+                        document.execCommand('copy');
+                        showToast();
+                        
+                        // Change icon to checkmark temporarily
+                        const originalHtml = this.innerHTML;
+                        this.innerHTML = `<svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span class="text-green-600">已複製</span>`;
+                        setTimeout(() => {
+                            this.innerHTML = originalHtml;
+                        }, 2000);
+                    } catch (err) {
+                        console.error('Failed to copy', err);
+                    }
+                    document.body.removeChild(textArea);
+                });
+            });
+
+            function showToast() {
+                toast.className = "show";
+                setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+            }
+
+            // 2. Reading Progress Bar
+            window.addEventListener('scroll', () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                document.getElementById('progress-bar').style.width = scrolled + '%';
+            });
+
+            // 3. Scroll Spy (Highlight active TOC item)
+            const sections = document.querySelectorAll('h2[id], h3[id]');
+            const navLinks = document.querySelectorAll('.toc-link');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    // Adjust offset for fixed header
+                    if (scrollY >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // 4. Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+
+            function toggleMenu() {
+                const isClosed = sidebar.classList.contains('-translate-x-full');
+                if (isClosed) {
+                    sidebar.classList.remove('-translate-x-full');
+                    overlay.classList.remove('hidden');
+                } else {
+                    sidebar.classList.add('-translate-x-full');
+                    overlay.classList.add('hidden');
+                }
+            }
+
+            mobileBtn.addEventListener('click', toggleMenu);
+            overlay.addEventListener('click', toggleMenu);
+
+            // Close mobile menu when a link is clicked
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth < 768) { // md breakpoint in Tailwind
+                        toggleMenu();
+                    }
+                });
+            });
+        });
+    </script>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ・ 原文遷自 GO GO BRIAN Google Sites</div>
+    </div>
+  </footer>
+</body>
+</html>

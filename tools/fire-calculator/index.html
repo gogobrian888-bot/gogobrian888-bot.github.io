@@ -16,18 +16,75 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/site.css" />
+  <!-- GEO-TOOL-JSONLD:START -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "FIRE 財務自由計算機",
-    "headline": "FIRE 財務自由計算機｜入門小工具",
-    "author": {"@type": "Person", "name": "陳證安", "alternateName": "複利行動家 陳證安"},
-    "url": "https://gogobrian888-bot.github.io/tools/fire-calculator/",
-    "inLanguage": "zh-Hant",
-    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://gogobrian888-bot.github.io/tools/fire-calculator/#app",
+  "name": "FIRE 財務自由計算機",
+  "headline": "FIRE 財務自由計算機｜入門小工具",
+  "description": "以每月生活費、可投資資產、儲蓄與提領假設，試算財務自由目標、缺口與年期。",
+  "url": "https://gogobrian888-bot.github.io/tools/fire-calculator/",
+  "inLanguage": "zh-Hant",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web",
+  "author": {
+    "@id": "https://gogobrian888-bot.github.io/#person"
+  },
+  "creator": {
+    "@id": "https://gogobrian888-bot.github.io/#person"
+  },
+  "publisher": {
+    "@id": "https://gogobrian888-bot.github.io/#person"
+  },
+  "isPartOf": {
+    "@id": "https://gogobrian888-bot.github.io/#website"
   }
+}
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://gogobrian888-bot.github.io/tools/fire-calculator/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "標準 FIRE 目標資產怎麼算？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "標準 FIRE 目標資產等於每月生活費乘以 12，再除以所選提領率。提領率 4% 對應年支出 25 倍；3.5% 約 28.6 倍；3% 約 33.3 倍。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "微 FIRE 和標準 FIRE 差在哪裡？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "標準 FIRE 以目前每月生活費計算完整門檻。微 FIRE 會先扣除每月副業或半退休收入，再計算剩餘生活費對應的資產門檻，因此目標通常較低，屬於過渡路徑。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "年化報酬假設是績效承諾嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不是。頁面寫明年化報酬只是情境假設，市場有波動，過去經驗不代表未來結果。試算也未計入通膨、稅負與市場大幅回檔。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "達標後每月可支領多少？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "工具把達標後每月可支領金額對應為你輸入的每月生活費，方便用新台幣絕對金額理解門檻。實際可支領金額仍取決於資產波動與提領紀律。"
+      }
+    }
+  ]
+}
+  </script>
+  <!-- GEO-TOOL-JSONLD:END -->
 </head>
 <body>
   <a class="skip" href="#main">跳至主要內容</a>
@@ -163,6 +220,27 @@
         <a href="/articles/life-not-early-logout/"><strong>別為了財富自由提早登出人生</strong><span>自由不只是帳戶數字，還要同時看身心節奏、欲望與隱形風險。</span></a>
         <a href="/articles/savings-habit-upgrade/"><strong>儲蓄習慣的動態升級策略</strong><span>儲蓄率先求動作持續，再隨收入升級；高儲蓄率會同時加快累積並壓低門檻。</span></a>
       </div>
+      <!-- GEO-FAQ:START -->
+    <section class="geo-faq wrap" id="faq">
+      <h2>常見問題</h2>
+      <details class="geo-faq-item">
+        <summary>標準 FIRE 目標資產怎麼算？</summary>
+        <p>標準 FIRE 目標資產等於每月生活費乘以 12，再除以所選提領率。提領率 4% 對應年支出 25 倍；3.5% 約 28.6 倍；3% 約 33.3 倍。</p>
+      </details>
+      <details class="geo-faq-item">
+        <summary>微 FIRE 和標準 FIRE 差在哪裡？</summary>
+        <p>標準 FIRE 以目前每月生活費計算完整門檻。微 FIRE 會先扣除每月副業或半退休收入，再計算剩餘生活費對應的資產門檻，因此目標通常較低，屬於過渡路徑。</p>
+      </details>
+      <details class="geo-faq-item">
+        <summary>年化報酬假設是績效承諾嗎？</summary>
+        <p>不是。頁面寫明年化報酬只是情境假設，市場有波動，過去經驗不代表未來結果。試算也未計入通膨、稅負與市場大幅回檔。</p>
+      </details>
+      <details class="geo-faq-item">
+        <summary>達標後每月可支領多少？</summary>
+        <p>工具把達標後每月可支領金額對應為你輸入的每月生活費，方便用新台幣絕對金額理解門檻。實際可支領金額仍取決於資產波動與提領紀律。</p>
+      </details>
+    </section>
+    <!-- GEO-FAQ:END -->
       <p class="disclaimer">本工具所有試算結果皆依您輸入之假設參數與現行公開法規推估，僅供情境模擬與自我教育參考，不構成任何個別投資、稅務、法律或保險招攬建議；實際稅負與財務規劃請洽合格專業人士或依主管機關核定為準。</p>
     </section>
   </main>

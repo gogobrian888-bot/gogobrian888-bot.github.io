@@ -23,18 +23,75 @@
   <meta property="og:locale" content="zh_TW" />
   <meta name="author" content="複利行動家 陳證安" />
   <link rel="stylesheet" href="/assets/site.css" />
+  <!-- GEO-TOOL-JSONLD:START -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "headline": "奇門遁甲・天機問事決策系統｜入門小工具",
-    "name": "奇門遁甲・天機問事決策系統｜入門小工具",
-    "author": {"@type": "Person", "name": "陳證安", "alternateName": "複利行動家 陳證安"},
-    "url": "https://gogobrian888-bot.github.io/tools/qimen-tianji/",
-    "inLanguage": "zh-Hant",
-    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://gogobrian888-bot.github.io/tools/qimen-tianji/#app",
+  "name": "奇門遁甲・天機問事決策系統",
+  "headline": "奇門遁甲・天機問事決策系統｜入門小工具",
+  "description": "時家轉盤拆補排盤、用神斷局與日常問事的互動決策工具。",
+  "url": "https://gogobrian888-bot.github.io/tools/qimen-tianji/",
+  "inLanguage": "zh-Hant",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web",
+  "author": {
+    "@id": "https://gogobrian888-bot.github.io/#person"
+  },
+  "creator": {
+    "@id": "https://gogobrian888-bot.github.io/#person"
+  },
+  "publisher": {
+    "@id": "https://gogobrian888-bot.github.io/#person"
+  },
+  "isPartOf": {
+    "@id": "https://gogobrian888-bot.github.io/#website"
   }
+}
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://gogobrian888-bot.github.io/tools/qimen-tianji/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "這個系統採用哪一種奇門？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "系統採用時家轉盤奇門，並提供拆補法、太陽角度法、茅山法、陰盤奇門與置閏法五種定局方式。預設為茅山道人法。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "節氣與真太陽時如何計算？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "頁面說明採用 Jean Meeus《Astronomical Algorithms》太陽視黃經，並含力學時修正，用來精算 24 節氣、72 元分界與立春換年時刻，也可依經度與均時差開啟真太陽時。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "盤面資料會上傳到伺服器嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "頁面說明本系統於瀏覽器本機運作，問事內容與平面圖不經過第三方伺服器。跨裝置可透過全站設定包或分享網址手動移轉。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "問事結果可以當成最終決策嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不可以。奇門遁甲與 AI 工具都是輔助思考的結構化框架，重大決策仍應結合現實資訊與專業意見。"
+      }
+    }
+  ]
+}
+  </script>
+  <!-- GEO-TOOL-JSONLD:END -->
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15486,6 +15543,27 @@ class="w-64 sm:w-80 px-3.5 py-2 rounded-xl bg-gray-950 border border-gray-700 te
     });
   </script>
 
+  <!-- GEO-FAQ:START -->
+    <section class="geo-faq wrap" id="faq">
+      <h2>常見問題</h2>
+      <details class="geo-faq-item">
+        <summary>這個系統採用哪一種奇門？</summary>
+        <p>系統採用時家轉盤奇門，並提供拆補法、太陽角度法、茅山法、陰盤奇門與置閏法五種定局方式。預設為茅山道人法。</p>
+      </details>
+      <details class="geo-faq-item">
+        <summary>節氣與真太陽時如何計算？</summary>
+        <p>頁面說明採用 Jean Meeus《Astronomical Algorithms》太陽視黃經，並含力學時修正，用來精算 24 節氣、72 元分界與立春換年時刻，也可依經度與均時差開啟真太陽時。</p>
+      </details>
+      <details class="geo-faq-item">
+        <summary>盤面資料會上傳到伺服器嗎？</summary>
+        <p>頁面說明本系統於瀏覽器本機運作，問事內容與平面圖不經過第三方伺服器。跨裝置可透過全站設定包或分享網址手動移轉。</p>
+      </details>
+      <details class="geo-faq-item">
+        <summary>問事結果可以當成最終決策嗎？</summary>
+        <p>不可以。奇門遁甲與 AI 工具都是輔助思考的結構化框架，重大決策仍應結合現實資訊與專業意見。</p>
+      </details>
+    </section>
+    <!-- GEO-FAQ:END -->
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div>© 2026 複利行動家 陳證安 ・ 原文遷自 GO GO BRIAN Google Sites</div>

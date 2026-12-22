@@ -1,5 +1,7 @@
 # 複利行動家 陳證安
 
+- [完整機器可讀索引 llms-full.txt](https://gogobrian888-bot.github.io/llms-full.txt)：收錄作者實體、8 套本站工具、13 套外部工具、36 篇文章與 16 篇預印本。
+
 > 結合工業工程思維、地端 AI 自動化架構、量化資產配置、物理治療所營運與人文藝術推廣的跨界實踐者。本站以三層架構整理：入門小工具、進階文章、學術研究預印本。
 
 ## 核心背景與經歷
@@ -72,6 +74,8 @@
 - [Formalizing the Jiu-Xuan-Fa Framework: A Four-Dimensional Holographic Decision Architecture（《九玄法》總綱：以道御術與「道・身・心・行」四維全息決策框架）](https://doi.org/10.5281/zenodo.25188906)：Chen, Cheng-An (2026). Zenodo Preprint. 提出結合系統工程與東方古典制衡思維的四維全息決策架構。本站典藏頁：https://gogobrian888-bot.github.io/papers/25188907/
 
 ## 官方連結與索引
+- [YouTube 頻道識別碼](https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g)：一起彈吉他頻道。
+- [GitHub](https://github.com/gogobrian888-bot)：本站原始碼與公開專案。
 - [學術研究](https://gogobrian888-bot.github.io/papers/)：Zenodo 預印本典藏。
 - [官方網站首頁](https://gogobrian888-bot.github.io/)：複利行動家 陳證安個人主頁與三層架構總覽。
 - [ORCID 學術檔案](https://orcid.org/0009-0001-7776-8742)：研究成果與預印本完整目錄。

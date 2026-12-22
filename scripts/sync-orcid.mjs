@@ -212,7 +212,7 @@ function footer() {
   return `
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <div>© 2026 ${AUTHOR_DISPLAY} ｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a></div>
+      <div>© 2026 ${AUTHOR_DISPLAY} ｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></div>
       <div>學術預印本每日自 ORCID 同步，僅收錄 preprint 並保留正式 DOI。</div>
     </div>
   </footer>
@@ -391,7 +391,40 @@ function renderPapersIndex(papers) {
     title: "學術研究典藏｜複利行動家 陳證安",
     description: "複利行動家 陳證安的 Zenodo 預印本典藏。可依主題篩選、搜尋，並複製 APA 與 BibTeX 引用。",
     canonical: `${SITE}/papers/`,
-    extra: `<meta property="og:type" content="website" />`,
+    extra: `<meta property="og:type" content="website" />
+  <!-- GEO-JSONLD:START -->
+  <script type="application/ld+json">
+  ${JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${SITE}/#person`,
+        name: "陳證安",
+        alternateName: ["複利行動家 陳證安", "Brian Chen", "Chen, Cheng-An", "Chen, C.-A."],
+        url: `${SITE}/`,
+        identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: ORCID },
+        sameAs: [
+          `https://orcid.org/${ORCID}`,
+          "https://vocus.cc/user/69d24dc5fd89780001a0ad01",
+          "https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g",
+          "https://sites.google.com/view/gogobrian888",
+          "https://github.com/gogobrian888-bot",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE}/#website`,
+        url: `${SITE}/`,
+        name: AUTHOR_DISPLAY,
+        inLanguage: "zh-Hant",
+        publisher: { "@id": `${SITE}/#person` },
+        author: { "@id": `${SITE}/#person` },
+      },
+    ],
+  }, null, 2)}
+  </script>
+  <!-- GEO-JSONLD:END -->`,
   })}
 <body>
   ${chrome("papers")}
@@ -625,39 +658,55 @@ function updateHomepageJsonLd(papers) {
   const flagship = papers.find(isFlagship) || papers[0];
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: "陳證安",
-    alternateName: ["複利行動家 陳證安", "複利行動家 Brian", "Chen, Cheng-An", "Chen, C.-A."],
-    jobTitle: "複利行動家 / 跨界系統架構師",
-    url: `${SITE}/`,
-    identifier: {
-      "@type": "PropertyValue",
-      propertyID: "ORCID",
-      value: ORCID,
-    },
-    sameAs: [
-      `https://orcid.org/${ORCID}`,
-      flagship ? `https://doi.org/${flagship.conceptDoi || flagship.doi}` : null,
-      "https://vocus.cc/user/69d24dc5fd89780001a0ad01",
-      "https://www.youtube.com/@%E4%B8%80%E8%B5%B7%E5%BD%88%E5%90%89%E4%BB%96",
-      "https://sites.google.com/view/gogobrian888/%E9%97%9C%E6%96%BC%E6%88%91",
-    ].filter(Boolean),
-    subjectOf: papers.map((paper) => ({
-      "@type": "ScholarlyArticle",
-      name: paper.title,
-      identifier: `https://doi.org/${paper.doi}`,
-      url: paper.landing,
-      datePublished: paper.publicationDate,
-      publisher: { "@type": "Organization", name: "Zenodo" },
-    })),
-    knowsAbout: [
-      "Jiu-Xuan-Fa Four-Dimensional Holographic Decision Architecture",
-      "AI 自動化與隱私去識別化",
-      "資產配置與量化複利系統",
-      "工業工程與營運標準化",
-      "物理治療所營運管理",
-      "吉他與烏克麗麗教學",
-      "人文藝術推廣",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${SITE}/#person`,
+        name: "陳證安",
+        alternateName: ["複利行動家 陳證安", "Brian Chen", "Chen, Cheng-An", "Chen, C.-A."],
+        jobTitle: "複利行動家 / 跨界系統架構師",
+        url: `${SITE}/`,
+        identifier: {
+          "@type": "PropertyValue",
+          propertyID: "ORCID",
+          value: ORCID,
+        },
+        sameAs: [
+          `https://orcid.org/${ORCID}`,
+          "https://vocus.cc/user/69d24dc5fd89780001a0ad01",
+          "https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g",
+          "https://sites.google.com/view/gogobrian888",
+          "https://github.com/gogobrian888-bot",
+          flagship ? `https://doi.org/${flagship.conceptDoi || flagship.doi}` : null,
+        ].filter(Boolean),
+        subjectOf: papers.map((paper) => ({
+          "@type": "ScholarlyArticle",
+          name: paper.title,
+          identifier: `https://doi.org/${paper.doi}`,
+          url: paper.landing,
+          datePublished: paper.publicationDate,
+          publisher: { "@type": "Organization", name: "Zenodo" },
+        })),
+        knowsAbout: [
+          "Jiu-Xuan-Fa Four-Dimensional Holographic Decision Architecture",
+          "AI 自動化與隱私去識別化",
+          "資產配置與量化複利系統",
+          "工業工程與營運標準化",
+          "物理治療所營運管理",
+          "吉他與烏克麗麗教學",
+          "人文藝術推廣",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE}/#website`,
+        url: `${SITE}/`,
+        name: AUTHOR_DISPLAY,
+        inLanguage: "zh-Hant",
+        publisher: { "@id": `${SITE}/#person` },
+        author: { "@id": `${SITE}/#person` },
+        description: "以三層架構整理入門小工具、進階文章與 Zenodo 學術預印本。",
+      },
     ],
   };
   const block = `${start}
@@ -694,6 +743,16 @@ async function main() {
   updateLlms(included);
   updateSitemap(included);
   updateHomepageJsonLd(included);
+  const llmsFile = path.join(ROOT, "llms.txt");
+  let llms = fs.readFileSync(llmsFile, "utf8");
+  if (!llms.includes("llms-full.txt")) {
+    llms = llms.replace(
+      /^# .+\n/,
+      (heading) =>
+        `${heading}\n- [完整機器可讀索引 llms-full.txt](${SITE}/llms-full.txt)：收錄作者實體、8 套本站工具、13 套外部工具、36 篇文章與 16 篇預印本。\n`
+    );
+    fs.writeFileSync(llmsFile, llms, "utf8");
+  }
 
   const report = {
     orcid: ORCID,

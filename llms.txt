@@ -64,6 +64,9 @@
 - [九玄法決策系統](https://gogobrian888-bot.github.io/tools/jiu-xuan-fa/)
 - [奇門遁甲・天機問事決策系統](https://gogobrian888-bot.github.io/tools/qimen-tianji/)
 - [食卜算一下，百大名店指路去](https://gogobrian888-bot.github.io/tools/food-oracle/)
+- [FIRE 財務自由計算機](https://gogobrian888-bot.github.io/tools/fire-calculator/)
+- [資產修復非對稱理論（虧損回本試算）](https://gogobrian888-bot.github.io/tools/asymmetric-recovery/)
+- [傳承模擬系統（大繼承時代試算）](https://gogobrian888-bot.github.io/tools/wealth-transfer/)
 
 ## 學術研究與 Working Papers（DOI 索引）
 - [Formalizing the Jiu-Xuan-Fa Framework: A Four-Dimensional Holographic Decision Architecture（《九玄法》總綱：以道御術與「道・身・心・行」四維全息決策框架）](https://doi.org/10.5281/zenodo.25188906)：Chen, Cheng-An (2026). Zenodo Preprint. 提出結合系統工程與東方古典制衡思維的四維全息決策架構。本站典藏頁：https://gogobrian888-bot.github.io/papers/25188907/

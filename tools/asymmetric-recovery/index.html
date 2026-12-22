@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>資產修復非對稱理論｜虧損回本試算</title>
+  <meta name="description" content="以本金、回撤幅度與修復報酬假設，試算虧損後回到原水位所需漲幅、金額與年期。" />
+  <link rel="canonical" href="https://gogobrian888-bot.github.io/tools/asymmetric-recovery/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="資產修復非對稱理論｜虧損回本試算" />
+  <meta property="og:description" content="以本金、回撤幅度與修復報酬假設，試算虧損後回到原水位所需漲幅、金額與年期。" />
+  <meta property="og:url" content="https://gogobrian888-bot.github.io/tools/asymmetric-recovery/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "資產修復非對稱理論（虧損回本試算）",
+    "headline": "資產修復非對稱理論｜虧損回本試算",
+    "author": {"@type": "Person", "name": "陳證安", "alternateName": "複利行動家 陳證安"},
+    "url": "https://gogobrian888-bot.github.io/tools/asymmetric-recovery/",
+    "inLanguage": "zh-Hant",
+    "isPartOf": {"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <strong>複利行動家 陳證安</strong>
+        <span>Brian Chen ・ ORCID 0009-0001-7776-8742</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">目錄</button>
+      <nav class="site-nav" id="site-nav">
+        <a href="/">首頁</a>
+        <a href="/tools/" aria-current="page">入門小工具</a>
+        <a href="/articles/">進階文章</a>
+        <a href="/papers/">學術研究</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <nav class="breadcrumb"><a href="/">首頁</a><span>／</span><a href="/tools/">入門小工具</a><span>／</span><span>資產修復非對稱理論</span></nav>
+    <section class="hero tool-hero">
+      <span class="kicker">本站互動工具 ・ 財務</span>
+      <h1>少虧一點，往往比多賺一點更靠近回本。</h1>
+      <p class="lead">依〈資產修復非對稱理論〉：下跌與回本並不對稱。虧 10% 只需再漲 11.1%，虧 50% 卻必須再漲 100%。本工具把這個關係換成新台幣絕對金額。</p>
+    </section>
+
+    <section class="tool-layout">
+      <form class="tool-panel" id="repair-form" autocomplete="off">
+        <h2>輸入假設</h2>
+        <div class="preset-row" role="group" aria-label="本金預設">
+          <button class="preset-btn" type="button" data-principal="1000000" aria-pressed="true">100 萬</button>
+          <button class="preset-btn" type="button" data-principal="5000000" aria-pressed="false">500 萬</button>
+          <button class="preset-btn" type="button" data-principal="10000000" aria-pressed="false">1,000 萬</button>
+        </div>
+        <div class="field">
+          <label for="principal">初始本金（元）</label>
+          <input id="principal" type="number" min="0" step="10000" value="1000000" />
+        </div>
+        <div class="field">
+          <label for="drawdown">回撤幅度：<span id="dd-label">50%</span></label>
+          <input id="drawdown" type="range" min="5" max="80" step="1" value="50" />
+        </div>
+        <div class="field">
+          <label for="recover">預期年化修復報酬假設：<span id="rr-label">8.0%</span></label>
+          <input id="recover" type="range" min="1" max="20" step="0.5" value="8" />
+          <p class="assume">此為情境假設，不是績效承諾。原文以防禦思維說明：若每年修復能力有限，深度回撤會把時間成本拉得很長。</p>
+        </div>
+        <div class="field">
+          <label for="dd-b">防禦型組合回撤假設：<span id="ddb-label">20%</span></label>
+          <input id="dd-b" type="range" min="5" max="80" step="1" value="20" />
+          <p class="hint">用來對照同一筆本金，在較深與較淺回撤下，剩餘資產與回本難度的差距。</p>
+        </div>
+      </form>
+
+      <div class="tool-stack">
+        <section class="tool-result" aria-live="polite">
+          <h2>試算結果</h2>
+          <div class="metric-grid">
+            <div class="metric"><span class="k">回撤後剩餘資產</span><span class="v" id="out-remain">—</span></div>
+            <div class="metric gold"><span class="k">回到原水位需賺回</span><span class="v" id="out-need">—</span></div>
+            <div class="metric"><span class="k">所需漲幅</span><span class="v" id="out-gain">—</span></div>
+            <div class="metric"><span class="k">推估回本年期</span><span class="v" id="out-years">—</span></div>
+          </div>
+          <p class="plain-out" id="plain-summary"></p>
+        </section>
+
+        <section class="tool-block">
+          <h2>非對稱修復曲線</h2>
+          <div class="chart-box">
+            <svg id="curve-chart" viewBox="0 0 640 280" role="img" aria-label="下跌幅度與回本所需漲幅的非對稱曲線"></svg>
+          </div>
+          <p class="assume">曲線標出 10%→11.1%、20%→25%、30%→42.9%、50%→100%、70%→233.3%。圓點為目前回撤位置。</p>
+        </section>
+
+        <section class="tool-block">
+          <h2>防禦配置對照</h2>
+          <div class="bar-list" id="compare-bars"></div>
+          <p class="plain-out" id="compare-summary"></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">延伸閱讀</span>
+          <h2>先看懂修復公式，再回頭檢查風險邊界</h2>
+        </div>
+      </div>
+      <div class="reading-list">
+        <a href="/articles/asset-repair-asymmetry/"><strong>資產修復非對稱理論</strong><span>推導回本漲幅與年期公式，並用四種回撤情境說明時間成本。</span></a>
+        <a href="/articles/afraid-to-invest/"><strong>為什麼你看了一堆理財文，卻遲遲不敢進場？</strong><span>虧損痛苦常大於獲利快樂，先辨識心理卡點，再談部位大小。</span></a>
+        <a href="/articles/cycle-survival/"><strong>週期生存法則</strong><span>把市場起伏看成週期，練習在不同階段調整節奏，而不是只追逐高點。</span></a>
+        <a href="/articles/quantitative-wealth-discipline/"><strong>用量化紀律最佳化財富期望值</strong><span>用紀律與回測思維看待期望值，減少情緒化進出造成的深度回撤。</span></a>
+      </div>
+      <p class="disclaimer">本工具所有試算結果皆依您輸入之假設參數與現行公開法規推估，僅供情境模擬與自我教育參考，不構成任何個別投資、稅務、法律或保險招攬建議；實際稅負與財務規劃請洽合格專業人士或依主管機關核定為準。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ｜ <a href="/sitemap.xml">sitemap.xml</a></div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      function wan(n) {
+        return (n / 10000).toLocaleString("zh-TW", { maximumFractionDigits: 1 }) + " 萬元";
+      }
+      function pct(n) {
+        return (n * 100).toLocaleString("zh-TW", { maximumFractionDigits: 1 }) + "%";
+      }
+      function recoveryGain(d) {
+        return d >= 1 ? Infinity : d / (1 - d);
+      }
+      function yearsToRecover(d, annual) {
+        if (d <= 0) return 0;
+        if (annual <= 0) return null;
+        return Math.log(1 / (1 - d)) / Math.log(1 + annual);
+      }
+      function drawCurve(currentD) {
+        const svg = $("curve-chart");
+        const w = 640, h = 280, pad = { l: 52, r: 18, t: 18, b: 36 };
+        const maxX = 0.8, maxY = 4;
+        const x = (d) => pad.l + (d / maxX) * (w - pad.l - pad.r);
+        const y = (g) => pad.t + (1 - Math.min(g, maxY) / maxY) * (h - pad.t - pad.b);
+        let path = "";
+        for (let i = 0; i <= 80; i += 1) {
+          const d = i / 100;
+          const g = recoveryGain(d);
+          path += (i ? "L" : "M") + x(d).toFixed(1) + " " + y(g).toFixed(1) + " ";
+        }
+        const marks = [0.1, 0.2, 0.3, 0.5, 0.7];
+        const markDots = marks.map((d) => {
+          const g = recoveryGain(d);
+          return `<circle cx="${x(d)}" cy="${y(g)}" r="3.5" fill="#b45309"></circle>
+            <text x="${x(d)}" y="${y(g) - 8}" fill="#b45309" font-size="11" text-anchor="middle">${(d * 100).toFixed(0)}%</text>`;
+        }).join("");
+        const cg = recoveryGain(currentD);
+        svg.innerHTML = `
+          <rect x="0" y="0" width="${w}" height="${h}" fill="#fffdf8"></rect>
+          <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${h - pad.b}" stroke="#e7e2d8"></line>
+          <line x1="${pad.l}" y1="${h - pad.b}" x2="${w - pad.r}" y2="${h - pad.b}" stroke="#e7e2d8"></line>
+          <path d="${path}" fill="none" stroke="#0f766e" stroke-width="3"></path>
+          ${markDots}
+          <circle cx="${x(currentD)}" cy="${y(cg)}" r="6" fill="#0f766e"></circle>
+          <text x="${pad.l}" y="${h - 12}" fill="#57534e" font-size="12">回撤 0%</text>
+          <text x="${w - pad.r}" y="${h - 12}" fill="#57534e" font-size="12" text-anchor="end">回撤 80%</text>
+          <text x="8" y="${pad.t + 10}" fill="#57534e" font-size="12">漲幅 400%</text>
+        `;
+      }
+      function bar(label, value, max, gold) {
+        const width = max <= 0 ? 0 : Math.max(4, (value / max) * 100);
+        return `<div class="bar-row"><div class="meta"><span>${label}</span><span>${wan(value)}</span></div><div class="bar-track"><div class="bar-fill${gold ? " gold" : ""}" style="width:${width}%"></div></div></div>`;
+      }
+
+      function render() {
+        const principal = Math.max(0, Number($("principal").value) || 0);
+        const d = Number($("drawdown").value) / 100;
+        const dB = Number($("dd-b").value) / 100;
+        const rr = Number($("recover").value) / 100;
+        $("dd-label").textContent = (d * 100).toFixed(0) + "%";
+        $("rr-label").textContent = (rr * 100).toFixed(1) + "%";
+        $("ddb-label").textContent = (dB * 100).toFixed(0) + "%";
+
+        const remain = principal * (1 - d);
+        const need = principal - remain;
+        const gain = recoveryGain(d);
+        const years = yearsToRecover(d, rr);
+        $("out-remain").textContent = wan(remain);
+        $("out-need").textContent = wan(need);
+        $("out-gain").textContent = pct(gain);
+        $("out-years").textContent = years == null ? "無法推估" : "約 " + years.toFixed(1) + " 年";
+
+        const perHundred = 1000000;
+        const remain100 = perHundred * (1 - d);
+        const need100 = perHundred - remain100;
+        $("plain-summary").textContent =
+          "每 100 萬元若遭遇 " + (d * 100).toFixed(0) + "% 虧損，會剩 " + wan(remain100) +
+          "；要回到原本 100 萬元，必須從 " + wan(remain100) + " 再賺回 " + wan(need100) +
+          "（等於需要 +" + pct(gain) + " 漲幅）。以年化報酬率 " + (rr * 100).toFixed(1) +
+          "% 推估，約需 " + (years == null ? "—" : years.toFixed(1)) + " 年才能回到原本水位。";
+
+        const remainB = principal * (1 - dB);
+        const needB = principal - remainB;
+        const yearsB = yearsToRecover(dB, rr);
+        $("compare-bars").innerHTML = [
+          bar("組合 A 回撤後剩餘", remain, principal, false),
+          bar("組合 A 回本需賺回", need, principal, true),
+          bar("組合 B 回撤後剩餘", remainB, principal, false),
+          bar("組合 B 回本需賺回", needB, principal, true)
+        ].join("");
+        $("compare-summary").textContent =
+          "同一筆本金 " + wan(principal) + "：組合 A 回撤 " + (d * 100).toFixed(0) + "% 後剩 " + wan(remain) +
+          "，需再賺 " + wan(need) + "、漲幅 " + pct(gain) +
+          "；組合 B 回撤 " + (dB * 100).toFixed(0) + "% 後剩 " + wan(remainB) +
+          "，需再賺 " + wan(needB) + "、漲幅 " + pct(recoveryGain(dB)) +
+          "。若都以年化 " + (rr * 100).toFixed(1) + "% 修復，組合 A 約 " +
+          (years == null ? "—" : years.toFixed(1)) + " 年，組合 B 約 " +
+          (yearsB == null ? "—" : yearsB.toFixed(1)) + " 年。";
+
+        document.querySelectorAll("[data-principal]").forEach((btn) => {
+          btn.setAttribute("aria-pressed", Number(btn.getAttribute("data-principal")) === principal ? "true" : "false");
+        });
+        drawCurve(d);
+      }
+
+      document.querySelectorAll("[data-principal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $("principal").value = btn.getAttribute("data-principal");
+          render();
+        });
+      });
+      $("repair-form").addEventListener("input", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

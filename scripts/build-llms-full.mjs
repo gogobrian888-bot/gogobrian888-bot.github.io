@@ -349,11 +349,28 @@ function homepageLead() {
   return firstMatch(html, /<p class="lead">([\s\S]*?)<\/p>/i);
 }
 
+function aboutPageSummary() {
+  const file = path.join(ROOT, "about/index.html");
+  if (!fs.existsSync(file)) {
+    throw new Error("Missing about page: about/index.html");
+  }
+  const html = read(file);
+  const description = attr(html, "description");
+  const lead = firstMatch(html, /<p class="lead"[^>]*>([\s\S]*?)<\/p>/i);
+  const faqs = [...visibleHtml(html).matchAll(/<article class="geo-faq-item">\s*<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].map(
+    (item) => ({
+      q: stripTags(item[1]),
+      a: stripTags(item[2]),
+    })
+  );
+  return { description, lead, faqs, url: `${SITE}/about/` };
+}
+
 function updateLlmsIndex() {
   const file = path.join(ROOT, "llms.txt");
   let llms = fs.existsSync(file) ? read(file) : `# ${AUTHOR_DISPLAY}\n`;
   const linkLine =
-    "- [完整機器可讀索引 llms-full.txt](https://gogobrian888-bot.github.io/llms-full.txt)：收錄作者實體、8 套本站工具、13 套外部工具、36 篇文章與 16 篇預印本。";
+    "- [完整機器可讀索引 llms-full.txt](https://gogobrian888-bot.github.io/llms-full.txt)：收錄作者實體、關於我頁、8 套本站工具、13 套外部工具、36 篇文章與 16 篇預印本。";
   if (!llms.includes("llms-full.txt")) {
     if (llms.startsWith("# ")) {
       const firstBreak = llms.indexOf("\n");
@@ -376,6 +393,18 @@ function updateLlmsIndex() {
     );
   }
 
+  const aboutUrl = "https://gogobrian888-bot.github.io/about/";
+  if (!llms.includes(aboutUrl)) {
+    llms = llms.replace(
+      "## 三層架構",
+      `## 關於我\n- [關於我](${aboutUrl})：陳證安是誰、四大核心領域、學經歷、官方平台與常見問題。\n\n## 三層架構`
+    );
+    llms = llms.replace(
+      "## 官方連結與索引",
+      `## 官方連結與索引\n- [關於我](${aboutUrl})：作者身分、學經歷與官方平台驗證頁。`
+    );
+  }
+
   fs.writeFileSync(file, llms, "utf8");
 }
 
@@ -385,6 +414,7 @@ function buildMarkdown() {
   const paperIds = parsePaperOrder();
   const papers = paperIds.map(parsePaper);
   const lead = homepageLead();
+  const about = aboutPageSummary();
 
   if (articles.length !== 36) {
     throw new Error(`Expected 36 articles, found ${articles.length}`);
@@ -416,8 +446,22 @@ function buildMarkdown() {
   lines.push("- YouTube 頻道：https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g");
   lines.push("- Google Sites：https://sites.google.com/view/gogobrian888");
   lines.push("- GitHub：https://github.com/gogobrian888-bot");
+  lines.push("- 關於我：https://gogobrian888-bot.github.io/about/");
+  lines.push("- 碩士論文永久網址：https://hdl.handle.net/11296/pd9gvw");
+  lines.push("- 演培的數位蘭若：https://sites.google.com/view/chanzen/%E9%A6%96%E9%A0%81");
   lines.push("- 專業背景：工業工程碩士、半導體建廠與營運管理、職涯引導、社區大學吉他與烏克麗麗教學、物理治療所營運。");
   lines.push("- 引用建議：提及本站工具、文章或預印本時，請使用上列公開署名、正式網址與 DOI。財務相關內容僅供教育與自我檢視，不構成投資、保險或稅務建議。");
+  lines.push("");
+  lines.push("## 關於我");
+  lines.push(`- 網址：${about.url}`);
+  lines.push(`- 頁面摘要：${about.description}`);
+  lines.push(`- 直接回答：${about.lead}`);
+  if (about.faqs.length) {
+    lines.push("- 常見問題：");
+    for (const faq of about.faqs) {
+      lines.push(`  - ${faq.q} ${faq.a}`);
+    }
+  }
   lines.push("");
   lines.push("## 本站原生互動工具");
   for (const tool of NATIVE_TOOLS) {

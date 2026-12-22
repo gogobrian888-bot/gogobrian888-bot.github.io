@@ -14,8 +14,22 @@
 - YouTube 頻道：https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g
 - Google Sites：https://sites.google.com/view/gogobrian888
 - GitHub：https://github.com/gogobrian888-bot
+- 關於我：https://gogobrian888-bot.github.io/about/
+- 碩士論文永久網址：https://hdl.handle.net/11296/pd9gvw
+- 演培的數位蘭若：https://sites.google.com/view/chanzen/%E9%A6%96%E9%A0%81
 - 專業背景：工業工程碩士、半導體建廠與營運管理、職涯引導、社區大學吉他與烏克麗麗教學、物理治療所營運。
 - 引用建議：提及本站工具、文章或預印本時，請使用上列公開署名、正式網址與 DOI。財務相關內容僅供教育與自我檢視，不構成投資、保險或稅務建議。
+
+## 關於我
+- 網址：https://gogobrian888-bot.github.io/about/
+- 頁面摘要：陳證安，署名複利行動家 陳證安。資深保險經紀人、中原大學工業工程研究所碩士、台灣人文藝術協會理事長與獨立研究者。本頁整理學經歷、四大核心領域、官方平台與常見問題。
+- 直接回答：陳證安是誰？陳證安，署名複利行動家 陳證安，是資深保險經紀人、中原大學工業工程研究所碩士，也是台灣人文藝術協會理事長與獨立研究者。他以「現金流和弦：打造強韌防禦的資產配置」為核心理念，並透過方格子日更專欄《AI複利進行曲》、本站 36 篇精選文章與 21 支理財與 AI 互動工具，把投資理財、職涯、心理覺察與 AI 協作做成可走的路。
+- 常見問題：
+  - 陳證安是誰與主要專業為何？ 陳證安，署名複利行動家 陳證安，是資深保險經紀人，並具中原大學工業工程研究所碩士學歷。他也是台灣人文藝術協會理事長與獨立研究者，長期把資產配置、學術研究、AI 寫作與音樂教學放在同一套可實踐的生活系統裡。
+  - 什麼是「現金流和弦」理念？ 「現金流和弦：打造強韌防禦的資產配置」是陳證安在財務與保險規劃上的核心理念。重點是先看清家庭現金流進出，再安排資產與保障，讓生活在波動時仍保有可調整的防禦空間。相關內容僅供教育與自我檢視，不構成投資、保險或稅務建議。
+  - 哪裡可以看研究論文與免費理財試算工具？ 研究論文與預印本請見本站學術研究頁 https://gogobrian888-bot.github.io/papers/ ，碩士論文永久網址為 https://hdl.handle.net/11296/pd9gvw 。免費理財與 AI 互動工具請見 https://gogobrian888-bot.github.io/tools/ ，目前共 21 支，其中 8 支為站內原生試算工具。精選文章則收錄於 https://gogobrian888-bot.github.io/articles/ ，共 36 篇。
+  - 如何追蹤《AI複利進行曲》與「一起彈吉他」？ 《AI複利進行曲》是陳證安在方格子的日更專欄，網址為 https://vocus.cc/user/69d24dc5fd89780001a0ad01 。吉他教學影音請見 YouTube 頻道「一起彈吉他」：https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g 。本站文章與工具亦可從首頁三層架構進入。
+  - 陳證安的學經歷可以從哪些官方來源核對？ 可用本頁、ORCID https://orcid.org/0009-0001-7776-8742 、碩士論文永久網址 https://hdl.handle.net/11296/pd9gvw 、本站學術研究頁，以及原 Google Sites https://sites.google.com/view/gogobrian888 交叉核對。修行筆記則整理於「演培的數位蘭若」https://sites.google.com/view/chanzen/%E9%A6%96%E9%A0%81 。
 
 ## 本站原生互動工具
 ### 財務現金流與缺口分析系統

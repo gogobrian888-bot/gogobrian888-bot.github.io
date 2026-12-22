@@ -438,6 +438,57 @@ pre, .prose pre {
   margin: 10px 0 4px;
   color: var(--ink);
 }
+.about-faq {
+  padding-left: 0;
+  padding-right: 0;
+}
+.about-faq h3 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  color: var(--sea);
+}
+.about-intro p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+.milestone-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+.milestone-list li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 20px 22px;
+}
+.milestone-list strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+.milestone-list p {
+  margin: 0;
+  color: var(--muted);
+}
+.about-page .wrap,
+.about-page .card,
+.about-page .milestone-list,
+.about-page .milestone-list li,
+.about-page .geo-faq-item,
+.about-page .link-list,
+.about-page p,
+.about-page a,
+.about-page li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 
 .site-footer {
   border-top: 1px solid var(--border);

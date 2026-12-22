@@ -203,6 +203,7 @@ function chrome(current) {
         ${item("/tools/", "入門小工具", "tools")}
         ${item("/articles/", "進階文章", "articles")}
         ${item("/papers/", "學術研究", "papers")}
+        ${item("/about/", "關於我", "about")}
       </nav>
     </div>
   </header>`;
@@ -212,7 +213,7 @@ function footer() {
   return `
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <div>© 2026 ${AUTHOR_DISPLAY} ｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></div>
+      <div>© 2026 ${AUTHOR_DISPLAY} ｜ <a href="/about/">關於我</a> ｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></div>
       <div>學術預印本每日自 ORCID 同步，僅收錄 preprint 並保留正式 DOI。</div>
     </div>
   </footer>
@@ -595,6 +596,7 @@ function updateLlms(papers) {
     `- [入門小工具](${SITE}/tools/)：互動試算與實作工具。`,
     `- [進階文章](${SITE}/articles/)：深讀長文與框架。`,
     `- [學術研究](${SITE}/papers/)：Zenodo 預印本典藏。`,
+    `- [關於我](${SITE}/about/)：作者身分、學經歷與官方平台驗證頁。`,
   ];
   for (const line of extraLinks) {
     if (!llms.includes(line)) {
@@ -607,6 +609,7 @@ function updateLlms(papers) {
 function collectSiteUrls(papers) {
   const urls = [
     { loc: `${SITE}/`, priority: "1.0", changefreq: "weekly" },
+    { loc: `${SITE}/about/`, priority: "0.9", changefreq: "monthly" },
     { loc: `${SITE}/tools/`, priority: "0.9", changefreq: "weekly" },
     { loc: `${SITE}/articles/`, priority: "0.9", changefreq: "weekly" },
     { loc: `${SITE}/papers/`, priority: "0.9", changefreq: "daily" },

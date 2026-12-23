@@ -77,6 +77,7 @@
 - [Formalizing the Jiu-Xuan-Fa Framework: A Four-Dimensional Holographic Decision Architecture（《九玄法》總綱：以道御術與「道・身・心・行」四維全息決策框架）](https://doi.org/10.5281/zenodo.25188906)：Chen, Cheng-An (2026). Zenodo Preprint. 提出結合系統工程與東方古典制衡思維的四維全息決策架構。本站典藏頁：https://gogobrian888-bot.github.io/papers/25188907/
 
 ## 官方連結與索引
+- [關於我](https://gogobrian888-bot.github.io/about/)：作者身分、學經歷與官方平台驗證頁。
 - [YouTube 頻道識別碼](https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g)：一起彈吉他頻道。
 - [GitHub](https://github.com/gogobrian888-bot)：本站原始碼與公開專案。
 - [學術研究](https://gogobrian888-bot.github.io/papers/)：Zenodo 預印本典藏。

@@ -26,3 +26,5 @@ User-agent: meta-externalagent
 Allow: /
 
 Sitemap: https://gogobrian888-bot.github.io/sitemap.xml
+
+Disallow: /private/

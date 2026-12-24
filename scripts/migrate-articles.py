@@ -664,7 +664,7 @@ def write_index(cards: list[dict], external: list[dict]) -> None:
 
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <div>© 2026 複利行動家 陳證安 ｜ <a href="/sitemap.xml">sitemap.xml</a></div>
+      <div>© 2026 複利行動家 陳證安 <span hidden aria-hidden="true" style="display:none"><a href="/sitemap.xml">sitemap.xml</a></span></div>
     </div>
   </footer>
   <script src="/assets/site.js"></script>

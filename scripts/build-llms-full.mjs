@@ -372,7 +372,7 @@ function updateLlmsIndex() {
   const file = path.join(ROOT, "llms.txt");
   let llms = fs.existsSync(file) ? read(file) : `# ${AUTHOR_DISPLAY}\n`;
   const linkLine =
-    "- [完整機器可讀索引 llms-full.txt](https://gogobrian888-bot.github.io/llms-full.txt)：收錄作者實體、關於我頁、8 套本站工具、13 套外部工具、36 篇文章與 16 篇預印本。";
+    "- [完整機器可讀索引 llms-full.txt](https://gogobrian888-bot.github.io/llms-full.txt)：收錄作者實體、關於我頁、8 套本站工具、13 套外部工具、36 篇文章與站上全部公開預印本。";
   if (!llms.includes("llms-full.txt")) {
     if (llms.startsWith("# ")) {
       const firstBreak = llms.indexOf("\n");
@@ -440,8 +440,8 @@ function buildMarkdown() {
   if (externalTools.length !== 13) {
     throw new Error(`Expected 13 external tools, found ${externalTools.length}`);
   }
-  if (papers.length !== 16) {
-    throw new Error(`Expected 16 papers, found ${papers.length}`);
+  if (papers.length < 16) {
+    throw new Error(`Expected at least 16 papers, found ${papers.length}`);
   }
 
   const lines = [];
@@ -530,7 +530,7 @@ function buildMarkdown() {
   }
 
   lines.push("## 學術研究預印本");
-  lines.push("排序固定為：第一篇九玄法總綱、第二篇九玄經，其餘依典藏頁順序。僅收錄目前站上的 16 篇。");
+  lines.push(`排序固定為：第一篇九玄法總綱、第二篇九玄經，其餘依典藏頁順序。收錄目前站上全部 ${papers.length} 篇。`);
   lines.push("");
   papers.forEach((paper, index) => {
     lines.push(`### ${index + 1}. ${paper.title}`);

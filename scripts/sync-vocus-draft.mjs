@@ -324,6 +324,29 @@ async function main() {
   execSync("node scripts/build-llms-full.mjs", { cwd: ROOT, stdio: "inherit" });
 
   fs.writeFileSync(SUMMARY_OUT, JSON.stringify(created, null, 2));
+  const prTitle =
+    created.length === 1
+      ? `draft(vocus): ${created[0].title}`
+      : `draft(vocus): 新增 ${created.length} 篇方格子專欄草稿`;
+  const rows = created
+    .map(
+      (x) =>
+        `- **${x.title}**（${x.date}｜${x.category}）\n  - 原文：${x.vocusUrl}\n  - 站內草稿頁：\`/articles/${x.slug}/index.html\``
+    )
+    .join("\n");
+  const prBody = [
+    "### 方格子《AI 複利進行曲》新文自動偵測草稿",
+    "",
+    rows,
+    "",
+    "---",
+    "**審核與上線方式：**",
+    "1. 本草稿僅擷取方格子公開標題、摘要與封面圖（**完全不外洩付費牆後全文**），並附「前往方格子閱讀全文」導流按鈕。",
+    "2. 若要直接以「導讀＋引流卡」形式發布，點下方 **Ready for review → Merge** 即可自動上線並觸發 IndexNow 推播！",
+    '3. 若想把全文典藏進官網，合併前直接編輯該篇 `index.html` 的 `<div class="prose">` 貼上全文即可。',
+  ].join("\n");
+  fs.writeFileSync("/tmp/vocus_pr_title.txt", prTitle, "utf8");
+  fs.writeFileSync("/tmp/vocus_pr_body.md", prBody, "utf8");
   console.log(`[sync-vocus] Prepared ${created.length} new Vocus article draft(s):`);
   for (const c of created) {
     console.log(`  - [${c.date}] ${c.title} -> /articles/${c.slug}/ (${c.category})`);

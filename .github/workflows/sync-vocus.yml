@@ -28,13 +28,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          COUNT=$(node -e 'const d = JSON.parse(require("fs").readFileSync("/tmp/vocus_new_articles.json","utf8")); console.log(d.length);')
+          COUNT=$(node -e 'const fs=require("fs"); const d=JSON.parse(fs.readFileSync("/tmp/vocus_new_articles.json","utf8")); console.log(d.length);')
           if [ "$COUNT" = "0" ]; then
             echo "No new Vocus articles to open PR for."
             exit 0
           fi
 
-          # Avoid duplicate open PRs if a previous Vocus Draft PR is still waiting for review
           EXISTING=$(gh pr list --state open --search "head:vocus-sync/" --json number --jq 'length')
           if [ "$EXISTING" != "0" ]; then
             echo "An open vocus-sync Draft PR already exists ($EXISTING); skipping duplicate PR."
@@ -49,29 +48,5 @@ jobs:
           git commit -m "draft: add $COUNT new Vocus article(s) to /articles/"
           git push -u origin "$BRANCH"
 
-          TITLE=$(node -e '
-            const d = JSON.parse(require("fs").readFileSync("/tmp/vocus_new_articles.json","utf8"));
-            console.log(d.length === 1 ? `draft(vocus): ${d[0].title}` : `draft(vocus): 新增 ${d.length} 篇方格子專欄草稿`);
-          ')
-
-          BODY=$(node -e '
-            const d = JSON.parse(require("fs").readFileSync("/tmp/vocus_new_articles.json","utf8"));
-            const rows = d.map(x => `- **${x.title}**（${x.date}｜${x.category}）
-  - 原文：${x.vocusUrl}
-  - 站內草稿頁：\`/articles/${x.slug}/index.html\``).join("
-");
-            console.log([
-              "### 方格子《AI 複利進行曲》新文自動偵測草稿",
-              "",
-              rows,
-              "",
-              "---",
-              "**審核與上線方式：**",
-              "1. 本草稿僅擷取方格子公開標題、摘要與封面圖（**完全不外洩付費牆後全文**），並附「前往方格子閱讀全文」導流按鈕。",
-              "2. 若要直接以「導讀＋引流卡」形式發布，點下方 **Ready for review → Merge** 即可自動上線並觸發 IndexNow 推播！",
-              "3. 若想把全文典藏進官網，合併前直接編輯該篇 `index.html` 的 `<div class="prose">` 貼上全文即可。"
-            ].join("
-"));
-          ')
-
-          gh pr create --draft --base main --head "$BRANCH" --title "$TITLE" --body "$BODY"
+          TITLE=$(cat /tmp/vocus_pr_title.txt)
+          gh pr create --draft --base main --head "$BRANCH" --title "$TITLE" --body-file /tmp/vocus_pr_body.md

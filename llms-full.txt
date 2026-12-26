@@ -2,19 +2,19 @@
 
 > 從創業、理財規劃、AI 實作、跨界研究到音樂人文，這裡收錄我一路累積的AI 實戰工具、專欄文章與研究發表，讓你把每一個想法照著自己的節奏化為成果。
 
-本檔為機器可讀完整索引，供生成式搜尋引擎發現、核對與引用本站內容。精簡導覽見 [llms.txt](https://gogobrian888-bot.github.io/llms.txt)。
+本檔為機器可讀完整索引，供生成式搜尋引擎發現、核對與引用本站內容。精簡導覽見 [llms.txt](https://gogobrian888.github.io/llms.txt)。
 
 ## 作者實體與身分識別
 - 公開署名：複利行動家 陳證安
 - 英文名：Brian Chen
 - 學術署名：Chen, Cheng-An
 - ORCID：https://orcid.org/0009-0001-7776-8742
-- 官方網站：https://gogobrian888-bot.github.io/
+- 官方網站：https://gogobrian888.github.io/
 - 方格子專欄：https://vocus.cc/user/69d24dc5fd89780001a0ad01
 - YouTube 頻道：https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g
 - Google Sites：https://sites.google.com/view/gogobrian888
-- GitHub：https://github.com/gogobrian888-bot
-- 關於我：https://gogobrian888-bot.github.io/about/
+- GitHub：https://github.com/gogobrian888
+- 關於我：https://gogobrian888.github.io/about/
 - 聯絡信箱：gogobrian888@gmail.com
 - 官方 LINE：@537mgkov
 - 碩士論文永久網址：https://hdl.handle.net/11296/pd9gvw
@@ -23,13 +23,13 @@
 - 引用建議：提及本站工具、文章或預印本時，請使用上列公開署名、正式網址與 DOI。財務相關內容僅供教育與自我檢視，不構成投資、保險或稅務建議。
 
 ## 關於我
-- 網址：https://gogobrian888-bot.github.io/about/
+- 網址：https://gogobrian888.github.io/about/
 - 頁面摘要：複利行動家 陳證安。化行動為複利，加倍實踐你我的夢想。跨界歷練涵蓋決策與風控、系統工程、AI 應用與吉他教學。
 - 直接回答：化行動為複利，加倍實踐你我的夢想
 
 ## 本站原生互動工具
 ### 財務現金流與缺口分析系統
-- 網址：https://gogobrian888-bot.github.io/tools/cashflow-gap/
+- 網址：https://gogobrian888.github.io/tools/cashflow-gap/
 - 核心用途：盤點收支、儲蓄率、緊急預備金、債務負擔與退休現金流路徑，協助提早看見人生各階段可能出現的資金缺口。
 - 頁面摘要：盤點收支、缺口與長期現金流路徑的互動工具。
 - 關鍵公式與假設：
@@ -40,7 +40,7 @@
   - 緊急預備金目標以未來成家購屋後開銷的 6 個月估算。
 
 ### 財富階梯
-- 網址：https://gogobrian888-bot.github.io/tools/wealth-ladder/
+- 網址：https://gogobrian888.github.io/tools/wealth-ladder/
 - 核心用途：結合財務盤點、六階梯定位、抓漏診斷與情境推演，協助對照帳面淨資產與體感現金流。
 - 頁面摘要：財務盤點、階梯定位、抓漏診斷與情境推演的全景系統。
 - 關鍵公式與假設：
@@ -51,7 +51,7 @@
   - 請同時留意含自住房的帳面階級，以及扣除自住房後的體感現金流階級。
 
 ### 九玄法決策系統
-- 網址：https://gogobrian888-bot.github.io/tools/jiu-xuan-fa/
+- 網址：https://gogobrian888.github.io/tools/jiu-xuan-fa/
 - 核心用途：快速決策、深入追問與身心平衡調整的全息實作工具。系統不設命中率評分，只留存決策結構與資源缺口。
 - 頁面摘要：九玄法全息決策與身心平衡系統。
 - 關鍵公式與假設：
@@ -61,7 +61,7 @@
   - 修心三階：依盤校準 → 見象知心 → 無盤有道。
 
 ### 奇門遁甲・天機問事決策系統
-- 網址：https://gogobrian888-bot.github.io/tools/qimen-tianji/
+- 網址：https://gogobrian888.github.io/tools/qimen-tianji/
 - 核心用途：時家轉盤排盤、用神斷局與日常問事的互動工具，並把盤面整理成可供 AI 讀取的結構化資料。
 - 頁面摘要：時家轉盤拆補排盤、用神斷局與日常問事的互動決策工具。
 - 關鍵公式與假設：
@@ -72,7 +72,7 @@
   - 問事內容於瀏覽器本機運作，不經過第三方伺服器。
 
 ### 食卜算一下，百大名店指路去
-- 網址：https://gogobrian888-bot.github.io/tools/food-oracle/
+- 網址：https://gogobrian888.github.io/tools/food-oracle/
 - 核心用途：選擇困難時，以食卜抽籤從桃竹地區百大名店找出下一步去處，並提供備選店家與地圖連結。
 - 頁面摘要：選擇困難時，以食卜抽籤從百大名店找出下一步去處。
 - 關鍵公式與假設：
@@ -82,7 +82,7 @@
   - 另有動態百大榜與每週升降級機制。
 
 ### FIRE 財務自由計算機
-- 網址：https://gogobrian888-bot.github.io/tools/fire-calculator/
+- 網址：https://gogobrian888.github.io/tools/fire-calculator/
 - 核心用途：以每月生活費、可投資資產、儲蓄、副業收入與提領假設，試算財務自由目標、缺口、年期與微 FIRE 對照。
 - 頁面摘要：以每月生活費、可投資資產、儲蓄與提領假設，試算財務自由目標、缺口與年期。
 - 關鍵公式與假設：
@@ -93,7 +93,7 @@
   - 年化報酬是情境假設，不是績效承諾；試算未計入通膨、稅負與市場大幅回檔。
 
 ### 資產修復非對稱理論（虧損回本試算）
-- 網址：https://gogobrian888-bot.github.io/tools/asymmetric-recovery/
+- 網址：https://gogobrian888.github.io/tools/asymmetric-recovery/
 - 核心用途：把虧損回本所需漲幅、金額與年期換成可對照的新台幣試算，說明下跌與回本並不對稱。
 - 頁面摘要：以本金、回撤幅度與修復報酬假設，試算虧損後回到原水位所需漲幅、金額與年期。
 - 關鍵公式與假設：
@@ -103,7 +103,7 @@
   - 回本年期以使用者輸入的年化修復報酬假設推估，該報酬不是績效承諾。
 
 ### 傳承模擬系統（大繼承時代試算）
-- 網址：https://gogobrian888-bot.github.io/tools/wealth-transfer/
+- 網址：https://gogobrian888.github.io/tools/wealth-transfer/
 - 核心用途：以公開稅額假設試算遺產稅、現金流動性缺口與分年贈與對照，協助先看見稅額與可動用現金是否匹配。
 - 頁面摘要：以民國 116 年公開稅額為預設，試算遺產稅、現金流動性缺口與分年贈與對照。
 - 關鍵公式與假設：
@@ -134,182 +134,182 @@
 以下 36 篇皆為本站全文典藏。核心摘要取自各篇文章實際 HTML，未另行改寫論點。
 
 ### 三張表看清現金流
-- 網址：https://gogobrian888-bot.github.io/articles/three-statements-cashflow/
+- 網址：https://gogobrian888.github.io/articles/three-statements-cashflow/
 - 分類：理財與現金流
 - 核心摘要：以現金流量表、損益表與資產負債表看清資金進出、損益與淨值。三張表看清現金流，告別假富裕，打造專屬你的財富底氣。損益表有時會騙人（例如刷卡消費當下計入支出，但現金還沒付）。
 
 ### 九玄法：現代人的人生演算法
-- 網址：https://gogobrian888-bot.github.io/articles/jiu-xuan-fa-life-algorithm/
+- 網址：https://gogobrian888.github.io/articles/jiu-xuan-fa-life-algorithm/
 - 分類：心理覺察與決策
 - 核心摘要：本書主旨： 以 《道德經》 、 《高上玉皇心印妙經》 、 《九天玄女治心消孽真經》 、 《金龍如意真經》 為修心根基，承襲八字、紫微斗數、梅花易數、奇門遁甲四套傳統模型，結合現代數理推論與模擬資料驗證，推導出 「九玄法」 核心決策公式；更打破過去「翻書查表耗時、還不確定對不對」的門檻，進一步打造成 24 小時隨時可問、內建七大協作角色與多角度反向追問的 AI 實戰隊友 ，將千年智慧轉化為日常隨時可用的決策指南。你有沒有過這樣的經驗——明明連熬了好幾天夜、身心早已見底，卻還是硬撐著走進一場關鍵談判或拍板一個重要決定，最後竟然把原本一手好牌打爛？或者，眼前有一個外在條件看似滿分的機會，你心裡卻隱隱一點感覺（沒 Fu）都沒有，不知道該不該為了別人的期待硬著頭皮答應？
 
 ### 雲端上的星宮
-- 網址：https://gogobrian888-bot.github.io/articles/cloud-star-palace/
+- 網址：https://gogobrian888.github.io/articles/cloud-star-palace/
 - 分類：經典與身心美學
 - 核心摘要：從《上清大洞真經》到茅山千年道統的現代身心美學。「在演算法瓜分注意力的時代，重啟千年前茅山林壑間的內在星宮。在當代華語流行文化裡，提起「茅山」二字，多數人腦海裡浮現的往往是港片中揮舞桃木劍、貼黃紙符的奇幻身影。
 
 ### 突破職涯天花板的決勝機制：高手洞悉人性的6大破局心法
-- 網址：https://gogobrian888-bot.github.io/articles/career-ceiling-human-nature/
+- 網址：https://gogobrian888.github.io/articles/career-ceiling-human-nature/
 - 分類：AI 與職涯系統
 - 核心摘要：從人性觀察切入職涯天花板，整理可練習的破局心法。觀察當今的職場生態，存在著一種普遍卻令人惋惜的現象：許多極度認真、業績名列前茅的職場菁英，在達到某個高度後，突然感到深深的無力感。他們學遍了所有的溝通話術、掌握了最新的市場趨勢，卻依然在 「資訊爆炸」 （客戶選擇太多）、 「信任赤字」 （防備心越來越重），以及 「內在耗損」 （高壓與拒絕帶來的心理倦怠）這三座大山前感到窒息。
 
 ### 如何避開「彼得原理」升遷陷阱，成為超級個體
-- 網址：https://gogobrian888-bot.github.io/articles/avoid-peter-principle/
+- 網址：https://gogobrian888.github.io/articles/avoid-peter-principle/
 - 分類：AI 與職涯系統
 - 核心摘要：避開升遷後能力錯位的陷阱，改以超級個體方式累積可攜帶的能力。從「管理員工」到「管理 Token」，重新定義你的職場護城河與成功方程式。當我們還在探討向上晉升或橫向發展時，現代職場其實正在經歷一場底層邏輯的顛覆。
 
 ### 最新履歷全攻略
-- 網址：https://gogobrian888-bot.github.io/articles/resume-guide/
+- 網址：https://gogobrian888.github.io/articles/resume-guide/
 - 分類：AI 與職涯系統
 - 核心摘要：把履歷寫成清楚的價值提案，避開常見格式與表述地雷。在當前的求職市場中，寫履歷的邏輯已經從「單純的紀錄」演變成「戰略性的數位資產行銷」。「高達 95% 以上的企業已經導入 ATS（申請人追蹤系統） 搭配 AI 進行初步篩選。
 
 ### 全方位生涯戰略規劃書
-- 網址：https://gogobrian888-bot.github.io/articles/career-strategy-plan/
+- 網址：https://gogobrian888.github.io/articles/career-strategy-plan/
 - 分類：AI 與職涯系統
 - 核心摘要：這份規劃書希望能陪著你，從「五事」出發，溫和而全面地盤點你的幸福、職涯、財富、人際與健康，結合 AI 工具探索更適合自己的人生節奏。我喜歡 [列出 3 件你喜歡的事]，討厭 [列出 3 件你討厭的事]。請扮演專業的人生教練，用『Ikigai (生存的意義)』模型幫我分析，我可能適合追尋什麼樣的長期人生目標？
 
 ### 大 AI 時代做自己的CEO
-- 網址：https://gogobrian888-bot.github.io/articles/be-your-own-ceo/
+- 網址：https://gogobrian888.github.io/articles/be-your-own-ceo/
 - 分類：AI 與職涯系統
 - 核心摘要：把個人工作系統當成一家公司來經營，保留可轉換的能力。以前我們習慣當一顆螺絲釘，安穩地卡在企業齒輪裡；但在生成式 AI 席捲全球的今日，職務邊界模糊了，外包成本降低了。這意味著：如果你不把自己當成一家公司來經營，你隨時可能被更有生產力的「個人公司」取代。
 
 ### 拒絕被AI淘汰！6大核心法則帶你重構職涯
-- 網址：https://gogobrian888-bot.github.io/articles/ai-career-rebuild/
+- 網址：https://gogobrian888.github.io/articles/ai-career-rebuild/
 - 分類：AI 與職涯系統
 - 核心摘要：用六大核心法則重整職涯節奏，降低被工具浪潮推著走的風險。說實話，這陣子你是不是也感到一種深深的「 AI 焦慮 」？看著 ChatGPT、Claude 這些工具迭代的速度，以前覺得穩穩當當的「鐵飯碗」技能（像基礎寫程式、寫文案、做報表），現在看來岌岌可危。
 
 ### 別為了財富自由提早登出人生
-- 網址：https://gogobrian888-bot.github.io/articles/life-not-early-logout/
+- 網址：https://gogobrian888.github.io/articles/life-not-early-logout/
 - 分類：理財與現金流
 - 核心摘要：提醒財富目標與身心節奏之間的取捨，避免只追求提早離場。看透底層致富邏輯，你會發現，真正的財富從來不是靠透支身心健康換來的。「財富自由」這四個字，如今反而變成了一種「集體焦慮」，彷彿沒提早退休就是人生失敗，但真正能安全上岸的根本沒幾個。
 
 ### 微 FIRE 實踐與加速藍圖
-- 網址：https://gogobrian888-bot.github.io/articles/micro-fire-blueprint/
+- 網址：https://gogobrian888.github.io/articles/micro-fire-blueprint/
 - 分類：理財與現金流
 - 核心摘要：以較小步的財務自由路徑，搭配 AI 工作流加速日常累積。每天庸庸碌碌地工作，我們往往不知不覺陷入了一種生活慣性：用生命中最寶貴的資源——「時間」，去換取那些我們可能根本不需要的物質。事實上，FIRE 是一門純粹的數學，更是一種 「買回選擇權」 的策略。
 
 ### 資產修復非對稱理論
-- 網址：https://gogobrian888-bot.github.io/articles/asset-repair-asymmetry/
+- 網址：https://gogobrian888.github.io/articles/asset-repair-asymmetry/
 - 分類：理財與現金流
 - 核心摘要：從修復與風險不對稱的角度，檢視資產波動後如何回到可承受範圍。「投資的第一條準則是不要賠錢；第二條準則是不要忘記第一條。在投資世界中，許多人追求翻倍的飆股，卻忽略了最殘酷的數學法則——「資產修復的非對稱性」。
 
 ### 週期生存法則
-- 網址：https://gogobrian888-bot.github.io/articles/cycle-survival/
+- 網址：https://gogobrian888.github.io/articles/cycle-survival/
 - 分類：理財與現金流
 - 核心摘要：把市場、工作與人生起伏看成週期，練習在不同階段調整節奏。前幾年我們還在為元宇宙狂歡，如今卻集體焦慮著 AI 會不會端走自己的飯碗；昨天你手上的科技股還在創新高，今天市場就跌出一片慘綠；明明幾年前還對工作滿腔熱血，現在卻時常在晨間咖啡的香氣中，認真思考提早退休的可能性。這不過是宇宙最古老的法則正在發揮作用——我們稱之為 「週期（Cycles）」 。
 
 ### 存在性消費
-- 網址：https://gogobrian888-bot.github.io/articles/existential-consumption/
+- 網址：https://gogobrian888.github.io/articles/existential-consumption/
 - 分類：理財與現金流
 - 核心摘要：在需要與想要之外，辨識那些支撐自我認同的消費選擇。「跳脫維持生存的 『需要』 與盲目衝動的 『想要』 ，用 AI 守住理財底線，將金錢精準投資在能帶來最高『情緒價值』的第三種選擇—— 『存在性消費』 ，盡情享受人生的每一刻。在傳統理財觀念裡，開銷往往被死板地劃分為 「需要」 與 「想要」 。
 
 ### 儲蓄習慣的動態升級策略
-- 網址：https://gogobrian888-bot.github.io/articles/savings-habit-upgrade/
+- 網址：https://gogobrian888.github.io/articles/savings-habit-upgrade/
 - 分類：理財與現金流
 - 核心摘要：把儲蓄從一次性意志力，升級成可重複執行的動態策略。在現代個人財務管理中，儲蓄早已不再是違背本能的「省吃儉用」，而是一套結合行為心理學、數學複利與科技工具的動態系統。這句話精準勾勒出資本累積的三個階段： 習慣養成、複利加速、能力溢價 。
 
 ### 用量化紀律最佳化財富期望值
-- 網址：https://gogobrian888-bot.github.io/articles/quantitative-wealth-discipline/
+- 網址：https://gogobrian888.github.io/articles/quantitative-wealth-discipline/
 - 分類：理財與現金流
 - 核心摘要：用紀律與回測思維看待財富期望值，減少情緒化進出。「如果十年前買了某檔股票...」這種幻想是危險的心理旅行。我們不追求完美，而是透過資料將情緒從決策中撥離。
 
 ### 撐過90秒、做對3件事：用腦科學破關
-- 網址：https://gogobrian888-bot.github.io/articles/ninety-seconds-brain-science/
+- 網址：https://gogobrian888.github.io/articles/ninety-seconds-brain-science/
 - 分類：心理覺察與決策
 - 核心摘要：用腦科學拆解衝動與拖延，練習在關鍵九十秒做對下一步。本區塊介紹了哈佛頂尖腦科學家吉爾·泰勒（Jill Bolte Taylor）在親歷左腦中風後的驚人發現。這裡的內容將幫助您理解，我們並非情緒的奴隸，而那些在投資暴跌或職涯受挫時讓我們痛苦不堪的焦慮，其實只是大腦的「物理機制」在作祟。
 
 ### 別再當 AI 的搬運工
-- 網址：https://gogobrian888-bot.github.io/articles/not-ai-porter/
+- 網址：https://gogobrian888.github.io/articles/not-ai-porter/
 - 分類：AI 與職涯系統
 - 核心摘要：把重複搬運交給工具，把判斷、提問與決策留在自己手上。然而，生成式 AI 的普及徹底顛覆了這個遊戲規則。「資訊處理能力」已經從競爭優勢，降級為職場的標準配備。
 
 ### 財富的生化代謝：從脂肪酸氧化看投資理財
-- 網址：https://gogobrian888-bot.github.io/articles/fatty-acid-wealth/
+- 網址：https://gogobrian888.github.io/articles/fatty-acid-wealth/
 - 分類：理財與現金流
 - 核心摘要：以脂肪酸代謝作比喻，說明收入、消耗與長期累積的節奏。生化背景： 要讓脂肪細胞吐出脂肪酸（產生游離資金），需要荷爾蒙的配合。運動時分泌的 腎上腺素 會活化 HSL（激素敏感性脂肪酶）剪開脂肪；而進食高碳水產生的 胰島素 則會強烈抑制這個過程，讓身體傾向合成脂肪。
 
 ### 為什麼辛苦累積的果實，總在不經意間消逝？
-- 網址：https://gogobrian888-bot.github.io/articles/vanishing-harvest/
+- 網址：https://gogobrian888.github.io/articles/vanishing-harvest/
 - 分類：心理覺察與決策
 - 核心摘要：找出人生藍圖裡常被忽略的核心變數，避免成果在不知不覺中流失。揭開人生藍圖中被遺漏的『核心變數』，重新掌握生命資產的主控權。在規劃人生藍圖時，我們習慣將目光投向那些能讓資產增值的標的。
 
 ### 擺脫「賺多少花多少」的魔咒：結合帕金森定律的理財規劃指南
-- 網址：https://gogobrian888-bot.github.io/articles/parkinson-money-trap/
+- 網址：https://gogobrian888.github.io/articles/parkinson-money-trap/
 - 分類：理財與現金流
 - 核心摘要：結合帕金森定律，拆解收入上升後支出同步膨脹的理財慣性。早在 1955 年提出的「帕金森定律」，一針見血道出了理財的最大盲點。你會發現，如果不建立機制，當你的收入增加時（改搭計程車、吃大餐），大腦會自動把「可用的金錢」視為「應該花掉的金錢」，導致支出緊緊咬住收入不放。
 
 ### 為什麼你看了一堆理財文，卻遲遲不敢進場？
-- 網址：https://gogobrian888-bot.github.io/articles/afraid-to-invest/
+- 網址：https://gogobrian888.github.io/articles/afraid-to-invest/
 - 分類：理財與現金流
 - 核心摘要：我們都知道通貨膨脹正在吃掉存款，也看過無數關於「複利效應」的文章。我們「知道」該怎麼做，但那筆錢依然躺在低利活存裡。這就是心理學上的 「知行鴻溝」（The Knowing-Doing Gap） 。
 
 ### 破除金錢腳本的枷鎖：運用心理學與 AI 重塑財富潛意識
-- 網址：https://gogobrian888-bot.github.io/articles/money-scripts/
+- 網址：https://gogobrian888.github.io/articles/money-scripts/
 - 分類：心理覺察與決策
 - 核心摘要：辨識金錢腳本與心理帳戶，再用心理學與 AI 重整財富潛意識。決定你財富天花板的，往往不是數學能力或投資技巧，而是深藏在大腦深處的「潛意識」。透過心理學、行為金融學與現代 AI 技術，讓我們一起解碼並改寫你的底層財務程式碼。
 
 ### 如何不靠運氣致富？從納瓦爾的智慧看真正的財富自由
-- 網址：https://gogobrian888-bot.github.io/articles/luck-free-wealth/
+- 網址：https://gogobrian888.github.io/articles/luck-free-wealth/
 - 分類：理財與現金流
 - 核心摘要：從納瓦爾的財富觀出發，區分運氣、技能與可累積的長期資產。從矽谷創投家納瓦爾（Naval Ravikant）的智慧，看見真正的財富自由。談到理財，我們通常會想到記帳、存錢、買股票或是挑選基金。
 
 ### 找回理財與生涯的「選擇權」
-- 網址：https://gogobrian888-bot.github.io/articles/reclaim-optionality/
+- 網址：https://gogobrian888.github.io/articles/reclaim-optionality/
 - 分類：心理覺察與決策
 - 核心摘要：把理財與生涯選擇權找回來，降低被單一路徑綁住的焦慮。滑著手機，看著居高不下的房價、每個月差不多的薪水，再看看最近超熱門的 AI 浪潮，你是不是有種「快被時代淘汰了」的無力感？其實，這可能只是大腦陷入了 「習得無助感 (Learned Helplessness)」 。
 
 ### 大繼承時代：財富傳承解方
-- 網址：https://gogobrian888-bot.github.io/articles/great-inheritance/
+- 網址：https://gogobrian888.github.io/articles/great-inheritance/
 - 分類：理財與現金流
 - 核心摘要：整理大繼承時代的家庭財務風險，以及可先做好的傳承準備。隨著戰後嬰兒潮世代步入高齡，加上少子化結構，這場史上最大規模的財富移轉潮，正在悄悄翻轉我們的房市、職場與家庭。光是在 2024 年，全台累積的遺產總額高達 1.32 兆元新台幣—— 這筆驚人的財富，甚至超越了冰島整個國家一年的 GDP。
 
 ### 頂客族財富大作戰
-- 網址：https://gogobrian888-bot.github.io/articles/dink-wealth-battle/
+- 網址：https://gogobrian888.github.io/articles/dink-wealth-battle/
 - 分類：理財與現金流
 - 核心摘要：針對雙薪無子女家庭，盤點現金流、保障與長期安排。運用法律賦予的武器，築起堅不可摧的財富防火牆，100% 守護另一半的安家費與愛巢。頂客族（DINK）夫妻，他們沒有子女的羈絆，將所有的愛與資源都投注在彼此身上，共同打拚出豐厚的資產。
 
 ### 每日啟動
-- 網址：https://gogobrian888-bot.github.io/articles/daily-startup/
+- 網址：https://gogobrian888.github.io/articles/daily-startup/
 - 分類：心理覺察與決策
 - 核心摘要：用一段晨間宣告，把一天的注意力與行動節奏重新啟動。每天早晨，啟動你的專屬好磁場 迎接充滿奇蹟與財富的一天。
 
 ### 複利人生系統
-- 網址：https://gogobrian888-bot.github.io/articles/compound-life-system/
+- 網址：https://gogobrian888.github.io/articles/compound-life-system/
 - 分類：心理覺察與決策
 - 核心摘要：把 AI 槓桿與資產護城河放進同一套可回顧的人生系統。多數人的財務焦慮，往往不是因為不夠努力，而是源自於一個根本性的思維謬誤：將「時間」視為唯一可交易的籌碼。在我的職涯引導與經驗中，最常看見的是那些在辦公室裡待得最晚、回訊息最快、永遠把公司需求擺在個人生活之前的人，最終卻往往是財務最不自由、身心耗損最嚴重的群體。
 
 ### 人生復利系統方程式
-- 網址：https://gogobrian888-bot.github.io/articles/life-compound-equation/
+- 網址：https://gogobrian888.github.io/articles/life-compound-equation/
 - 分類：心理覺察與決策
 - 核心摘要：對照傳統版與 AI 賦能版的人生複利方程式，找出可調整的槓桿。直接左右對照「沒有 AI」與「有 AI」的結構差距，可點選右側按鈕切換表達方式。將土地、種子、陽光、工具、時間與 AI 轉化為直覺的果園生態圖。
 
 ### 身心資本複利方程式
-- 網址：https://gogobrian888-bot.github.io/articles/mind-body-capital/
+- 網址：https://gogobrian888.github.io/articles/mind-body-capital/
 - 分類：經典與身心美學
 - 核心摘要：🥀 被生活推著走的阿傑： 總覺得「再撐一下就好了」。每天加班到深夜 11 點，累了就靠大餐與衝動購物麻痺自己，每個月帳單一扣所剩無幾。直到 42 歲那年一場突發住院（健康跌到 0.5 ），看著病床旁的催繳帳單，他才驚覺自己連停下來休息一個月的底氣都沒有。
 
 ### AI數位修心室
-- 網址：https://gogobrian888-bot.github.io/articles/ai-mind-cultivation/
+- 網址：https://gogobrian888.github.io/articles/ai-mind-cultivation/
 - 分類：經典與身心美學
 - 核心摘要：源自《九天玄女治心消孽真經》的現代防內耗實戰：守住冷靜善良的「道心」，不被演算法與情緒雜訊的「人心」牽著走。把今天的待辦事項或腦中雜念丟進來，讓 AI 幫你分辨哪些是「道心（需要）」，哪些只是焦慮跟風的「人心（想要）」。守住慎獨底線，不做「怕被別人知道」的事，也不讓一時衝動毀掉格局。
 
 ### 風水筆記
-- 網址：https://gogobrian888-bot.github.io/articles/feng-shui-notes/
+- 網址：https://gogobrian888.github.io/articles/feng-shui-notes/
 - 分類：經典與身心美學
 - 核心摘要：整理陽宅格局與日常心法筆記，作為可查閱的生活備忘。✔ 化解（門對門）：自家貼春聯（尺寸看起來比對方大）。不要有 WC、臭味（NG） ，務必要明亮、整齊。
 
 ### 鍾馗的千年奇幻漂流
-- 網址：https://gogobrian888-bot.github.io/articles/zhong-kui-odyssey/
+- 網址：https://gogobrian888.github.io/articles/zhong-kui-odyssey/
 - 分類：經典與身心美學
 - 核心摘要：從上古逐鬼木槌到唐明皇的深宮夢境，從明清文人的抑鬱化身到日本京都屋頂的「鍾馗瓦」——一趟橫跨一千五百年、縱貫中日的神祇演變實錄。唐玄宗李隆基自驪山講武歸來，染上久治不癒的瘧疾，高燒囈語。在迷離的夢境深處，一個穿著紅短褲、一腳穿鞋一腳赤足的小鬼，正偷走楊貴妃的紫香囊與皇帝的玉笛，繞殿狂奔。
 
 ### AI時代的心智能量與決策系統
-- 網址：https://gogobrian888-bot.github.io/articles/ai-mind-decision-system/
+- 網址：https://gogobrian888.github.io/articles/ai-mind-decision-system/
 - 分類：經典與身心美學
 - 核心摘要：從禪宗、內丹與心學走到個人 AI 知識庫的心智與決策手冊。大腦圖鑑支援點擊即時動態反應，所有圖鑑皆可點擊全螢幕放大。點選當下狀態自動組合指令，一鍵複製貼給 ChatGPT／Claude／地端 Ollama：。
 
 ### 道法自然、空性體觀與四維視界猜想
-- 網址：https://gogobrian888-bot.github.io/articles/dao-emptiness-four-dimensions/
+- 網址：https://gogobrian888.github.io/articles/dao-emptiness-four-dimensions/
 - 分類：經典與身心美學
 - 核心摘要：以道法自然與空性體觀，整理四維視界的心智作業假設。當《道德經》與《心經》遇見理論物理、四維微分拓樸與可探索動態模擬。老子《道德經》成書於春秋末期（約西元前六世紀），傳世至今已逾兩千五百餘年。
 
@@ -317,7 +317,7 @@
 排序固定為：第一篇九玄法總綱、第二篇九玄經，其餘依典藏頁順序。僅收錄目前站上的 16 篇。
 
 ### 1. Formalizing the Jiu-Xuan-Fa Framework: A Four-Dimensional Holographic Decision Architecture
-- 典藏頁：https://gogobrian888-bot.github.io/papers/25188907/
+- 典藏頁：https://gogobrian888.github.io/papers/25188907/
 - DOI：https://doi.org/10.5281/zenodo.25188907
 - 概念 DOI：https://doi.org/10.5281/zenodo.25188906
 - 作者：Chen, Cheng-An（複利行動家 陳證安）
@@ -327,7 +327,7 @@
 - 摘要與主要發現：傳統東方「五術」(山、醫、命、相、卜)歷經數百年至數千年演化,各自在不同的歷史脈絡與應用場景中發展出深厚的專業切角;然而,現代決策者在面對高波動、高不確定性的商業與生活環境時,若缺乏統一的觀看視角與高維度心法統攝,極易陷入「見盤不見人(主客倒置)」或「反覆重占成癮(噪聲放大)」的系統性困境。本文提出原創跨界決策架構——《九玄法》(Jiu-Xuan-Fa, JXF),其定位並非另創奇技或神秘預言,而是一套探討「客觀環境與主體意識交互作用」的現代人生演算法與使用心法:「以經典為根,五術為引,數學為骨,AI 協作」。 Traditional Eastern analytical and cosmological systems—collectively known as the Five Arts (Wu Shu: Mountain cultivation, Medicine, Destiny analysis, Physiognomy/Environment, and Divination)—evolved over centuries to address distinct dimensions of human life. Yet when modern decision-makers confront high-volatility environments without an overarching philosophical anchor or unified coordinate architecture, they frequently fall into two systemic failure modes: "chart fixation" (neglecting human physiological and cognitive agency) and "compulsive re-querying" (amplifying cognitive noise). This working paper formalizes Jiu-Xuan-Fa (JXF), an original cross-disciplinary decision meta-system defined not as esoteric mysticism, but as an operational methodology modeling the dynamic interaction between objective environmental conditions and subjective human agency: "Rooted in Classics, Guided by the Five Arts, Structured by Mathematics, and Assisted by AI."
 
 ### 2. 九玄經講記與九玄法實踐心法 (九玄法研究系列|研究簡報編號 JXF-10)
-- 典藏頁：https://gogobrian888-bot.github.io/papers/25374211/
+- 典藏頁：https://gogobrian888.github.io/papers/25374211/
 - DOI：https://doi.org/10.5281/zenodo.25374211
 - 概念 DOI：https://doi.org/10.5281/zenodo.25374210
 - 作者：Chen, Cheng-An（複利行動家 陳證安）
@@ -337,7 +337,7 @@
 - 摘要與主要發現：This document presents the original text, commentary, and contemporary practical guide for the Jiu Xuan Jing ( Nine Profound Classic ) and the Jiu Xuan Method . It bridges traditional mind-body cultivation with rational decision-making and risk management, offering a systematic framework for inner calibration . Structured across four chapters and a core mantra, the guide leads readers through energy cultivation, emotional risk control, and non-attachment, culminating in grounded daily action and inner peace .
 
 ### 3. 紫微斗數大限與流年疊宮的馬可夫鏈(Markov Chain)模型:四態疊宮轉移矩陣、平穩分佈與三盤極值共振回歸週期分析
-- 典藏頁：https://gogobrian888-bot.github.io/papers/25516297/
+- 典藏頁：https://gogobrian888.github.io/papers/25516297/
 - DOI：https://doi.org/10.5281/zenodo.25516297
 - 概念 DOI：https://doi.org/10.5281/zenodo.25516296
 - 作者：Chen, Cheng-An（複利行動家 陳證安）
@@ -347,7 +347,7 @@
 - 摘要與主要發現：中文摘要: 【研究架構】紫微斗數的時間推演建立於「本命盤(靜態基底)、十年大限(順行 +1 或逆行 -1 )、每年流年(固定順行 +1 )」三層盤面之疊宮共振結構,惟歷來缺乏隨機過程與離散動力系統視角之長期機率分析。本研究採「玄科合流雙層架構」,將三盤核心三方四正之年度疊宮狀態抽象為四態離散馬可夫鏈 {S 0 : 平穩常態 , S 1 : 本流共振 , S 2 : 大流共振 , S 3 : 三盤極值共振 } ,模擬 600 年( 5 個 120 年完整大週期)估計轉移機率矩陣 T ,精確求解平穩分佈 π 、平均回歸週期 E[T i ] = 1/ π i 與次大特徵值模長( SLEM ),並進行五行局起運歲數(水二局至火六局)紅隊敏感度檢定。【實證與模擬實驗】基準 600 年模擬與紅隊五行局檢驗揭露三項核心數學規律:(一)人生中有 44.18% (順行)至 45.82% (逆行)的年份處於 S 0 平穩常態(平均每 2.18 – 2.26 年回歸);(二)最具張力之 S 3 三盤極值共振態在順逆行下展現高度對稱性,平穩佔比鎖定於 12.38% (順行)與 12.37% (逆行),平均回歸週期達 8.08 年,且系統混合極快( SLEM = 0.4940 / 0.4621 );(三)基準模型揭露絕對零機率冷卻禁令 P(S 3 → S 0 ) = 1.0000 ,而五行局紅隊檢定更進一步精煉出普遍成立之 「無連續三盤共振定理」 —— 跨全部五行局恆滿足 P(S 3 → S 3 ) = 0 ,且偶數局(水二、金四、火六)嚴格維持 P(S 3 → S 0 ) = 1.0000 ,僅奇數局(木三、土五)在大限交界奇數歲容許少量 S 3 → S 2 轉移。【核心結論】三盤疊宮並非雜亂無章,而是受模 12 殘餘類間距所約束的內生節奏與強制冷卻系統,為長週期風險節奏管理提供嚴謹數學參照。 關鍵詞: 紫微斗數、大限與流年、馬可夫鏈、平穩分佈、平均回歸週期、三盤共振冷卻定理
 
 ### 4. 紫微斗數空宮借星機制的圖神經網路(GNN)類比:144 基礎命盤空宮分佈、對宮訊息傳遞與 Dirichlet Energy 特徵平滑化量化
-- 典藏頁：https://gogobrian888-bot.github.io/papers/25515861/
+- 典藏頁：https://gogobrian888.github.io/papers/25515861/
 - DOI：https://doi.org/10.5281/zenodo.25515861
 - 概念 DOI：https://doi.org/10.5281/zenodo.25515860
 - 作者：Chen, Cheng-An（複利行動家 陳證安）
@@ -357,7 +357,7 @@
 - 摘要與主要發現：中文摘要: 【研究架構】在紫微斗數 14 主星安星規則下,十二宮經常出現不含任何主星的「空宮(零特徵節點)」,傳統實務以「借對宮主星、力道折減約兩成( γ ≈ 0.8 )」作為標準補值法則,惟歷來未曾從現代圖表徵學習視角檢驗其數學機制。本研究採「玄科合流雙層架構」,將 144 張基礎命盤表徵為節點特徵矩陣 X (0) ∈ {0, 1} 12 × 14 ,把空宮借星形式化為圖神經網路( GNN )之單步有掩碼對宮訊息傳遞算子( 1-Hop Masked Opposition Message Passing ),並以正規化 Dirichlet Energy 量化借星前後之圖特徵異質度與平滑化程度。【實證與模擬實驗】全窮舉 144 張基礎命盤並執行多層 GCN 過度平滑紅隊對照,結果證實:(一)每張基礎命盤平均恰好存在 2.000 個空宮,且命宮為空宮的精確機率為 16.67% ( 24 / 144 );(二)借星前 144 盤平均 Dirichlet Energy 精確為 3.0000 ,執行對宮單步借星後隨衰減係數 γ 單調平滑下降: γ = 0.6 時為 2.6980 (降幅 10.07% ), γ = 0.8 時為 2.6308 (降幅 12.31% ), γ = 1.0 時為 2.5825 (降幅 13.92% );(三)紅隊實驗顯示,若改採標準多層圖卷積( GCN )傳播, Dirichlet Energy 於 L = 1 即驟降至 1.0000 (降幅 66.67% ),至 L = 2, 3, 5 更指數崩塌至 0.1739 、 0.0346 與 0.0020 (流失 99.93% 辨識度)。【核心結論】傳統「僅借對宮、不遞迴借星、折減係數 γ ≈ 0.8 」之口訣,在數學上構成一種高度節制的抗過度平滑( Anti-Over-Smoothing )局部特徵插補正規化器,能有效修補缺失節點並保留 87.7% 之原始圖異質度。 關鍵詞: 紫微斗數、空宮借星、圖神經網路、訊息傳遞、 Dirichlet Energy 、過度平滑化
 
 ### 5. 紫微斗數四化飛星(祿權科忌)的有向圖迴路分析:720 飛星完備盤之自化、互化與強連通迴路機率統計
-- 典藏頁：https://gogobrian888-bot.github.io/papers/25515502/
+- 典藏頁：https://gogobrian888.github.io/papers/25515502/
 - DOI：https://doi.org/10.5281/zenodo.25515502
 - 概念 DOI：https://doi.org/10.5281/zenodo.25515501
 - 作者：Chen, Cheng-An（複利行動家 陳證安）
@@ -367,7 +367,7 @@
 - 摘要與主要發現：中文摘要: 【研究架構】紫微斗數飛星派以十二宮宮干引發「化祿、化權、化科、化忌」四股星曜能量流向,並高度重視「自化(射回本宮)」、「互化(兩宮互飛)」與「多宮串聯迴路」等動態回饋結構,惟歷來缺乏全樣本空間之有向圖機率統計。本研究採「玄科合流雙層架構」,將 144 張基礎主星盤結合五虎遁 5 組宮干排列,窮舉構成 720 張飛星完備盤,為每張盤分別建構祿、權、科、忌四張有向圖 D (h) ,並以 Tarjan 強連通分量演算法與簡單迴路枚舉法,精確量化各類回饋迴路之發生率。【實證與模擬實驗】針對 720 完備盤之全窮舉結果,並對照 200 組隨機十干四化映射零模型及流派四化異文敏感度檢定,發現:(一)化祿與化權具備高度全域串聯特性,含多宮回饋迴路( L ≥ 3 )之命盤比例高達 55.00% 與 61.67% ,平均最大強連通分量達 2.867 與 2.883 宮,惟其兩宮互化率( 21.67% 與 26.67% )顯著低於隨機基準( 38.65% ± 9.01% );(二)化忌呈現「高局部自化、低全域連環」之結構特徵:含自化命盤達 65.00% (高於隨機基準 56.51% ± 5.85% ),多宮迴路卻僅 15.00% (低於隨機基準 20.00% ± 6.19% );(三)化科因 4 組天干落入輔星,形成最稀疏之阻尼網路(多宮迴路僅 6.67% ),但若改採庚壬天府化科派別,化科互化率將由 15.00% 躍升至 28.33% 。【核心結論】四化飛星在有向圖拓撲上自然分化為「全域正回饋引擎(祿、權)」、「局部內耗節點(忌)」與「稀疏緩衝阻尼(科)」三類系統控制機制,為傳統飛星口訣提供嚴謹的系統動力學與圖論基礎。 關鍵詞: 紫微斗數、四化飛星、有向圖、強連通分量、自化與互化、回饋控制迴路
 
 ### 6. 紫微斗數十二宮「三方四正」的圖論拓撲與中心性指標分析:無向正則圖、陰陽連通分量分裂與拉普拉斯矩陣譜結構研究
-- 典藏頁：https://gogobrian888-bot.github.io/papers/25512876/
+- 典藏頁：https://gogobrian888.github.io/papers/25512876/
 - DOI：https://doi.org/10.5281/zenodo.25512876
 - 概念 DOI：https://doi.org/10.5281/zenodo.25512875
 - 作者：Chen, Cheng-An（複利行動家 陳證安）
@@ -377,7 +377,7 @@
 - 摘要與主要發現：【研究架構】 傳統紫微斗數以「三方四正(三合與對宮)」及「鄰宮夾輔」作為十二宮關聯推演之核心公理,惟歷來文獻多停留在定性口訣與案例敘述,缺乏嚴謹的離散數學與複雜網路形式化檢驗。本研究採「玄科合流雙層架構」,將十二宮系統抽象為三種無向網路拓撲 —— 純三方四正圖 G 34 、三方四正加夾宮圖 G full 與命財官遷加權網路 G w —— 並以圖拉普拉斯矩陣譜分析與多維中心性指標,量化檢驗其結構連通性與角色分工。 【實證與模擬實驗】 透過精確圖論運算與 500 組隨機正則圖零模型對照,結果證實:(一) G 34 為 3- 正則圖,因連線步長皆為偶數( ±4, +6 (mod 12) ),導致 12 宮嚴格分裂為兩個互不連通的 6 節點子圖(陽六宮與陰六宮,代數連通度 λ 2 = 0 ),其平均群聚係數高達 0.3333 ,逾隨機 3- 正則圖基準( 0.1510 ± 0.1015 )兩倍以上;(二)導入奇數步長( ±1 )夾宮邊後, G full 成為單一連通 5- 正則圖( λ 2 = 2.0000 ,直徑 2 );(三)在 G w 中,命宮特徵向量中心性居首( 0.4553 ),財帛與官祿並列次席( 0.4032 ),但三者介數中心性皆為 0.0000 ,反由夫妻與福德宮以最高介數中心性( 0.1558 )承擔跨域橋接樞紐;核心權重敏感度檢驗( w core ∈ [1.2, 3.0] )顯示排序高度穩健( Spearman ρ ≥ 0.9825 )。 【核心結論】 「陰陽分治、夾宮橋接、核心統攝、暗合樞紐」並非玄學臆測,而是模 12 循環群拓撲的必然數學性質;本研究為東方術數符號系統建立可重現的譜圖論分析基礎,亦為組織治理與分散式網路設計提供結構啟示。 關鍵詞: 紫微斗數、三方四正、譜圖論、拉普拉斯矩陣、代數連通度、中心性指標
 
 ### 7. 奇門遁甲 1,080 局之極端風險量化分析:門迫、擊刑與入墓的聯合機率分佈、Lift 群聚效應與蒙地卡羅尾端檢定
-- 典藏頁：https://gogobrian888-bot.github.io/papers/25511783/
+- 典藏頁：https://gogobrian888.github.io/papers/25511783/
 - DOI：https://doi.org/10.5281/zenodo.25511783
 - 概念 DOI：https://doi.org/10.5281/zenodo.25511782
 - 作者：Chen, Cheng-An（複利行動家 陳證安）
@@ -387,7 +387,7 @@
 - 摘要與主要發現：【研究架構】 在時家轉盤奇門遁甲實務中,「門迫」、「六儀擊刑」與「天盤干入墓」並稱三大核心凶格(俗稱四害之三),但傳統典籍從未量化其基準發生率與共現群聚結構,致使決策者極易陷入基準率謬誤。本研究採玄科合流雙層架構,借鏡現代風險管理與關聯規則分析,於中五寄坤二與純茅山法定局規範下,為外八宮建立三大凶格二元風險指示變數與 Lift 群聚係數模型。 【實證與模擬實驗】 本研究全窮舉 1,080 局理論完備空間( 8,640 個宮位)與 2022 至 2026 年純茅山法 21,912 個真實時辰盤局( [EMPIRICAL] ),並同步建構 10,000 次獨立隨機洗牌之蒙地卡羅虛無模型進行尾端離散度檢定( [SIMULATION] )。 【核心結論】 實證結果揭示三項核心統計規律:(一)單宮邊際發生率分別為門迫 18.06% 、入墓 13.84% 與擊刑 9.36% , 65.73% 之宮位全無此三凶,且五年純茅山法實證值與理論值誤差均在 0.01% 以內;(二)擊刑與入墓共現 Lift 值高達 2.357 (聯合機率 3.06% ),最極端之「三凶齊聚(門迫 ∩ 擊刑 ∩ 入墓)」雖僅佔 0.67% , Lift 值卻飆升至 2.868 ,近獨立隨機假設之三倍;(三)與 10,000 次蒙地卡羅虛無模型對照,實際奇門單局累積凶格總數呈「低均值( 3.30 vs. 3.46 )、高標準差( 1.93 vs. 1.78 )」之厚尾過度離散特徵。文末據此建立三級風險預算與斷路器速查矩陣。 關鍵字 :奇門遁甲、純茅山法、門迫、擊刑、入墓、尾端風險、 Lift 群聚係數、蒙地卡羅模擬
 
 ### 8. 奇門遁甲盤局的資訊理論量化研究:八門、九星、八神配置之香農熵、互資訊與決策不確定性模型
-- 典藏頁：https://gogobrian888-bot.github.io/papers/25511574/
+- 典藏頁：https://gogobrian888.github.io/papers/25511574/
 - DOI：https://doi.org/10.5281/zenodo.25511574
 - 概念 DOI：https://doi.org/10.5281/zenodo.25511573
 - 作者：Chen, Cheng-An（複利行動家 陳證安）
@@ -397,7 +397,7 @@
 - 摘要與主要發現：摘要( Abstract ) 【研究架構】 奇門遁甲單一宮位同時疊加地盤干、天盤干、九星、八門與八神五層異質符號,傳統解盤高度仰賴主觀經驗權衡,卻缺乏獨立於吉凶標籤之外的「訊號純度」客觀度量衡。本研究採玄科合流雙層架構,引入克勞德 ・ 香農( Claude Shannon )的資訊熵與互資訊,在時家轉盤奇門(中五寄坤二、嚴格採純茅山法定局,排除拆補法與置閏法)下,將單宮五層符號映射至「木、火、土、金、水」五元狀態空間,並推導五層符號香農熵之七點離散支撐集命題。 【實證與模擬實驗】 本研究全窮舉 1,080 局理論完備空間( 8,640 個理論宮位),並與 2022 至 2026 年純茅山法 21,912 個真實時辰盤局( 175,296 個實證宮位)進行雙軌交叉驗證( [EMPIRICAL] )。 【核心結論】 實證結果顯示:(一) 1,080 局理論宮位平均香農熵為 1.5461 bits (標準差 0.3916 bits ),約為理論最大熵 log₂(5) ≈ 2.3219 bits 之 66.59% ;純茅山法五年實證均值為 1.5467 bits ,偏差僅 0.0006 bits ;(二)符號階層互資訊呈現顯著落差, I( 九星 ; 八門 ) = 0.0901 bits 為 I( 八門 ; 八神 ) = 0.0010 bits 的 90 倍,證實星門強耦合而門神幾近統計獨立;(三)洛書九宮熱力圖顯示空間對稱破缺,巽 4 ( 1.5562 bits )、離 9 ( 1.5541 bits )與坤 2 ( 1.5534 bits )為高熵複雜帶,兌 7 ( 1.5293 bits )與乾 6 ( 1.5373 bits )為低熵純粹區。文末建立「效價 × 熵值」雙軸過濾速查矩陣以輔助現代量化決策。 關鍵字 :奇門遁甲、純茅山法、香農熵、互資訊、資訊理論、五行狀態空間、決策不確定性
 
 ### 9. 奇門遁甲「伏吟局」與「反吟局」的線性代數解析:置換矩陣特徵值、系統收斂與震盪特性之茅山法實證
-- 典藏頁：https://gogobrian888-bot.github.io/papers/25511148/
+- 典藏頁：https://gogobrian888.github.io/papers/25511148/
 - DOI：https://doi.org/10.5281/zenodo.25511148
 - 概念 DOI：https://doi.org/10.5281/zenodo.25511147
 - 作者：Chen, Cheng-An（複利行動家 陳證安）
@@ -407,7 +407,7 @@
 - 摘要與主要發現：【研究架構】 傳統奇門遁甲對「伏吟主遲緩停滯、反吟主反覆劇烈」的論斷長期停留在質性經驗歸納,缺乏嚴謹的數學結構證明。本研究採玄科合流雙層架構,將時家轉盤奇門(中五寄坤二、嚴格採純茅山法定局,排除拆補法與置閏法人為干預)之外八宮星門位移,形式化為八維歐氏空間 ℝ⁸ 上之 8 × 8 循環置換矩陣 Pₛ ( s ∈ {0, 1, …, 7} ),並透過離散傅立葉變換( DFT )與特徵值譜分解建立可計算的動力學穩定度指標。 【實證與模擬實驗】 本研究同步執行雙軌驗證( [EMPIRICAL] ):全窮舉 1,080 局理論完備空間( 2 遁 × 9 局 × 60 時辰),並以 Jean Meeus 天文太陽視黃經演算法生成 2022 至 2026 年共 21,912 個純茅山法連續真實時辰盤局進行統計遍歷性對照。 【核心結論】 數學證明伏吟對應單位矩陣 P₀ = I₈ (特徵值全為 +1 、矩陣跡 Tr(P₀) = 8 、最小週期 T = 1 、相位速度為零),構成絕對停滯固定點;反吟對應對合矩陣 P₄ ( P₄&sup2; = I₈ 、特徵值為四重 +1 與四重 -1 、最小週期 T = 2 ),產生最大 180° 對宮相位反轉。實證顯示「星門全伏吟」佔 12.41% ( 134 局),為「星門全反吟」 1.85% ( 20 局)的 6.7 倍;五年實證序列七類狀態佔比與理論值誤差均在 ± 0.02\% 以內,證實純茅山法具備高度統計遍歷性。文末並提供實務相變決策速查表以供現代決策系統直接呼叫。 關鍵字 :奇門遁甲、純茅山法、伏吟局、反吟局、循環置換矩陣、特徵值譜分析、離散動力系統
 
 ### 10. Multi-Objective Efficiency Frontier in Long-Horizon Portfolio Decumulation Joint Calibration of Equity Allocation, Volatility-Scaled Drawdown De-Risking, and Bounded Dynamic Withdrawal
-- 典藏頁：https://gogobrian888-bot.github.io/papers/25474552/
+- 典藏頁：https://gogobrian888.github.io/papers/25474552/
 - DOI：https://doi.org/10.5281/zenodo.25474552
 - 概念 DOI：https://doi.org/10.5281/zenodo.25474551
 - 作者：Chen, Cheng-An（複利行動家 陳證安）
@@ -417,7 +417,7 @@
 - 摘要與主要發現：Long-horizon portfolio decumulation requires simultaneously balancing four competing quantitative objectives: horizon survival probability, annual real consumption stability, worst-case drawdown containment, and terminal real wealth. While prior literature examines static constant-dollar withdrawals, dynamic guardrails, stop-loss overlays, and cash buckets along separate single-parameter dimensions, four critical questions remain under-tested in a unified empirical laboratory: (1) Why does a 60%–70% equity allocation (specifically 70/30) emerge as an efficiency knee under bounded dynamic spending rather than 50/50 or 80/20+? (2) Why should drawdown halving be anchored at -20% to -25% with half-recovery hysteresis rather than -10%, -30%, or a rolling trailing-volatility threshold? (3) How does a hard-floored 3%–4%–5% corridor compare head-to-head against Guyton and Klinger (2006) ± 20% guardrails under CRRA retiree utility? (4) What is the exact marginal contribution—and explicit i.i.d. insurance drag—of each control lever? Adopting a strictly mathematical capital-markets framework (deliberately excluding public pensions, social insurance, or tax policy), we formulate decumulation as a dual-loop feedback controller and evaluate it across 280 official Taiwan months (July 2003–October 2026; dividend-reinvested TWSE 0050 ETF audited via hard assertion across its June 18, 2025 1-for-4 split, DGBAS CPI, and lagged five-bank one-year deposit rates), spanning 101 rolling 15-year cohorts, 41 rolling 20-year cohorts, 10,000-path parametric Monte Carlo simulations, and 10,000-path de-drifted Politis–Romano Stationary Block Bootstraps. Four central findings emerge. First, bounded 3%–4%–5% dynamic spending bends the 35-year survival curve from monotonic into strictly concave, placing the Pareto knee at 60%–70% equity and creating an exact interior survival peak at 70/30 (64.65%) under joint control. Second, with 20 bps friction, the ex-ante -20% (1.01σ) trigger paired with half-recovery hysteresis (0.5d) cuts trigger chattering by 62.5% versus zero hysteresis, attains both the highest Sharpe (0.699) and Calmar (0.315) ratios while cutting real MDD by 15.14 percentage points, outperforms a rolling 36-month adaptive-volatility trigger (Sharpe 0.646), and retains Calmar leadership across both Leave-2008-Out (2010–2026) and Pre-Split (2003–2024) sub-samples. Third, head-to-head against Guyton–Klinger guardrails, bounded 3/4/5% eliminates severe P10 spending collapse (3.00 floor vs. GK's 1.26) and achieves the highest CRRA certainty-equivalent consumption at retiree risk aversion γ=6 (3.611 vs. GK's 3.517). Fourth, structured ablation documents a 3.2–5.8 percentage-point i.i.d. insurance drag for drawdown de-risking, confirms periodic rebalancing dominance over naive cash buckets, and demonstrates 22.3%–26.6% initial capital savings at strict 95% survival. Keywords: Portfolio Decumulation, Multi-Objective Efficiency Frontier, Sequence-of-Returns Risk, Drawdown De-Risking, Bounded Dynamic Withdrawal, Stationary Block Bootstrap, ETF
 
 ### 11. 波動率自適應最優出場機制與日內市場微結構執行最佳化_臺灣股票市場之大樣本多年期滾動實證與壓力測試
-- 典藏頁：https://gogobrian888-bot.github.io/papers/25411098/
+- 典藏頁：https://gogobrian888.github.io/papers/25411098/
 - DOI：https://doi.org/10.5281/zenodo.25411098
 - 概念 DOI：https://doi.org/10.5281/zenodo.25411097
 - 作者：Chen, Cheng-An（複利行動家 陳證安）
@@ -427,7 +427,7 @@
 - 摘要與主要發現：在有限投資區間內求解股票最佳賣出時機,係計量金融與應用機率論中之核心隨機控制問題。最佳出場時間(Optimal Stopping)與最優預測文獻(Shiryaev, Xu, & Zhou, 2008;du Toit & Peskir, 2009;Yam, Yung, & Zhou, 2012;Dai, Yang, & Zhong, 2012)雖在幾何布朗運動假設下建立嚴謹解析解,然直接應用於台灣股票市場時,面臨高現金殖利率除息跳空、缺乏吸收態停損、觀察期與季報週期錯配,以及強趨勢主升段過早獲利了結四大實務摩擦。本研究提出「波動率自適應・雙邊界最優出場架構」,整合還原權息總報酬空間、良度指標 alpha_hat 與季線趨勢濾網、波動率校準硬停損底線 L、時間衰減突破邊界 B(t) 與局部動能移動鎖利切換機制,並結合純數學盤中 5 分鐘微觀結構低吸執行演算法。本研究於 2021-09-24 至 2026-12-17 期間,針對 29 檔台灣權值股與核心 ETF 進行 62 期月度滾動換倉回測(三梯次交錯資金池、共計 867 筆大樣本交易,嚴格計入手續費與證交稅)。實證結果顯示,相較於原始無停損論文基準(CAGR +16.79%、MDD -17.78%、單筆 5% CVaR -22.52%),2026 台股最優停時改良版(開盤執行)達成年化報酬 +19.38%、夏普比率 1.32、最大回撤 -15.60% 與單筆 5% CVaR -17.25%;於左尾 20% 逆風交易中,硬停損機制帶來平均 +2.47% 之顯著下檔保護(t = +4.27, p = 0.0000)。結合盤中 5 分鐘微觀執行後,平均單筆進場滑價改善 -0.24%,年化報酬進一步提升至 +17.37%。在 500 條蒙地卡羅路徑與 200 組大盤突發暴跌 -20% 黑天鵝壓力測試中,改良模型將股災平均虧損由 -22.82% 收斂至 -9.69%,驗證本架構之跨週期穩健度。 關鍵字:最優出場理論、股票良度指標、波動率自適應停損、盤中微觀結構執行、大樣本滾動回測、台灣股市
 
 ### 12. Decoupling Take-Profit, Reset Rules, and Reinvestment Anchors in Long-Horizon ETF Dollar-Cost Averaging
-- 典藏頁：https://gogobrian888-bot.github.io/papers/25409580/
+- 典藏頁：https://gogobrian888.github.io/papers/25409580/
 - DOI：https://doi.org/10.5281/zenodo.25409580
 - 概念 DOI：https://doi.org/10.5281/zenodo.25409579
 - 作者：Chen, Cheng-An（複利行動家 陳證安）
@@ -437,7 +437,7 @@
 - 摘要與主要發現：This paper answers a practical question faced by everyday long-term investors: if you put NT$10,000 every month into Yuanta Taiwan 50 (0050.TW) or high-volatility technology ETFs (0052.TW, 00830.TW, 00881.TW, 00891.TW, and 00892.TW), after paying real Taiwan brokerage fees and ETF transaction taxes, do you end up wealthier by buying and holding, or by taking profits on rallies and waiting to buy back on dips? Testing real dividend-adjusted daily prices from 2007 through 2026 (covering the 2008 crash, the 2020 COVID shock, the 2022 rate-hike bear market, and the 2026 high-level pullback) points to four clear conclusions: • 1. Selling 50% or 100% at +30% profit lost to pure buy-and-hold across the board: Out of 24 dynamic tests across six ETFs, 0/24 beat their own pure monthly dollar-cost averaging (DCA) benchmark. For 0050.TW over 20 years (NT$2.40 million contributed), pure DCA finished at NT$15.69 million, whereas selling 100% at +30% left just NT$6.54 million — NT$9.15 million less (a 58.3% drop in ending wealth). Trading fees explained only 0.54% of that shortfall; the real damage came from sitting in cash while prices kept climbing (in the 2025-2026 cycle, rebuy prices ended up 63.2% to 86.0% higher than average sell prices across all six ETFs). • 2. Waiting for prices to drop below your old sell price traps cash on the sidelines: In growing equity markets, prices often never fall back beneath an earlier sale price for a decade or more, leaving cash idle through major bull runs (0/42 winning cells in the 2007-2026 two-dimensional grid and 0/28 triggers executed in the 0050.TW +30% test). Anchoring re-entry to a 15%-25% drawdown from the past 252-day rolling high (peak_dd) is far more durable. • 3. Only a very strict, ultra-rare profit-harvesting rule modestly outperformed: If you never sell core principal and only trim 10% of unrealized gains during rare parabolic spikes (price at least 10% above its 20-day moving average, triggered just 2-3 times in 20 years, capped at 15% cash), then reinvest on a 15%-35% drawdown from the one-year high, 0050.TW gained +NT$142,125 over 20 years (+NT$349,603 with a single -25% buyback) and edged out pure DCA in the 2017-2026 blind test (+NT$15,157; Sharpe 0.962 vs. 0.948). Because it trades so rarely, future repeatability remains uncertain. • 4. Chasing breakouts back in, tuning past winners, and tweaking cooldowns all disappoint: Forced breakout re-entry rules bought back higher than the sell price almost every time (10/10 times in M4; 37/39 times in M5). Lower take-profit thresholds (+6% and +8%) optimized on 2007-2016 data trailed pure DCA by 1.01 to 1.56 percentage points (pp) out-of-sample during 2017-2026. Removing a 10-day cooldown produced identical results (NT$0 difference) across all 24 ETF runs. Keywords: Dollar-Cost Averaging, Yuanta Taiwan 50 (0050.TW), Technology ETFs, Dynamic Take-Profit, Rolling Peak Drawdown, Cash Drag, Out-of-Sample Testing, Overfitting, Taiwan Equity Market
 
 ### 13. 定期定額有「Lucky Day」嗎?以ETF0050為例檢驗扣款日期與報酬率差異之實證研究
-- 典藏頁：https://gogobrian888-bot.github.io/papers/25409104/
+- 典藏頁：https://gogobrian888.github.io/papers/25409104/
 - DOI：https://doi.org/10.5281/zenodo.25409104
 - 概念 DOI：https://doi.org/10.5281/zenodo.25409103
 - 作者：Chen, Cheng-An（複利行動家 陳證安）
@@ -447,7 +447,7 @@
 - 摘要與主要發現：定期定額( Dollar-Cost Averaging, DCA )是個人投資人長期參與大盤市值型 ETF 的核心配置方式。近年財經社群與券商行銷常流傳「每月特定日期扣款可創造顯著較高報酬」之「幸運扣款日( Lucky Day )」說法。本研究以台灣最具代表性之市值型 ETF—— 元大台灣 50 ( 0050.TW )為實證對象,採用 Yahoo Finance 公開資料庫自 2009 年 1 月 2 日至 2026 年 12 月 17 日共 4,396 個交易日之還原股價( Adjusted Close ),系統性檢驗每月 1 日至 31 日共 31 組固定扣款日期的長期績效差異。 實證結果顯示,在資金加權年化報酬率( XIRR )基準下,全期間 31 個扣款日之平均 XIRR 為 14.2067% (標準差僅 0.0048% ),表現最高者為每月 23 日( 14.2188% ),最低者為每月 1 日( 14.1994% ),最佳與最差之年化報酬全距僅 0.0194 個百分點(約 1.94 個基點),經濟意義幾近於零。單日報酬率之單因子變異數分析( F = 0.9028, p = 0.6187 )、 Kruskal-Wallis 檢定( H = 31.3209, p = 0.3998 )及月初效應( Turn-of-the-Month Effect, TOTM )檢定( Welch t = -0.2227, p = 0.8239 )均未達統計顯著水準,顯示 0050 單日報酬率不存在顯著的日內日曆異常。在 156 個滾動 5 年期窗口中,雖因「月初較早進場」之現金流曝險時間優勢,使 Friedman 重複量數檢定達高度統計顯著( Chi-square = 224.1007, p = 1.40 x 10 -31 ),但各日平均滾動 5 年 XIRR 之全距僅 0.2536 個百分點(最高 2 日 6.7417% vs. 最低 31 日 6.4881% ),跨窗口合併變異數分析亦完全不顯著( F = 0.0020, p = 1.0000 )。整體而言,定期定額並不存在具備經濟顯著性與跨期預測力的「 Lucky Day 」,投資人應將扣款日直接對齊發薪日,以降低現金閒置成本並最大化長期投資紀律。 關鍵字: 定期定額( Dollar-Cost Averaging )、扣款日期效應( Debit Date Effect )、 ETF0050 、月初效應( Turn-of-the-Month Effect )、年化內部報酬率( XIRR )
 
 ### 14. 漲了就賣、跌了再買真的比較賺嗎?ETF 0050單筆投資二十年再平衡策略實證
-- 典藏頁：https://gogobrian888-bot.github.io/papers/25408385/
+- 典藏頁：https://gogobrian888.github.io/papers/25408385/
 - DOI：https://doi.org/10.5281/zenodo.25408385
 - 概念 DOI：https://doi.org/10.5281/zenodo.25408384
 - 作者：Chen, Cheng-An（複利行動家 陳證安）
@@ -457,7 +457,7 @@
 - 摘要與主要發現：多數散戶投資人在單筆投入市值型 ETF 後,常抱持「漲多先落袋為安、跌下來再低接」的直覺操作觀念。本研究以台灣最具代表性的元大台灣 50 ETF(0050.TW)為實證標的,模擬自 2007 年 1 月 2 日至 2026 年 12 月 17 日(共 4,892 個交易日,近 20 年)單筆投入新台幣 100 萬元的還原權息績效,系統性比較「買進持有(Buy & Hold)」、「漲跌停利再平衡(部分獲利了結與全額波段進出)」以及「固定比例股現再平衡(90/10 至 50/50)」之長期報酬與風險表現,並進一步透過 330 組參數網格搜尋與 2007 至 2020 年共 14 個不同進場年份之滾動回測,檢驗歷史最佳參數是否屬於過度擬合(Overfitting)。 實證結果呈現三項核心發現:第一,在常見的 +10% 停利 / -10% 買回規則下,買進持有期末資產達 963.4 萬元(年化報酬 12.02%),遠勝賣獲利再平衡(767.5 萬元、10.75%)、整筆賣/高點回檔買回(283.5 萬元、5.36%)與整筆賣/絕對價跌回買回(135.2 萬元、1.52%);第二,在 330 組漲跌幅網格搜尋中,僅 5.15%(17 組)擊敗買進持有,且所有對稱門檻(漲 X% 賣、跌 X% 買)全數落敗;第三,多起點防過度擬合檢驗拆穿了單一起點冠軍的假象,2007 年冠軍「整筆絕對 (+100%/-20%)」換至 14 個年份進場後勝率驟降至 28.6%(平均年化 12.49%,遠低於買進持有的 18.59%),而「固定比例半年定期再平衡(如 80/20 搭配 1.5% 至 3.0% 現金生息)」能穩定壓低最大回撤、將累積交易成本降至漲跌停利策略的七分之一,並提供更佳的單位風險報酬(夏普與卡瑪比率)。 關鍵字:ETF0050、單筆投資、再平衡策略、買進持有、過度擬合檢驗
 
 ### 15. Zero-Trust Bidirectional Local De-Identification Gateway
-- 典藏頁：https://gogobrian888-bot.github.io/papers/25375725/
+- 典藏頁：https://gogobrian888.github.io/papers/25375725/
 - DOI：https://doi.org/10.5281/zenodo.25375725
 - 概念 DOI：https://doi.org/10.5281/zenodo.25375724
 - 作者：Chen, Cheng-An（複利行動家 陳證安）
@@ -467,7 +467,7 @@
 - 摘要與主要發現：The adoption of cloud-based Large Language Models (LLMs) in wealth management, private banking, and institutional financial advisory faces severe regulatory and operational barriers due to the exposure of Personally Identifiable Information (PII), account identifiers, and proprietary asset allocation data. While on-premise inference mitigates external transmission risks, standard local deployments often lack deterministic boundary enforcement between raw client portfolios and generative reasoning engines. This paper presents a Zero-Trust Bidirectional Local De-Identification Gateway optimized for unified-memory edge computing architectures (benchmarked on a 64GB Apple Silicon M5 Max environment) and corresponding to Embodiment 1 (Claims 1–2) of Taiwan Patent Application No. 115152071. The proposed framework implements a deterministic regular-expression (Regex) and rule-based tokenization core—extensible with fixed-format PDF coordinate masking and lightweight local Named Entity Recognition (NER)—that intercepts and masks sensitive financial entities prior to local LLM prompt ingestion, stores bijective mappings in an ephemeral encrypted local token vault, and subsequently performs stateful re-identification on the generated advisory output. Empirical evaluations across N = 200 synthetic high-net-worth (HNW) portfolio datasets (1, 200 structured financial entities, fixed seed 20261214) demonstrate a mean total gateway latency of 0.1261±0.0638 ms (P95: 0.1398 ms), a 0.00% context PII exposure rate (PER), a 100.00% bidirectional entity restoration accuracy (BRA), and 0 bytes of external WAN egress. This architecture provides financial practitioners and independent advisors with a verifiable, air-gapped AI workflow for sensitive portfolio analysis and estate risk modeling. Keywords: Zero-Trust Architecture, Local De-Identification, Edge LLM Inference, Unified Memory, Financial Data Privacy, Wealth Management Compliance, Regular Expression Masking
 
 ### 16. 四術「關注點分離」與三時自動找最佳解演算架構 (九玄法研究系列|研究簡報編號JXF-06)
-- 典藏頁：https://gogobrian888-bot.github.io/papers/25372412/
+- 典藏頁：https://gogobrian888.github.io/papers/25372412/
 - DOI：https://doi.org/10.5281/zenodo.25372412
 - 概念 DOI：https://doi.org/10.5281/zenodo.25372411
 - 作者：Chen, Cheng-An（複利行動家 陳證安）

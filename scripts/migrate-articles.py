@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://sites.google.com/view/gogobrian888"
-CANON_ROOT = "https://gogobrian888-bot.github.io"
+CANON_ROOT = "https://gogobrian888.github.io"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; GogobrianArticleMigrator/1.0)"}
 CACHE = Path("/tmp/gsite-articles")
 THUMBS = ROOT / "assets" / "thumbs"
@@ -477,7 +477,7 @@ def inject(raw: str, page: dict) -> str:
     }},
     "url": "{canonical}",
     "inLanguage": "zh-Hant",
-    "isPartOf": {{"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}}
+    "isPartOf": {{"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888.github.io/"}}
   }}
   </script>
 """
@@ -608,11 +608,11 @@ def write_index(cards: list[dict], external: list[dict]) -> None:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>進階文章｜複利行動家 陳證安</title>
   <meta name="description" content="複利行動家 陳證安進階文章典藏：理財與現金流、AI 與職涯系統、心理覺察與決策、經典與身心美學。" />
-  <link rel="canonical" href="https://gogobrian888-bot.github.io/articles/" />
+  <link rel="canonical" href="https://gogobrian888.github.io/articles/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="進階文章｜複利行動家 陳證安" />
   <meta property="og:description" content="複利行動家 陳證安進階文章典藏，可依主題篩選與搜尋。" />
-  <meta property="og:url" content="https://gogobrian888-bot.github.io/articles/" />
+  <meta property="og:url" content="https://gogobrian888.github.io/articles/" />
   <meta property="og:locale" content="zh_TW" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

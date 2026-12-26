@@ -13,7 +13,7 @@ PAGES = [
         "dest": ROOT / "articles/three-statements-cashflow/index.html",
         "title": "三張表看清現金流｜進階文章",
         "description": "以現金流量表、損益表與資產負債表看清資金進出、損益與淨值。",
-        "canonical": "https://gogobrian888-bot.github.io/articles/three-statements-cashflow/",
+        "canonical": "https://gogobrian888.github.io/articles/three-statements-cashflow/",
         "kind": "article",
         "back": "/articles/",
         "back_label": "返回進階文章",
@@ -24,7 +24,7 @@ PAGES = [
         "dest": ROOT / "articles/jiu-xuan-fa-life-algorithm/index.html",
         "title": "九玄法：現代人的人生演算法｜進階文章",
         "description": "《九玄法：現代人的人生演算法》全息實踐全書。",
-        "canonical": "https://gogobrian888-bot.github.io/articles/jiu-xuan-fa-life-algorithm/",
+        "canonical": "https://gogobrian888.github.io/articles/jiu-xuan-fa-life-algorithm/",
         "kind": "article",
         "back": "/articles/",
         "back_label": "返回進階文章",
@@ -35,7 +35,7 @@ PAGES = [
         "dest": ROOT / "articles/cloud-star-palace/index.html",
         "title": "雲端上的星宮｜進階文章",
         "description": "從《上清大洞真經》到茅山千年道統的現代身心美學。",
-        "canonical": "https://gogobrian888-bot.github.io/articles/cloud-star-palace/",
+        "canonical": "https://gogobrian888.github.io/articles/cloud-star-palace/",
         "kind": "article",
         "back": "/articles/",
         "back_label": "返回進階文章",
@@ -46,7 +46,7 @@ PAGES = [
         "dest": ROOT / "tools/cashflow-gap/index.html",
         "title": "財務現金流與缺口分析系統｜入門小工具",
         "description": "盤點收支、缺口與長期現金流路徑的互動工具。",
-        "canonical": "https://gogobrian888-bot.github.io/tools/cashflow-gap/",
+        "canonical": "https://gogobrian888.github.io/tools/cashflow-gap/",
         "kind": "tool",
         "back": "/tools/",
         "back_label": "返回入門小工具",
@@ -57,7 +57,7 @@ PAGES = [
         "dest": ROOT / "tools/wealth-ladder/index.html",
         "title": "財富階梯｜入門小工具",
         "description": "財務盤點、階梯定位、抓漏診斷與情境推演的全景系統。",
-        "canonical": "https://gogobrian888-bot.github.io/tools/wealth-ladder/",
+        "canonical": "https://gogobrian888.github.io/tools/wealth-ladder/",
         "kind": "tool",
         "back": "/tools/",
         "back_label": "返回入門小工具",
@@ -68,7 +68,7 @@ PAGES = [
         "dest": ROOT / "tools/jiu-xuan-fa/index.html",
         "title": "九玄法決策系統｜入門小工具",
         "description": "九玄法全息決策與身心平衡系統。",
-        "canonical": "https://gogobrian888-bot.github.io/tools/jiu-xuan-fa/",
+        "canonical": "https://gogobrian888.github.io/tools/jiu-xuan-fa/",
         "kind": "tool",
         "back": "/tools/",
         "back_label": "返回入門小工具",
@@ -129,7 +129,7 @@ def inject(html: str, page: dict) -> str:
     "author": {{"@type": "Person", "name": "陳證安", "alternateName": "複利行動家 陳證安"}},
     "url": "{page['canonical']}",
     "inLanguage": "zh-Hant",
-    "isPartOf": {{"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}}
+    "isPartOf": {{"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888.github.io/"}}
   }}
   </script>
 """

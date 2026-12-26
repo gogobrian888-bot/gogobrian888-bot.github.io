@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const SITE = "https://gogobrian888-bot.github.io";
+const SITE = "https://gogobrian888.github.io";
 
 const NATIVE_TOOL_PATHS = [
   "/tools/cashflow-gap/",
@@ -174,7 +174,7 @@ function main() {
       .readdirSync(path.join(ROOT, "papers"), { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
       .map((entry) => entry.name);
-    if (paperDirs.length !== 16) fail(errors, `Expected 16 paper folders, found ${paperDirs.length}`);
+    if (paperDirs.length < 16) fail(errors, `Expected at least 16 paper folders, found ${paperDirs.length}`);
     for (const id of paperDirs) {
       if (!text.includes(`${SITE}/papers/${id}/`)) fail(errors, `llms-full.txt missing paper ${id}`);
       if (!text.includes(`10.5281/zenodo.${id}`)) fail(errors, `llms-full.txt missing DOI for paper ${id}`);
@@ -184,7 +184,7 @@ function main() {
       "Brian Chen",
       "Chen, Cheng-An",
       "https://orcid.org/0009-0001-7776-8742",
-      "https://gogobrian888-bot.github.io/about/",
+      "https://gogobrian888.github.io/about/",
       "1,492 萬",
       "273 萬",
     ]) {
@@ -227,7 +227,7 @@ function main() {
 
   const llms = fs.readFileSync(path.join(ROOT, "llms.txt"), "utf8");
   if (!llms.includes("llms-full.txt")) fail(errors, "llms.txt does not link llms-full.txt");
-  if (!llms.includes("https://gogobrian888-bot.github.io/about/")) fail(errors, "llms.txt missing /about/");
+  if (!llms.includes("https://gogobrian888.github.io/about/")) fail(errors, "llms.txt missing /about/");
 
   const robots = fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8");
   for (const agent of [
@@ -242,7 +242,7 @@ function main() {
   ]) {
     if (!robots.includes(`User-agent: ${agent}`)) fail(errors, `robots.txt missing ${agent}`);
   }
-  if (!robots.includes("Sitemap: https://gogobrian888-bot.github.io/sitemap.xml")) {
+  if (!robots.includes("Sitemap: https://gogobrian888.github.io/sitemap.xml")) {
     fail(errors, "robots.txt missing sitemap");
   }
 
@@ -256,7 +256,7 @@ function main() {
     const text = fs.readFileSync(file, "utf8");
     const hrefs = file.endsWith(".html")
       ? collectHrefs(text)
-      : [...text.matchAll(/\((https:\/\/gogobrian888-bot\.github\.io[^)\s]+)\)/g)].map((item) => item[1]);
+      : [...text.matchAll(/\((https:\/\/gogobrian888\.github\.io[^)\s]+)\)/g)].map((item) => item[1]);
     for (const href of hrefs) {
       const resolved = resolveInternal(file.endsWith(".html") ? file : path.join(ROOT, "index.html"), href);
       if (!resolved) continue;
@@ -277,7 +277,7 @@ function main() {
   if (!sitemap.includes("<urlset") || sitemap.includes("llms-full.txt")) {
     fail(errors, "sitemap.xml should remain valid HTML-page XML and should not list llms-full.txt");
   }
-  if (!sitemap.includes("https://gogobrian888-bot.github.io/about/")) {
+  if (!sitemap.includes("https://gogobrian888.github.io/about/")) {
     fail(errors, "sitemap.xml missing /about/");
   }
 

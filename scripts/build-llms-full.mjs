@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const SITE = "https://gogobrian888-bot.github.io";
+const SITE = "https://gogobrian888.github.io";
 const ORCID = "0009-0001-7776-8742";
 const AUTHOR_DISPLAY = "複利行動家 陳證安";
 const AUTHOR_EN = "Brian Chen";
@@ -372,7 +372,7 @@ function updateLlmsIndex() {
   const file = path.join(ROOT, "llms.txt");
   let llms = fs.existsSync(file) ? read(file) : `# ${AUTHOR_DISPLAY}\n`;
   const linkLine =
-    "- [完整機器可讀索引 llms-full.txt](https://gogobrian888-bot.github.io/llms-full.txt)：收錄作者實體、關於我頁、8 套本站工具、13 套外部工具、36 篇文章與 16 篇預印本。";
+    "- [完整機器可讀索引 llms-full.txt](https://gogobrian888.github.io/llms-full.txt)：收錄作者實體、關於我頁、8 套本站工具、13 套外部工具、36 篇文章與 16 篇預印本。";
   if (!llms.includes("llms-full.txt")) {
     if (llms.startsWith("# ")) {
       const firstBreak = llms.indexOf("\n");
@@ -382,8 +382,8 @@ function updateLlmsIndex() {
     }
   }
 
-  const githubLine = "- [GitHub](https://github.com/gogobrian888-bot)：本站原始碼與公開專案。";
-  if (!llms.includes("https://github.com/gogobrian888-bot")) {
+  const githubLine = "- [GitHub](https://github.com/gogobrian888)：本站原始碼與公開專案。";
+  if (!llms.includes("https://github.com/gogobrian888")) {
     llms = llms.replace("## 官方連結與索引", `## 官方連結與索引\n${githubLine}`);
   }
 
@@ -408,7 +408,7 @@ function updateLlmsIndex() {
     );
   }
 
-  const aboutUrl = "https://gogobrian888-bot.github.io/about/";
+  const aboutUrl = "https://gogobrian888.github.io/about/";
   if (!llms.includes(aboutUrl)) {
     llms = llms.replace(
       "## 三層架構",
@@ -440,8 +440,8 @@ function buildMarkdown() {
   if (externalTools.length !== 13) {
     throw new Error(`Expected 13 external tools, found ${externalTools.length}`);
   }
-  if (papers.length !== 16) {
-    throw new Error(`Expected 16 papers, found ${papers.length}`);
+  if (papers.length < 16) {
+    throw new Error(`Expected at least 16 papers, found ${papers.length}`);
   }
 
   const lines = [];
@@ -449,7 +449,7 @@ function buildMarkdown() {
   lines.push("");
   lines.push(`> ${lead || "本站以三層架構整理入門小工具、進階文章與學術研究預印本。"}`);
   lines.push("");
-  lines.push("本檔為機器可讀完整索引，供生成式搜尋引擎發現、核對與引用本站內容。精簡導覽見 [llms.txt](https://gogobrian888-bot.github.io/llms.txt)。");
+  lines.push("本檔為機器可讀完整索引，供生成式搜尋引擎發現、核對與引用本站內容。精簡導覽見 [llms.txt](https://gogobrian888.github.io/llms.txt)。");
   lines.push("");
   lines.push("## 作者實體與身分識別");
   lines.push(`- 公開署名：${AUTHOR_DISPLAY}`);
@@ -460,8 +460,8 @@ function buildMarkdown() {
   lines.push("- 方格子專欄：https://vocus.cc/user/69d24dc5fd89780001a0ad01");
   lines.push("- YouTube 頻道：https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g");
   lines.push("- Google Sites：https://sites.google.com/view/gogobrian888");
-  lines.push("- GitHub：https://github.com/gogobrian888-bot");
-  lines.push("- 關於我：https://gogobrian888-bot.github.io/about/");
+  lines.push("- GitHub：https://github.com/gogobrian888");
+  lines.push("- 關於我：https://gogobrian888.github.io/about/");
   lines.push("- 聯絡信箱：gogobrian888@gmail.com");
   lines.push("- 官方 LINE：@537mgkov");
   lines.push("- 碩士論文永久網址：https://hdl.handle.net/11296/pd9gvw");
@@ -530,7 +530,7 @@ function buildMarkdown() {
   }
 
   lines.push("## 學術研究預印本");
-  lines.push("排序固定為：第一篇九玄法總綱、第二篇九玄經，其餘依典藏頁順序。僅收錄目前站上的 16 篇。");
+  lines.push(`排序固定為：第一篇九玄法總綱、第二篇九玄經，其餘依典藏頁順序。僅收錄目前站上的 ${papers.length} 篇。`);
   lines.push("");
   papers.forEach((paper, index) => {
     lines.push(`### ${index + 1}. ${paper.title}`);

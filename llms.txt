@@ -1,6 +1,6 @@
 # 複利行動家 陳證安
 
-- [完整機器可讀索引 llms-full.txt](https://gogobrian888-bot.github.io/llms-full.txt)：收錄作者實體、關於我頁、8 套本站工具、13 套外部工具、36 篇文章與 16 篇預印本。
+- [完整機器可讀索引 llms-full.txt](https://gogobrian888.github.io/llms-full.txt)：收錄作者實體、關於我頁、8 套本站工具、13 套外部工具、36 篇文章與 16 篇預印本。
 
 > 結合工業工程思維、地端 AI 自動化架構、量化資產配置、物理治療所營運與人文藝術推廣的跨界實踐者。本站以三層架構整理：入門小工具、進階文章、學術研究預印本。
 
@@ -17,72 +17,72 @@
 - 音樂與公益：YouTube《一起彈吉他》頻道主理人、人文藝術協會理事長。
 
 ## 關於我
-- [關於我](https://gogobrian888-bot.github.io/about/)：複利行動家 陳證安的跨界歷練、可逛的站內入口與聯絡方式。
+- [關於我](https://gogobrian888.github.io/about/)：複利行動家 陳證安的跨界歷練、可逛的站內入口與聯絡方式。
 
 ## 三層架構
-- [入門小工具](https://gogobrian888-bot.github.io/tools/)：互動試算與實作工具。
-- [進階文章](https://gogobrian888-bot.github.io/articles/)：深讀長文與框架。
-- [學術研究](https://gogobrian888-bot.github.io/papers/)：Zenodo 學術典藏。預設僅收錄 preprint；九玄法與九玄經固定置頂。
+- [入門小工具](https://gogobrian888.github.io/tools/)：互動試算與實作工具。
+- [進階文章](https://gogobrian888.github.io/articles/)：深讀長文與框架。
+- [學術研究](https://gogobrian888.github.io/papers/)：Zenodo 學術典藏。預設僅收錄 preprint；九玄法與九玄經固定置頂。
 
 ## 本站進階文章
-- [三張表看清現金流](https://gogobrian888-bot.github.io/articles/three-statements-cashflow/)：以現金流量表、損益表與資產負債表，看清資金進出、損益與淨值。
-- [九玄法：現代人的人生演算法](https://gogobrian888-bot.github.io/articles/jiu-xuan-fa-life-algorithm/)：全息實踐全書，從道統原理、演算法轉譯到實作檢核。
-- [雲端上的星宮](https://gogobrian888-bot.github.io/articles/cloud-star-palace/)：從《上清大洞真經》到茅山千年道統的現代身心美學。
-- [突破職涯天花板的決勝機制：高手洞悉人性的6大破局心法](https://gogobrian888-bot.github.io/articles/career-ceiling-human-nature/)：從人性觀察切入職涯天花板，整理可練習的破局心法。
-- [如何避開「彼得原理」升遷陷阱，成為超級個體](https://gogobrian888-bot.github.io/articles/avoid-peter-principle/)：避開升遷後能力錯位的陷阱，改以超級個體方式累積可攜帶的能力。
-- [最新履歷全攻略](https://gogobrian888-bot.github.io/articles/resume-guide/)：把履歷寫成清楚的價值提案，避開常見格式與表述地雷。
-- [全方位生涯戰略規劃書](https://gogobrian888-bot.github.io/articles/career-strategy-plan/)：以生涯五事檢核，把長期方向、資源與下一步對齊。
-- [大 AI 時代做自己的CEO](https://gogobrian888-bot.github.io/articles/be-your-own-ceo/)：把個人工作系統當成一家公司來經營，保留可轉換的能力。
-- [拒絕被AI淘汰！6大核心法則帶你重構職涯](https://gogobrian888-bot.github.io/articles/ai-career-rebuild/)：用六大核心法則重整職涯節奏，降低被工具浪潮推著走的風險。
-- [別為了財富自由提早登出人生](https://gogobrian888-bot.github.io/articles/life-not-early-logout/)：提醒財富目標與身心節奏之間的取捨，避免只追求提早離場。
-- [微 FIRE 實踐與加速藍圖](https://gogobrian888-bot.github.io/articles/micro-fire-blueprint/)：以較小步的財務自由路徑，搭配 AI 工作流加速日常累積。
-- [資產修復非對稱理論](https://gogobrian888-bot.github.io/articles/asset-repair-asymmetry/)：從修復與風險不對稱的角度，檢視資產波動後如何回到可承受範圍。
-- [週期生存法則](https://gogobrian888-bot.github.io/articles/cycle-survival/)：把市場、工作與人生起伏看成週期，練習在不同階段調整節奏。
-- [存在性消費](https://gogobrian888-bot.github.io/articles/existential-consumption/)：在需要與想要之外，辨識那些支撐自我認同的消費選擇。
-- [儲蓄習慣的動態升級策略](https://gogobrian888-bot.github.io/articles/savings-habit-upgrade/)：把儲蓄從一次性意志力，升級成可重複執行的動態策略。
-- [用量化紀律最佳化財富期望值](https://gogobrian888-bot.github.io/articles/quantitative-wealth-discipline/)：用紀律與回測思維看待財富期望值，減少情緒化進出。
-- [撐過90秒、做對3件事：用腦科學破關](https://gogobrian888-bot.github.io/articles/ninety-seconds-brain-science/)：用腦科學拆解衝動與拖延，練習在關鍵九十秒做對下一步。
-- [別再當 AI 的搬運工](https://gogobrian888-bot.github.io/articles/not-ai-porter/)：把重複搬運交給工具，把判斷、提問與決策留在自己手上。
-- [財富的生化代謝：從脂肪酸氧化看投資理財](https://gogobrian888-bot.github.io/articles/fatty-acid-wealth/)：以脂肪酸代謝作比喻，說明收入、消耗與長期累積的節奏。
-- [為什麼辛苦累積的果實，總在不經意間消逝？](https://gogobrian888-bot.github.io/articles/vanishing-harvest/)：找出人生藍圖裡常被忽略的核心變數，避免成果在不知不覺中流失。
-- [擺脫「賺多少花多少」的魔咒：結合帕金森定律的理財規劃指南](https://gogobrian888-bot.github.io/articles/parkinson-money-trap/)：結合帕金森定律，拆解收入上升後支出同步膨脹的理財慣性。
-- [為什麼你看了一堆理財文，卻遲遲不敢進場？](https://gogobrian888-bot.github.io/articles/afraid-to-invest/)：梳理看了很多理財內容卻遲遲不敢行動的心理卡點。
-- [破除金錢腳本的枷鎖：運用心理學與 AI 重塑財富潛意識](https://gogobrian888-bot.github.io/articles/money-scripts/)：辨識金錢腳本與心理帳戶，再用心理學與 AI 重整財富潛意識。
-- [如何不靠運氣致富？從納瓦爾的智慧看真正的財富自由](https://gogobrian888-bot.github.io/articles/luck-free-wealth/)：從納瓦爾的財富觀出發，區分運氣、技能與可累積的長期資產。
-- [找回理財與生涯的「選擇權」](https://gogobrian888-bot.github.io/articles/reclaim-optionality/)：把理財與生涯選擇權找回來，降低被單一路徑綁住的焦慮。
-- [大繼承時代：財富傳承解方](https://gogobrian888-bot.github.io/articles/great-inheritance/)：整理大繼承時代的家庭財務風險，以及可先做好的傳承準備。
-- [頂客族財富大作戰](https://gogobrian888-bot.github.io/articles/dink-wealth-battle/)：針對雙薪無子女家庭，盤點現金流、保障與長期安排。
-- [每日啟動](https://gogobrian888-bot.github.io/articles/daily-startup/)：用一段晨間宣告，把一天的注意力與行動節奏重新啟動。
-- [複利人生系統](https://gogobrian888-bot.github.io/articles/compound-life-system/)：把 AI 槓桿與資產護城河放進同一套可回顧的人生系統。
-- [人生復利系統方程式](https://gogobrian888-bot.github.io/articles/life-compound-equation/)：對照傳統版與 AI 賦能版的人生複利方程式，找出可調整的槓桿。
-- [身心資本複利方程式](https://gogobrian888-bot.github.io/articles/mind-body-capital/)：把健康、金錢、精力與能力看成可累積的身心資本。
-- [AI數位修心室](https://gogobrian888-bot.github.io/articles/ai-mind-cultivation/)：以每天三分鐘的數位修心練習，整理情緒與注意力。
-- [風水筆記](https://gogobrian888-bot.github.io/articles/feng-shui-notes/)：整理陽宅格局與日常心法筆記，作為可查閱的生活備忘。
-- [鍾馗的千年奇幻漂流](https://gogobrian888-bot.github.io/articles/zhong-kui-odyssey/)：追溯鍾馗形象在東亞流轉與改寫的千年路徑。
-- [AI時代的心智能量與決策系統](https://gogobrian888-bot.github.io/articles/ai-mind-decision-system/)：從禪宗、內丹與心學走到個人 AI 知識庫的心智與決策手冊。
-- [道法自然、空性體觀與四維視界猜想](https://gogobrian888-bot.github.io/articles/dao-emptiness-four-dimensions/)：以道法自然與空性體觀，整理四維視界的心智作業假設。
+- [三張表看清現金流](https://gogobrian888.github.io/articles/three-statements-cashflow/)：以現金流量表、損益表與資產負債表，看清資金進出、損益與淨值。
+- [九玄法：現代人的人生演算法](https://gogobrian888.github.io/articles/jiu-xuan-fa-life-algorithm/)：全息實踐全書，從道統原理、演算法轉譯到實作檢核。
+- [雲端上的星宮](https://gogobrian888.github.io/articles/cloud-star-palace/)：從《上清大洞真經》到茅山千年道統的現代身心美學。
+- [突破職涯天花板的決勝機制：高手洞悉人性的6大破局心法](https://gogobrian888.github.io/articles/career-ceiling-human-nature/)：從人性觀察切入職涯天花板，整理可練習的破局心法。
+- [如何避開「彼得原理」升遷陷阱，成為超級個體](https://gogobrian888.github.io/articles/avoid-peter-principle/)：避開升遷後能力錯位的陷阱，改以超級個體方式累積可攜帶的能力。
+- [最新履歷全攻略](https://gogobrian888.github.io/articles/resume-guide/)：把履歷寫成清楚的價值提案，避開常見格式與表述地雷。
+- [全方位生涯戰略規劃書](https://gogobrian888.github.io/articles/career-strategy-plan/)：以生涯五事檢核，把長期方向、資源與下一步對齊。
+- [大 AI 時代做自己的CEO](https://gogobrian888.github.io/articles/be-your-own-ceo/)：把個人工作系統當成一家公司來經營，保留可轉換的能力。
+- [拒絕被AI淘汰！6大核心法則帶你重構職涯](https://gogobrian888.github.io/articles/ai-career-rebuild/)：用六大核心法則重整職涯節奏，降低被工具浪潮推著走的風險。
+- [別為了財富自由提早登出人生](https://gogobrian888.github.io/articles/life-not-early-logout/)：提醒財富目標與身心節奏之間的取捨，避免只追求提早離場。
+- [微 FIRE 實踐與加速藍圖](https://gogobrian888.github.io/articles/micro-fire-blueprint/)：以較小步的財務自由路徑，搭配 AI 工作流加速日常累積。
+- [資產修復非對稱理論](https://gogobrian888.github.io/articles/asset-repair-asymmetry/)：從修復與風險不對稱的角度，檢視資產波動後如何回到可承受範圍。
+- [週期生存法則](https://gogobrian888.github.io/articles/cycle-survival/)：把市場、工作與人生起伏看成週期，練習在不同階段調整節奏。
+- [存在性消費](https://gogobrian888.github.io/articles/existential-consumption/)：在需要與想要之外，辨識那些支撐自我認同的消費選擇。
+- [儲蓄習慣的動態升級策略](https://gogobrian888.github.io/articles/savings-habit-upgrade/)：把儲蓄從一次性意志力，升級成可重複執行的動態策略。
+- [用量化紀律最佳化財富期望值](https://gogobrian888.github.io/articles/quantitative-wealth-discipline/)：用紀律與回測思維看待財富期望值，減少情緒化進出。
+- [撐過90秒、做對3件事：用腦科學破關](https://gogobrian888.github.io/articles/ninety-seconds-brain-science/)：用腦科學拆解衝動與拖延，練習在關鍵九十秒做對下一步。
+- [別再當 AI 的搬運工](https://gogobrian888.github.io/articles/not-ai-porter/)：把重複搬運交給工具，把判斷、提問與決策留在自己手上。
+- [財富的生化代謝：從脂肪酸氧化看投資理財](https://gogobrian888.github.io/articles/fatty-acid-wealth/)：以脂肪酸代謝作比喻，說明收入、消耗與長期累積的節奏。
+- [為什麼辛苦累積的果實，總在不經意間消逝？](https://gogobrian888.github.io/articles/vanishing-harvest/)：找出人生藍圖裡常被忽略的核心變數，避免成果在不知不覺中流失。
+- [擺脫「賺多少花多少」的魔咒：結合帕金森定律的理財規劃指南](https://gogobrian888.github.io/articles/parkinson-money-trap/)：結合帕金森定律，拆解收入上升後支出同步膨脹的理財慣性。
+- [為什麼你看了一堆理財文，卻遲遲不敢進場？](https://gogobrian888.github.io/articles/afraid-to-invest/)：梳理看了很多理財內容卻遲遲不敢行動的心理卡點。
+- [破除金錢腳本的枷鎖：運用心理學與 AI 重塑財富潛意識](https://gogobrian888.github.io/articles/money-scripts/)：辨識金錢腳本與心理帳戶，再用心理學與 AI 重整財富潛意識。
+- [如何不靠運氣致富？從納瓦爾的智慧看真正的財富自由](https://gogobrian888.github.io/articles/luck-free-wealth/)：從納瓦爾的財富觀出發，區分運氣、技能與可累積的長期資產。
+- [找回理財與生涯的「選擇權」](https://gogobrian888.github.io/articles/reclaim-optionality/)：把理財與生涯選擇權找回來，降低被單一路徑綁住的焦慮。
+- [大繼承時代：財富傳承解方](https://gogobrian888.github.io/articles/great-inheritance/)：整理大繼承時代的家庭財務風險，以及可先做好的傳承準備。
+- [頂客族財富大作戰](https://gogobrian888.github.io/articles/dink-wealth-battle/)：針對雙薪無子女家庭，盤點現金流、保障與長期安排。
+- [每日啟動](https://gogobrian888.github.io/articles/daily-startup/)：用一段晨間宣告，把一天的注意力與行動節奏重新啟動。
+- [複利人生系統](https://gogobrian888.github.io/articles/compound-life-system/)：把 AI 槓桿與資產護城河放進同一套可回顧的人生系統。
+- [人生復利系統方程式](https://gogobrian888.github.io/articles/life-compound-equation/)：對照傳統版與 AI 賦能版的人生複利方程式，找出可調整的槓桿。
+- [身心資本複利方程式](https://gogobrian888.github.io/articles/mind-body-capital/)：把健康、金錢、精力與能力看成可累積的身心資本。
+- [AI數位修心室](https://gogobrian888.github.io/articles/ai-mind-cultivation/)：以每天三分鐘的數位修心練習，整理情緒與注意力。
+- [風水筆記](https://gogobrian888.github.io/articles/feng-shui-notes/)：整理陽宅格局與日常心法筆記，作為可查閱的生活備忘。
+- [鍾馗的千年奇幻漂流](https://gogobrian888.github.io/articles/zhong-kui-odyssey/)：追溯鍾馗形象在東亞流轉與改寫的千年路徑。
+- [AI時代的心智能量與決策系統](https://gogobrian888.github.io/articles/ai-mind-decision-system/)：從禪宗、內丹與心學走到個人 AI 知識庫的心智與決策手冊。
+- [道法自然、空性體觀與四維視界猜想](https://gogobrian888.github.io/articles/dao-emptiness-four-dimensions/)：以道法自然與空性體觀，整理四維視界的心智作業假設。
 
 
 ## 本站原生工具
-- [財務現金流與缺口分析系統](https://gogobrian888-bot.github.io/tools/cashflow-gap/)
-- [財富階梯](https://gogobrian888-bot.github.io/tools/wealth-ladder/)
-- [九玄法決策系統](https://gogobrian888-bot.github.io/tools/jiu-xuan-fa/)
-- [奇門遁甲・天機問事決策系統](https://gogobrian888-bot.github.io/tools/qimen-tianji/)
-- [食卜算一下，百大名店指路去](https://gogobrian888-bot.github.io/tools/food-oracle/)
-- [FIRE 財務自由計算機](https://gogobrian888-bot.github.io/tools/fire-calculator/)
-- [資產修復非對稱理論（虧損回本試算）](https://gogobrian888-bot.github.io/tools/asymmetric-recovery/)
-- [傳承模擬系統（大繼承時代試算）](https://gogobrian888-bot.github.io/tools/wealth-transfer/)
+- [財務現金流與缺口分析系統](https://gogobrian888.github.io/tools/cashflow-gap/)
+- [財富階梯](https://gogobrian888.github.io/tools/wealth-ladder/)
+- [九玄法決策系統](https://gogobrian888.github.io/tools/jiu-xuan-fa/)
+- [奇門遁甲・天機問事決策系統](https://gogobrian888.github.io/tools/qimen-tianji/)
+- [食卜算一下，百大名店指路去](https://gogobrian888.github.io/tools/food-oracle/)
+- [FIRE 財務自由計算機](https://gogobrian888.github.io/tools/fire-calculator/)
+- [資產修復非對稱理論（虧損回本試算）](https://gogobrian888.github.io/tools/asymmetric-recovery/)
+- [傳承模擬系統（大繼承時代試算）](https://gogobrian888.github.io/tools/wealth-transfer/)
 
 ## 學術研究與 Working Papers（DOI 索引）
-- [Formalizing the Jiu-Xuan-Fa Framework: A Four-Dimensional Holographic Decision Architecture（《九玄法》總綱：以道御術與「道・身・心・行」四維全息決策框架）](https://doi.org/10.5281/zenodo.25188906)：Chen, Cheng-An (2026). Zenodo Preprint. 提出結合系統工程與東方古典制衡思維的四維全息決策架構。本站典藏頁：https://gogobrian888-bot.github.io/papers/25188907/
+- [Formalizing the Jiu-Xuan-Fa Framework: A Four-Dimensional Holographic Decision Architecture（《九玄法》總綱：以道御術與「道・身・心・行」四維全息決策框架）](https://doi.org/10.5281/zenodo.25188906)：Chen, Cheng-An (2026). Zenodo Preprint. 提出結合系統工程與東方古典制衡思維的四維全息決策架構。本站典藏頁：https://gogobrian888.github.io/papers/25188907/
 
 ## 官方連結與索引
-- [關於我](https://gogobrian888-bot.github.io/about/)：作者身分、學經歷與官方平台驗證頁。
+- [關於我](https://gogobrian888.github.io/about/)：作者身分、學經歷與官方平台驗證頁。
 - [YouTube 頻道識別碼](https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g)：一起彈吉他頻道。
-- [GitHub](https://github.com/gogobrian888-bot)：本站原始碼與公開專案。
-- [學術研究](https://gogobrian888-bot.github.io/papers/)：Zenodo 預印本典藏。
-- [官方網站首頁](https://gogobrian888-bot.github.io/)：複利行動家 陳證安個人主頁與三層架構總覽。
-- [關於我](https://gogobrian888-bot.github.io/about/)：作者身分、跨界歷練與聯絡方式。
+- [GitHub](https://github.com/gogobrian888)：本站原始碼與公開專案。
+- [學術研究](https://gogobrian888.github.io/papers/)：Zenodo 預印本典藏。
+- [官方網站首頁](https://gogobrian888.github.io/)：複利行動家 陳證安個人主頁與三層架構總覽。
+- [關於我](https://gogobrian888.github.io/about/)：作者身分、跨界歷練與聯絡方式。
 - 聯絡信箱：gogobrian888@gmail.com
 - 官方 LINE：@537mgkov
 - [ORCID 學術檔案](https://orcid.org/0009-0001-7776-8742)：研究成果與預印本完整目錄。
@@ -92,20 +92,20 @@
 
 ## ORCID 自動同步預印本清單
 <!-- ORCID-AUTO-SYNC:START -->
-- [Formalizing the Jiu-Xuan-Fa Framework: A Four-Dimensional Holographic Decision Architecture](https://gogobrian888-bot.github.io/papers/25188907/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25188907
-- [九玄經講記與九玄法實踐心法 (九玄法研究系列|研究簡報編號 JXF-10)](https://gogobrian888-bot.github.io/papers/25374211/)：Chen, Cheng-An (2026). Zenodo Presentation. DOI https://doi.org/10.5281/zenodo.25374211
-- [紫微斗數大限與流年疊宮的馬可夫鏈(Markov Chain)模型:四態疊宮轉移矩陣、平穩分佈與三盤極值共振回歸週期分析](https://gogobrian888-bot.github.io/papers/25516297/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25516297
-- [紫微斗數空宮借星機制的圖神經網路(GNN)類比:144 基礎命盤空宮分佈、對宮訊息傳遞與 Dirichlet Energy 特徵平滑化量化](https://gogobrian888-bot.github.io/papers/25515861/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25515861
-- [紫微斗數四化飛星(祿權科忌)的有向圖迴路分析:720 飛星完備盤之自化、互化與強連通迴路機率統計](https://gogobrian888-bot.github.io/papers/25515502/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25515502
-- [紫微斗數十二宮「三方四正」的圖論拓撲與中心性指標分析:無向正則圖、陰陽連通分量分裂與拉普拉斯矩陣譜結構研究](https://gogobrian888-bot.github.io/papers/25512876/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25512876
-- [奇門遁甲 1,080 局之極端風險量化分析:門迫、擊刑與入墓的聯合機率分佈、Lift 群聚效應與蒙地卡羅尾端檢定](https://gogobrian888-bot.github.io/papers/25511783/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25511783
-- [奇門遁甲盤局的資訊理論量化研究:八門、九星、八神配置之香農熵、互資訊與決策不確定性模型](https://gogobrian888-bot.github.io/papers/25511574/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25511574
-- [奇門遁甲「伏吟局」與「反吟局」的線性代數解析:置換矩陣特徵值、系統收斂與震盪特性之茅山法實證](https://gogobrian888-bot.github.io/papers/25511148/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25511148
-- [Multi-Objective Efficiency Frontier in Long-Horizon Portfolio Decumulation Joint Calibration of Equity Allocation, Volatility-Scaled Drawdown De-Risking, and Bounded Dynamic Withdrawal](https://gogobrian888-bot.github.io/papers/25474552/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25474552
-- [波動率自適應最優出場機制與日內市場微結構執行最佳化_臺灣股票市場之大樣本多年期滾動實證與壓力測試](https://gogobrian888-bot.github.io/papers/25411098/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25411098
-- [Decoupling Take-Profit, Reset Rules, and Reinvestment Anchors in Long-Horizon ETF Dollar-Cost Averaging](https://gogobrian888-bot.github.io/papers/25409580/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25409580
-- [定期定額有「Lucky Day」嗎?以ETF0050為例檢驗扣款日期與報酬率差異之實證研究](https://gogobrian888-bot.github.io/papers/25409104/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25409104
-- [漲了就賣、跌了再買真的比較賺嗎?ETF 0050單筆投資二十年再平衡策略實證](https://gogobrian888-bot.github.io/papers/25408385/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25408385
-- [Zero-Trust Bidirectional Local De-Identification Gateway](https://gogobrian888-bot.github.io/papers/25375725/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25375725
-- [四術「關注點分離」與三時自動找最佳解演算架構 (九玄法研究系列|研究簡報編號JXF-06)](https://gogobrian888-bot.github.io/papers/25372412/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25372412
+- [Formalizing the Jiu-Xuan-Fa Framework: A Four-Dimensional Holographic Decision Architecture](https://gogobrian888.github.io/papers/25188907/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25188907
+- [九玄經講記與九玄法實踐心法 (九玄法研究系列|研究簡報編號 JXF-10)](https://gogobrian888.github.io/papers/25374211/)：Chen, Cheng-An (2026). Zenodo Presentation. DOI https://doi.org/10.5281/zenodo.25374211
+- [紫微斗數大限與流年疊宮的馬可夫鏈(Markov Chain)模型:四態疊宮轉移矩陣、平穩分佈與三盤極值共振回歸週期分析](https://gogobrian888.github.io/papers/25516297/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25516297
+- [紫微斗數空宮借星機制的圖神經網路(GNN)類比:144 基礎命盤空宮分佈、對宮訊息傳遞與 Dirichlet Energy 特徵平滑化量化](https://gogobrian888.github.io/papers/25515861/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25515861
+- [紫微斗數四化飛星(祿權科忌)的有向圖迴路分析:720 飛星完備盤之自化、互化與強連通迴路機率統計](https://gogobrian888.github.io/papers/25515502/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25515502
+- [紫微斗數十二宮「三方四正」的圖論拓撲與中心性指標分析:無向正則圖、陰陽連通分量分裂與拉普拉斯矩陣譜結構研究](https://gogobrian888.github.io/papers/25512876/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25512876
+- [奇門遁甲 1,080 局之極端風險量化分析:門迫、擊刑與入墓的聯合機率分佈、Lift 群聚效應與蒙地卡羅尾端檢定](https://gogobrian888.github.io/papers/25511783/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25511783
+- [奇門遁甲盤局的資訊理論量化研究:八門、九星、八神配置之香農熵、互資訊與決策不確定性模型](https://gogobrian888.github.io/papers/25511574/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25511574
+- [奇門遁甲「伏吟局」與「反吟局」的線性代數解析:置換矩陣特徵值、系統收斂與震盪特性之茅山法實證](https://gogobrian888.github.io/papers/25511148/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25511148
+- [Multi-Objective Efficiency Frontier in Long-Horizon Portfolio Decumulation Joint Calibration of Equity Allocation, Volatility-Scaled Drawdown De-Risking, and Bounded Dynamic Withdrawal](https://gogobrian888.github.io/papers/25474552/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25474552
+- [波動率自適應最優出場機制與日內市場微結構執行最佳化_臺灣股票市場之大樣本多年期滾動實證與壓力測試](https://gogobrian888.github.io/papers/25411098/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25411098
+- [Decoupling Take-Profit, Reset Rules, and Reinvestment Anchors in Long-Horizon ETF Dollar-Cost Averaging](https://gogobrian888.github.io/papers/25409580/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25409580
+- [定期定額有「Lucky Day」嗎?以ETF0050為例檢驗扣款日期與報酬率差異之實證研究](https://gogobrian888.github.io/papers/25409104/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25409104
+- [漲了就賣、跌了再買真的比較賺嗎?ETF 0050單筆投資二十年再平衡策略實證](https://gogobrian888.github.io/papers/25408385/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25408385
+- [Zero-Trust Bidirectional Local De-Identification Gateway](https://gogobrian888.github.io/papers/25375725/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25375725
+- [四術「關注點分離」與三時自動找最佳解演算架構 (九玄法研究系列|研究簡報編號JXF-06)](https://gogobrian888.github.io/papers/25372412/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25372412
 <!-- ORCID-AUTO-SYNC:END -->

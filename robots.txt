@@ -1,30 +1,37 @@
 User-agent: *
 Allow: /
+Disallow: /private/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /private/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /private/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /private/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /private/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /private/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /private/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /private/
 
 User-agent: meta-externalagent
 Allow: /
-
-Sitemap: https://gogobrian888-bot.github.io/sitemap.xml
-
 Disallow: /private/
+
+Sitemap: https://gogobrian888.github.io/sitemap.xml

@@ -17,7 +17,7 @@ NATIVE = [
         "dest": ROOT / "tools/qimen-tianji/index.html",
         "title": "奇門遁甲・天機問事決策系統｜入門小工具",
         "description": "時家轉盤拆補排盤、用神斷局與日常問事的互動決策工具。",
-        "canonical": "https://gogobrian888-bot.github.io/tools/qimen-tianji/",
+        "canonical": "https://gogobrian888.github.io/tools/qimen-tianji/",
         "finance": False,
     },
     {
@@ -25,7 +25,7 @@ NATIVE = [
         "dest": ROOT / "tools/food-oracle/index.html",
         "title": "食卜算一下，百大名店指路去｜入門小工具",
         "description": "選擇困難時，以食卜抽籤從百大名店找出下一步去處。",
-        "canonical": "https://gogobrian888-bot.github.io/tools/food-oracle/",
+        "canonical": "https://gogobrian888.github.io/tools/food-oracle/",
         "finance": False,
     },
 ]
@@ -102,7 +102,7 @@ def inject(raw: str, page: dict) -> str:
     "author": {{"@type": "Person", "name": "陳證安", "alternateName": "複利行動家 陳證安"}},
     "url": "{page['canonical']}",
     "inLanguage": "zh-Hant",
-    "isPartOf": {{"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888-bot.github.io/"}}
+    "isPartOf": {{"@type": "WebSite", "name": "複利行動家 陳證安", "url": "https://gogobrian888.github.io/"}}
   }}
   </script>
 """

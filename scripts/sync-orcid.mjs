@@ -21,12 +21,12 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const ORCID = "0009-0001-7776-8742";
-const SITE = "https://gogobrian888-bot.github.io";
+const SITE = "https://gogobrian888.github.io";
 const AUTHOR_DISPLAY = "複利行動家 陳證安";
 const AUTHOR_SCHOLAR = "Chen, Cheng-An";
 const FLAGSHIP_CONCEPT_DOI = "10.5281/zenodo.25188906";
 const FLAGSHIP_VERSION_DOI = "10.5281/zenodo.25188907";
-const USER_AGENT = "gogobrian888-orcid-sync/1.0 (https://gogobrian888-bot.github.io/)";
+const USER_AGENT = "gogobrian888-orcid-sync/1.0 (https://gogobrian888.github.io/)";
 
 const CATEGORIES = [
   "投資理財與資產配置",
@@ -400,7 +400,7 @@ function renderPapersIndex(papers) {
         "@type": "Person",
         "@id": `${SITE}/#person`,
         name: "陳證安",
-        alternateName: ["複利行動家 陳證安", "Brian Chen", "Chen, Cheng-An", "Chen, C.-A."],
+        alternateName: ["複利行動家 陳證安", "複利行動家 Brian", "Cheng-An Chen", "Brian Chen", "Chen, Cheng-An", "Chen, C.-A."],
         url: `${SITE}/`,
         identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: ORCID },
         sameAs: [
@@ -408,7 +408,7 @@ function renderPapersIndex(papers) {
           "https://vocus.cc/user/69d24dc5fd89780001a0ad01",
           "https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g",
           "https://sites.google.com/view/gogobrian888",
-          "https://github.com/gogobrian888-bot",
+          "https://github.com/gogobrian888",
         ],
       },
       {
@@ -664,7 +664,7 @@ function updateHomepageJsonLd(papers) {
         "@type": "Person",
         "@id": `${SITE}/#person`,
         name: "陳證安",
-        alternateName: ["複利行動家 陳證安", "Brian Chen", "Chen, Cheng-An", "Chen, C.-A."],
+        alternateName: ["複利行動家 陳證安", "複利行動家 Brian", "Cheng-An Chen", "Brian Chen", "Chen, Cheng-An", "Chen, C.-A."],
         jobTitle: "複利行動家 / 跨界系統架構師",
         url: `${SITE}/`,
         email: "mailto:gogobrian888@gmail.com",
@@ -678,7 +678,7 @@ function updateHomepageJsonLd(papers) {
           "https://vocus.cc/user/69d24dc5fd89780001a0ad01",
           "https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g",
           "https://sites.google.com/view/gogobrian888",
-          "https://github.com/gogobrian888-bot",
+          "https://github.com/gogobrian888",
           flagship ? `https://doi.org/${flagship.conceptDoi || flagship.doi}` : null,
         ].filter(Boolean),
         subjectOf: papers.map((paper) => ({

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>梅花易數「體用生克」之賽局論收益矩陣、384 卦全窮舉與結構性偏移分析｜學術研究典藏</title>
+  <meta name="description" content="English Abstract Adopting a dual-layer epistemic architecture separating classical divinatory rules from falsifiable mathematical modeling, this worki" />
+  <link rel="canonical" href="https://gogobrian888.github.io/papers/25564705/" />
+  <meta property="og:title" content="梅花易數「體用生克」之賽局論收益矩陣、384 卦全窮舉與結構性偏移分析｜學術研究典藏" />
+  <meta property="og:description" content="English Abstract Adopting a dual-layer epistemic architecture separating classical divinatory rules from falsifiable mathematical modeling, this worki" />
+  <meta property="og:url" content="https://gogobrian888.github.io/papers/25564705/" />
+  <meta property="og:locale" content="zh_TW" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  
+  <meta name="citation_title" content="梅花易數「體用生克」之賽局論收益矩陣、384 卦全窮舉與結構性偏移分析" />
+  <meta name="citation_author" content="Chen, Cheng-An" />
+  <meta name="citation_publication_date" content="2026/12/23" />
+  <meta name="citation_online_date" content="2026/12/23" />
+  <meta name="citation_doi" content="10.5281/zenodo.25564705" />
+  <meta name="citation_abstract_html_url" content="https://gogobrian888.github.io/papers/25564705/" />
+  <meta name="citation_technical_report_institution" content="Zenodo" />
+  <meta property="og:type" content="article" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"梅花易數「體用生克」之賽局論收益矩陣、384 卦全窮舉與結構性偏移分析","name":"梅花易數「體用生克」之賽局論收益矩陣、384 卦全窮舉與結構性偏移分析","author":{"@type":"Person","name":"陳證安","alternateName":"Chen, Cheng-An","identifier":"0009-0001-7776-8742","url":"https://gogobrian888.github.io/"},"datePublished":"2026-12-23","publisher":{"@type":"Organization","name":"Zenodo"},"identifier":"https://doi.org/10.5281/zenodo.25564705","sameAs":["https://doi.org/10.5281/zenodo.25564705","https://doi.org/10.5281/zenodo.25564704"],"url":"https://gogobrian888.github.io/papers/25564705/","description":"English Abstract Adopting a dual-layer epistemic architecture separating classical divinatory rules from falsifiable mathematical modeling, this working paper formalizes the core Ti-Yong (Subject vs. Environment) Five-Element evaluation system of Meihua Yishu (Plum Blossom Yi Numerology) as a 5 x 5 asymmetric circulant payoff matrix (+2.0 Yong generates Ti, +1.0 harmony, +0.5 Ti controls Yong, -1.0 Ti drains to Yong, -2.0 Yong controls Ti). Analytical circulant game theory and exact zero-dependency enumeration over all 384 configurations (64 hexagrams x 6 single changing lines) across Original (0.3), Nuclear (0.2), and Transformed (0.5) stages yield three key results. First, the 5 x 5 game admits a unique uniform mixed-strategy Nash equilibrium p* = (0.2, 0.2, 0.2, 0.2, 0.2) with positive game value V = +0.1000, while the 384-configuration enumeration yields a positive mean net payoff of +0.0734 (SD = 0.8867), with 55.21% auspicious (212), 1.04% neutral (4), and 43.75% adverse (168) outcomes. Second, red-team decomposition uncovers two counterintuitive structural mechanisms: (a) pure Original and pure Transformed stages both average +0.1016 (above V = +0.1000), proving that the downward pull to +0.0734 stems specifically from bit-overlap correlation in the Nuclear (Hu) stage, whose standalone mean is negative (-0.0391); and (b) uneven trigram-to-element multiplicity (2 Metal, 2 Wood, 2 Earth, 1 Water, 1 Fire) induces stark heterogeneity across Ti elements, ranging from +0.4875 for Metal (70.83% auspicious) and +0.2437 for Fire (66.67%) down to -0.1500 for Water and -0.1969 for Earth (60.42% adverse). Third, a 9-scheme payoff and 8-scheme weight sensitivity grid maps the exact boundary conditions of this positive drift. Keywords: Meihua Yishu, Ti-Yong Interaction, Game Theory, Nash Equilibrium, 384-Hexagram Enumeration, Circulant Payoff Matrix","inLanguage":"zh-Hant"}</script>
+</head>
+<body>
+  
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <strong>複利行動家 陳證安</strong>
+      </a>
+      <nav class="site-nav" id="site-nav">
+        <a href="/">首頁</a>
+        <a href="/tools/">入門小工具</a>
+        <a href="/articles/">進階文章</a>
+        <a href="/papers/" aria-current="page">學術研究</a>
+        <a href="/about/">關於我</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <nav class="breadcrumb">
+      <a href="/">首頁</a><span>／</span>
+      <a href="/papers/">學術研究</a><span>／</span>
+      <span>25564705</span>
+    </nav>
+    <article class="paper-hero">
+      <div class="badges">
+        
+        
+        <span class="badge teal">經典文化與身心</span>
+        <span class="badge">2026-12-23</span>
+        <span class="badge gold">Preprint</span>
+      </div>
+      <h1>梅花易數「體用生克」之賽局論收益矩陣、384 卦全窮舉與結構性偏移分析</h1>
+      <p class="lead">複利行動家 陳證安 ・ Chen, Cheng-An ・ ORCID 0009-0001-7776-8742</p>
+      <div class="actions">
+        <a class="btn primary" href="https://doi.org/10.5281/zenodo.25564705" target="_blank" rel="noopener">開啟 Zenodo DOI</a>
+        <a class="btn" href="https://doi.org/10.5281/zenodo.25564704" target="_blank" rel="noopener">概念 DOI</a>
+        <button class="btn gold" type="button" data-copy="#apa-citation">複製 APA</button>
+        <button class="btn" type="button" data-copy="#bib-citation">複製 BibTeX</button>
+        <a class="btn" href="/papers/">返回典藏目錄</a>
+      </div>
+    </article>
+
+    <section class="meta-card">
+      <h2>摘要與書目資料</h2>
+      <dl class="meta-grid">
+        <dt>作者</dt><dd>複利行動家 陳證安（Chen, Cheng-An）</dd>
+        <dt>ORCID</dt><dd><a href="https://orcid.org/0009-0001-7776-8742">0009-0001-7776-8742</a></dd>
+        <dt>發布日期</dt><dd>2026-12-23</dd>
+        <dt>版本 DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25564705">10.5281/zenodo.25564705</a></dd>
+        <dt>概念 DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25564704">10.5281/zenodo.25564704</a></dd>
+        <dt>主題</dt><dd>經典文化與身心</dd>
+        <dt>類型</dt><dd>Zenodo Preprint</dd>
+      </dl>
+      <div class="prose" style="margin-top:18px">
+        <p>English Abstract Adopting a dual-layer epistemic architecture separating classical divinatory rules from falsifiable mathematical modeling, this working paper formalizes the core Ti-Yong (Subject vs. Environment) Five-Element evaluation system of Meihua Yishu (Plum Blossom Yi Numerology) as a 5 x 5 asymmetric circulant payoff matrix (+2.0 Yong generates Ti, +1.0 harmony, +0.5 Ti controls Yong, -1.0 Ti drains to Yong, -2.0 Yong controls Ti). Analytical circulant game theory and exact zero-dependency enumeration over all 384 configurations (64 hexagrams x 6 single changing lines) across Original (0.3), Nuclear (0.2), and Transformed (0.5) stages yield three key results. First, the 5 x 5 game admits a unique uniform mixed-strategy Nash equilibrium p* = (0.2, 0.2, 0.2, 0.2, 0.2) with positive game value V = +0.1000, while the 384-configuration enumeration yields a positive mean net payoff of +0.0734 (SD = 0.8867), with 55.21% auspicious (212), 1.04% neutral (4), and 43.75% adverse (168) outcomes. Second, red-team decomposition uncovers two counterintuitive structural mechanisms: (a) pure Original and pure Transformed stages both average +0.1016 (above V = +0.1000), proving that the downward pull to +0.0734 stems specifically from bit-overlap correlation in the Nuclear (Hu) stage, whose standalone mean is negative (-0.0391); and (b) uneven trigram-to-element multiplicity (2 Metal, 2 Wood, 2 Earth, 1 Water, 1 Fire) induces stark heterogeneity across Ti elements, ranging from +0.4875 for Metal (70.83% auspicious) and +0.2437 for Fire (66.67%) down to -0.1500 for Water and -0.1969 for Earth (60.42% adverse). Third, a 9-scheme payoff and 8-scheme weight sensitivity grid maps the exact boundary conditions of this positive drift. Keywords: Meihua Yishu, Ti-Yong Interaction, Game Theory, Nash Equilibrium, 384-Hexagram Enumeration, Circulant Payoff Matrix</p>
+      </div>
+    </section>
+
+    <section class="meta-card">
+      <h2>引用格式</h2>
+      <p class="tag">APA</p>
+      <pre id="apa-citation" class="prose">Chen, Cheng-An (2026). 梅花易數「體用生克」之賽局論收益矩陣、384 卦全窮舉與結構性偏移分析. Zenodo. https://doi.org/10.5281/zenodo.25564705</pre>
+      <p class="tag">BibTeX</p>
+      <pre id="bib-citation" class="prose">@article{chen2026zenodo25564705,
+  title={梅花易數「體用生克」之賽局論收益矩陣、384 卦全窮舉與結構性偏移分析},
+  author={Chen, Cheng-An},
+  year={2026},
+  publisher={Zenodo},
+  doi={10.5281/zenodo.25564705},
+  url={https://doi.org/10.5281/zenodo.25564705}
+}</pre>
+    </section>
+    <p class="disclaimer">本頁為預印本典藏與引用輔助，內容以 Zenodo 正式紀錄為準。若主題涉及財務或決策，僅供研究與教育參考，不構成投資、保險或稅務建議。</p>
+  </main>
+  
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ｜ <a href="/about/">關於我</a> ｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></div>
+      <div>學術預印本每日自 ORCID 同步，僅收錄 preprint 並保留正式 DOI。</div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+</body>
+</html>

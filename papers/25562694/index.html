@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>易經動爻變卦在 Q₆ 超立方體的隨機漫步、混合時間與大衍非對稱性分析｜學術研究典藏</title>
+  <meta name="description" content="【研究架構】 本研究採「典籍符號抽象層 &amp;times; 可證偽數學計算層」雙層架構,將《周易》與歷代占筮體系之動爻變卦規則建構為六維超立方體 Q₆ 上的 64&amp;times;64 離散時間馬可夫鏈,透過 Walsh-Hadamard 譜分解與乘積馬可夫鏈解析,系統比較單爻變(梅花易數)、單爻變、雙爻變" />
+  <link rel="canonical" href="https://gogobrian888.github.io/papers/25562694/" />
+  <meta property="og:title" content="易經動爻變卦在 Q₆ 超立方體的隨機漫步、混合時間與大衍非對稱性分析｜學術研究典藏" />
+  <meta property="og:description" content="【研究架構】 本研究採「典籍符號抽象層 &amp;times; 可證偽數學計算層」雙層架構,將《周易》與歷代占筮體系之動爻變卦規則建構為六維超立方體 Q₆ 上的 64&amp;times;64 離散時間馬可夫鏈,透過 Walsh-Hadamard 譜分解與乘積馬可夫鏈解析,系統比較單爻變(梅花易數)、單爻變、雙爻變" />
+  <meta property="og:url" content="https://gogobrian888.github.io/papers/25562694/" />
+  <meta property="og:locale" content="zh_TW" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  
+  <meta name="citation_title" content="易經動爻變卦在 Q₆ 超立方體的隨機漫步、混合時間與大衍非對稱性分析" />
+  <meta name="citation_author" content="Chen, Cheng-An" />
+  <meta name="citation_publication_date" content="2026/12/23" />
+  <meta name="citation_online_date" content="2026/12/23" />
+  <meta name="citation_doi" content="10.5281/zenodo.25562694" />
+  <meta name="citation_abstract_html_url" content="https://gogobrian888.github.io/papers/25562694/" />
+  <meta name="citation_technical_report_institution" content="Zenodo" />
+  <meta property="og:type" content="article" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"易經動爻變卦在 Q₆ 超立方體的隨機漫步、混合時間與大衍非對稱性分析","name":"易經動爻變卦在 Q₆ 超立方體的隨機漫步、混合時間與大衍非對稱性分析","author":{"@type":"Person","name":"陳證安","alternateName":"Chen, Cheng-An","identifier":"0009-0001-7776-8742","url":"https://gogobrian888.github.io/"},"datePublished":"2026-12-23","publisher":{"@type":"Organization","name":"Zenodo"},"identifier":"https://doi.org/10.5281/zenodo.25562694","sameAs":["https://doi.org/10.5281/zenodo.25562694","https://doi.org/10.5281/zenodo.25562693"],"url":"https://gogobrian888.github.io/papers/25562694/","description":"【研究架構】 本研究採「典籍符號抽象層 &times; 可證偽數學計算層」雙層架構,將《周易》與歷代占筮體系之動爻變卦規則建構為六維超立方體 Q₆ 上的 64&times;64 離散時間馬可夫鏈,透過 Walsh-Hadamard 譜分解與乘積馬可夫鏈解析,系統比較單爻變(梅花易數)、單爻變、雙爻變、三枚銅錢法及大衍筮法五大機制之譜間隙、混合時間與平穩分佈。 【實證與模擬實驗】 零依賴 Python 精確計算證實:(一)純單爻變因 Q₆ 二分圖奇偶振盪、雙爻變因不可約偶數奇偶隔絕,兩者譜間隙皆為 0.0000 ,無法收斂至均勻分佈; 惰性 單爻變( p stay = 0.5 )譜間隙為 0.1667 ,需 17 步達成總變差距離 TVD &le; 0.05 。(二)三枚銅錢法(對稱每爻變率 p = 0.25 )之譜間隙躍升至 0.5000 ,僅 5 步即收斂至均勻分佈( t = 5 時 TVD = 0.0297 )。(三)紅隊關鍵發現揭露:大衍筮法與銅錢法雖具完全相同的動爻數分佈 Binomial(6, 0.25) 與相同譜間隙 0.5000 ,但大衍筮法屬非對稱轉移(陽變陰 3/8 vs. 陰變陽 1/8 ),其平穩分佈嚴重偏向陰爻,坤卦平穩機率( 17.7979% )高達乾卦( 0.0244% )的 729 倍,香農熵由 6.0000 位元降至 4.8677 位元( KL 散度 1.1323 位元)。(四)對稱變率 p &isin; [0.05, 0.50] 網格掃描證實, p = 0.25 恰位於「靜卦記憶保留( 17.80% )」與「快速遍歷( 5 步混合)」之帕累托折衷區。 【核心結論】 三枚銅錢法與大衍筮法在馬可夫動力學上呈現「同譜間隙、異平穩分佈」之深刻分歧,本文澄清過往文獻將兩者視為等價隨機核之盲點,並嚴守非宿命論之認識論邊界。 關鍵詞: 易經動爻變卦、六維超立方體 Q₆ 、馬可夫隨機漫步、譜間隙、混合時間、大衍筮法非對稱性","inLanguage":"zh-Hant"}</script>
+</head>
+<body>
+  
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <strong>複利行動家 陳證安</strong>
+      </a>
+      <nav class="site-nav" id="site-nav">
+        <a href="/">首頁</a>
+        <a href="/tools/">入門小工具</a>
+        <a href="/articles/">進階文章</a>
+        <a href="/papers/" aria-current="page">學術研究</a>
+        <a href="/about/">關於我</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <nav class="breadcrumb">
+      <a href="/">首頁</a><span>／</span>
+      <a href="/papers/">學術研究</a><span>／</span>
+      <span>25562694</span>
+    </nav>
+    <article class="paper-hero">
+      <div class="badges">
+        
+        
+        <span class="badge teal">經典文化與身心</span>
+        <span class="badge">2026-12-23</span>
+        <span class="badge gold">Preprint</span>
+      </div>
+      <h1>易經動爻變卦在 Q₆ 超立方體的隨機漫步、混合時間與大衍非對稱性分析</h1>
+      <p class="lead">複利行動家 陳證安 ・ Chen, Cheng-An ・ ORCID 0009-0001-7776-8742</p>
+      <div class="actions">
+        <a class="btn primary" href="https://doi.org/10.5281/zenodo.25562694" target="_blank" rel="noopener">開啟 Zenodo DOI</a>
+        <a class="btn" href="https://doi.org/10.5281/zenodo.25562693" target="_blank" rel="noopener">概念 DOI</a>
+        <button class="btn gold" type="button" data-copy="#apa-citation">複製 APA</button>
+        <button class="btn" type="button" data-copy="#bib-citation">複製 BibTeX</button>
+        <a class="btn" href="/papers/">返回典藏目錄</a>
+      </div>
+    </article>
+
+    <section class="meta-card">
+      <h2>摘要與書目資料</h2>
+      <dl class="meta-grid">
+        <dt>作者</dt><dd>複利行動家 陳證安（Chen, Cheng-An）</dd>
+        <dt>ORCID</dt><dd><a href="https://orcid.org/0009-0001-7776-8742">0009-0001-7776-8742</a></dd>
+        <dt>發布日期</dt><dd>2026-12-23</dd>
+        <dt>版本 DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25562694">10.5281/zenodo.25562694</a></dd>
+        <dt>概念 DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25562693">10.5281/zenodo.25562693</a></dd>
+        <dt>主題</dt><dd>經典文化與身心</dd>
+        <dt>類型</dt><dd>Zenodo Preprint</dd>
+      </dl>
+      <div class="prose" style="margin-top:18px">
+        <p>【研究架構】 本研究採「典籍符號抽象層 &amp;times; 可證偽數學計算層」雙層架構,將《周易》與歷代占筮體系之動爻變卦規則建構為六維超立方體 Q₆ 上的 64&amp;times;64 離散時間馬可夫鏈,透過 Walsh-Hadamard 譜分解與乘積馬可夫鏈解析,系統比較單爻變(梅花易數)、單爻變、雙爻變、三枚銅錢法及大衍筮法五大機制之譜間隙、混合時間與平穩分佈。 【實證與模擬實驗】 零依賴 Python 精確計算證實:(一)純單爻變因 Q₆ 二分圖奇偶振盪、雙爻變因不可約偶數奇偶隔絕,兩者譜間隙皆為 0.0000 ,無法收斂至均勻分佈; 惰性 單爻變( p stay = 0.5 )譜間隙為 0.1667 ,需 17 步達成總變差距離 TVD &amp;le; 0.05 。(二)三枚銅錢法(對稱每爻變率 p = 0.25 )之譜間隙躍升至 0.5000 ,僅 5 步即收斂至均勻分佈( t = 5 時 TVD = 0.0297 )。(三)紅隊關鍵發現揭露:大衍筮法與銅錢法雖具完全相同的動爻數分佈 Binomial(6, 0.25) 與相同譜間隙 0.5000 ,但大衍筮法屬非對稱轉移(陽變陰 3/8 vs. 陰變陽 1/8 ),其平穩分佈嚴重偏向陰爻,坤卦平穩機率( 17.7979% )高達乾卦( 0.0244% )的 729 倍,香農熵由 6.0000 位元降至 4.8677 位元( KL 散度 1.1323 位元)。(四)對稱變率 p &amp;isin; [0.05, 0.50] 網格掃描證實, p = 0.25 恰位於「靜卦記憶保留( 17.80% )」與「快速遍歷( 5 步混合)」之帕累托折衷區。 【核心結論】 三枚銅錢法與大衍筮法在馬可夫動力學上呈現「同譜間隙、異平穩分佈」之深刻分歧,本文澄清過往文獻將兩者視為等價隨機核之盲點,並嚴守非宿命論之認識論邊界。 關鍵詞: 易經動爻變卦、六維超立方體 Q₆ 、馬可夫隨機漫步、譜間隙、混合時間、大衍筮法非對稱性</p>
+      </div>
+    </section>
+
+    <section class="meta-card">
+      <h2>引用格式</h2>
+      <p class="tag">APA</p>
+      <pre id="apa-citation" class="prose">Chen, Cheng-An (2026). 易經動爻變卦在 Q₆ 超立方體的隨機漫步、混合時間與大衍非對稱性分析. Zenodo. https://doi.org/10.5281/zenodo.25562694</pre>
+      <p class="tag">BibTeX</p>
+      <pre id="bib-citation" class="prose">@article{chen2026zenodo25562694,
+  title={易經動爻變卦在 Q₆ 超立方體的隨機漫步、混合時間與大衍非對稱性分析},
+  author={Chen, Cheng-An},
+  year={2026},
+  publisher={Zenodo},
+  doi={10.5281/zenodo.25562694},
+  url={https://doi.org/10.5281/zenodo.25562694}
+}</pre>
+    </section>
+    <p class="disclaimer">本頁為預印本典藏與引用輔助，內容以 Zenodo 正式紀錄為準。若主題涉及財務或決策，僅供研究與教育參考，不構成投資、保險或稅務建議。</p>
+  </main>
+  
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ｜ <a href="/about/">關於我</a> ｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></div>
+      <div>學術預印本每日自 ORCID 同步，僅收錄 preprint 並保留正式 DOI。</div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+</body>
+</html>

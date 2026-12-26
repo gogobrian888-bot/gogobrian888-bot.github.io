@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>為什麼電動車充電站會大塞車?「多蓋充電樁」與「超時佔位費制度(模擬假設)」之離散事件模擬分析｜學術研究典藏</title>
+  <meta name="description" content="【研究性質揭露】本研究為電腦模型模擬研究,採用人工假設之超時佔位費縮減係數、三段式充電降速曲線與 30 分鐘棄單耐心門檻,所有數值皆由多伺服器離散事件模擬程式計算產生,尚未以真實外部充電站資料校準,亦非真實歷史實盤觀測。 【研究動機】連假期間國道服務區與週末都會商場的電動車 (EV) 快速充電站經常" />
+  <link rel="canonical" href="https://gogobrian888.github.io/papers/25591846/" />
+  <meta property="og:title" content="為什麼電動車充電站會大塞車?「多蓋充電樁」與「超時佔位費制度(模擬假設)」之離散事件模擬分析｜學術研究典藏" />
+  <meta property="og:description" content="【研究性質揭露】本研究為電腦模型模擬研究,採用人工假設之超時佔位費縮減係數、三段式充電降速曲線與 30 分鐘棄單耐心門檻,所有數值皆由多伺服器離散事件模擬程式計算產生,尚未以真實外部充電站資料校準,亦非真實歷史實盤觀測。 【研究動機】連假期間國道服務區與週末都會商場的電動車 (EV) 快速充電站經常" />
+  <meta property="og:url" content="https://gogobrian888.github.io/papers/25591846/" />
+  <meta property="og:locale" content="zh_TW" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  
+  <meta name="citation_title" content="為什麼電動車充電站會大塞車?「多蓋充電樁」與「超時佔位費制度(模擬假設)」之離散事件模擬分析" />
+  <meta name="citation_author" content="Chen, Cheng-An" />
+  <meta name="citation_publication_date" content="2026/12/24" />
+  <meta name="citation_online_date" content="2026/12/24" />
+  <meta name="citation_doi" content="10.5281/zenodo.25591846" />
+  <meta name="citation_abstract_html_url" content="https://gogobrian888.github.io/papers/25591846/" />
+  <meta name="citation_technical_report_institution" content="Zenodo" />
+  <meta property="og:type" content="article" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"為什麼電動車充電站會大塞車?「多蓋充電樁」與「超時佔位費制度(模擬假設)」之離散事件模擬分析","name":"為什麼電動車充電站會大塞車?「多蓋充電樁」與「超時佔位費制度(模擬假設)」之離散事件模擬分析","author":{"@type":"Person","name":"陳證安","alternateName":"Chen, Cheng-An","identifier":"0009-0001-7776-8742","url":"https://gogobrian888.github.io/"},"datePublished":"2026-12-24","publisher":{"@type":"Organization","name":"Zenodo"},"identifier":"https://doi.org/10.5281/zenodo.25591846","sameAs":["https://doi.org/10.5281/zenodo.25591846","https://doi.org/10.5281/zenodo.25591845"],"url":"https://gogobrian888.github.io/papers/25591846/","description":"【研究性質揭露】本研究為電腦模型模擬研究,採用人工假設之超時佔位費縮減係數、三段式充電降速曲線與 30 分鐘棄單耐心門檻,所有數值皆由多伺服器離散事件模擬程式計算產生,尚未以真實外部充電站資料校準,亦非真實歷史實盤觀測。 【研究動機】連假期間國道服務區與週末都會商場的電動車 (EV) 快速充電站經常出現排隊回堵。傳統等候線模型常假設車主無論等候多久皆留在隊伍中 [2] ,既產生「平均等待數小時」等脫離現實的數值,也忽略了快充現場兩大非線性周轉瓶頸:「電量超過 80% 後充電功率驟降」與「充飽卻未即時移車(超時佔位)」。在真實營運環境中,車主見排隊過長會直接轉往他站,對營運商造成實質的客單與售電流失。 【研究方法】本研究建構全向量化多伺服器先到先服務 (FCFS) 離散事件模擬程式,明確納入車主棄單機制(預估等待超過 30 分鐘即離開),聚焦現代商用快充站合理規格: 3 種樁數( 4/6/8 樁)&times; 3 種額定功率 (120/180/360 kW) &times; 2 種雙槍分流係數 (1.0/0.55) &times; 6 種基準到達率(每小時 2.0 至 12.0 輛)&times; 2 種尖峰倍率 (1.0x/1.5x) &times; 4 種充飽不移車習慣( 0/10/20/35 分鐘)&times; 3 種人工假設佔位費規則( 0 無費/ 1 溫和費率假設縮減 45% 佔位/ 2 嚴格費率假設縮減 85% 佔位)&times; 3 種目標電量( 80/90/100% ,設定 80 – 90% 降速至 0.45 倍、 90 – 100% 降速至 0.22 倍)&times; 2 種電池容量 (65/85 kWh) ,共窮舉 15,552 組情境;每組情境執行 30 次獨立蒙地卡羅站日抽樣(每站日 60 輛車,中段三分之一承受尖峰車潮),合計模擬 466,560 個站日並取平均以消除單次亂數波動。全體資料集 (2A_balking_dataset_v6.parquet) 通過自動化驗證腳本 5/5 項全量檢查(有效服務車次利特爾法則最大誤差 1.78e-15 、能量與車輛總數零違規、 9 維主鍵零重複、等待時間與棄單率單調改善、低負載無棄單邊界檢定通過)。 【核心觀點與主要結果】從系統運作的底層機制出發,充電站嚴重壅塞與客單流失的核心原因不只是「樁數不夠」,而是無效佔位時間將系統有效負載率推破臨界值 1.0 。模擬結果顯示:(一)在人工假設彈性前提下,全體 15,552 組情境導入嚴格佔位費後,平均等待時間由 7.48 分鐘降至 5.01 分鐘(降幅 33.0% ),流失客單率由 16.20% 降至 8.75% (減少 7.45 個百分點,相對降幅 46.0% ),每日流失售電度數由 539.64 kWh 降至 303.83 kWh (降幅 43.7% );在最常見的 4 樁站點上,流失客單率由 26.81% 降至 15.86% (減少 10.95 個百分點);(二)在特定正面對決條件切片( 180 kW 、單槍不分流、 85 kWh 電池、尖峰 1.5 倍、充飽不移車 35 分鐘、目標電量 90% )下,到達率每小時 4.0 至 12.0 輛全區間內,「維持 4 樁並收嚴格佔位費」之等待時間與流失客單率均低於「擴建至 6 樁卻不收佔位費」:於每小時 6.0 輛時,前者流失率僅 4.06% (平均等 6.75 分鐘),後者卻達 14.89% (平均等 9.25 分鐘),前者減少 72.7% 客單流失且每日多售出 393.21 kWh ;於每小時 8.0 輛時,前者流失率 12.56% 仍守住 15% 商業警戒線,後者卻高達 30.00% ,前者每日多售出 629.60 kWh ;(三)在 4 樁 180 kW 、每小時 6.0 輛、無佔位費情境(取雙槍分流、電池容量與尖峰倍率之平均)下,即使零佔位,目標電量由 80% 提高至 100% 就會使流失客單率由 1.1% 升至 19.8% (增為 18.0 倍);若再疊加 35 分鐘超時佔位,流失客單率更攀升至 48.4% ,相當於近半數來車因塞車離開;(四)邊界檢定同時指出,在低有效功率情境( 120 kW 雙槍分流至 66 kW 、 10 分鐘佔位)下, 6 樁無費(流失率 27.89% )優於 4 樁嚴格費( 44.94% ),證明硬體瓶頸主導時仍須擴容。 【實務價值】本模型以「流失客單率」與「每日流失度數」取代脫離現實的無限排隊時間,為充電營運商與商場物業提供貼近商業實務的決策依據,協助區分「規則治理即可止血」與「必須擴建硬體」的明確邊界。 關鍵字:電動車快充、車主棄單、流失客單率、 80% 充電降速、超時佔位費、離散事件模擬、利特爾法則","inLanguage":"zh-Hant"}</script>
+</head>
+<body>
+  
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <strong>複利行動家 陳證安</strong>
+      </a>
+      <nav class="site-nav" id="site-nav">
+        <a href="/">首頁</a>
+        <a href="/tools/">入門小工具</a>
+        <a href="/articles/">進階文章</a>
+        <a href="/papers/" aria-current="page">學術研究</a>
+        <a href="/about/">關於我</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <nav class="breadcrumb">
+      <a href="/">首頁</a><span>／</span>
+      <a href="/papers/">學術研究</a><span>／</span>
+      <span>25591846</span>
+    </nav>
+    <article class="paper-hero">
+      <div class="badges">
+        
+        
+        <span class="badge teal">經典文化與身心</span>
+        <span class="badge">2026-12-24</span>
+        <span class="badge gold">Preprint</span>
+      </div>
+      <h1>為什麼電動車充電站會大塞車?「多蓋充電樁」與「超時佔位費制度(模擬假設)」之離散事件模擬分析</h1>
+      <p class="lead">複利行動家 陳證安 ・ Chen, Cheng-An ・ ORCID 0009-0001-7776-8742</p>
+      <div class="actions">
+        <a class="btn primary" href="https://doi.org/10.5281/zenodo.25591846" target="_blank" rel="noopener">開啟 Zenodo DOI</a>
+        <a class="btn" href="https://doi.org/10.5281/zenodo.25591845" target="_blank" rel="noopener">概念 DOI</a>
+        <button class="btn gold" type="button" data-copy="#apa-citation">複製 APA</button>
+        <button class="btn" type="button" data-copy="#bib-citation">複製 BibTeX</button>
+        <a class="btn" href="/papers/">返回典藏目錄</a>
+      </div>
+    </article>
+
+    <section class="meta-card">
+      <h2>摘要與書目資料</h2>
+      <dl class="meta-grid">
+        <dt>作者</dt><dd>複利行動家 陳證安（Chen, Cheng-An）</dd>
+        <dt>ORCID</dt><dd><a href="https://orcid.org/0009-0001-7776-8742">0009-0001-7776-8742</a></dd>
+        <dt>發布日期</dt><dd>2026-12-24</dd>
+        <dt>版本 DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25591846">10.5281/zenodo.25591846</a></dd>
+        <dt>概念 DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25591845">10.5281/zenodo.25591845</a></dd>
+        <dt>主題</dt><dd>經典文化與身心</dd>
+        <dt>類型</dt><dd>Zenodo Preprint</dd>
+      </dl>
+      <div class="prose" style="margin-top:18px">
+        <p>【研究性質揭露】本研究為電腦模型模擬研究,採用人工假設之超時佔位費縮減係數、三段式充電降速曲線與 30 分鐘棄單耐心門檻,所有數值皆由多伺服器離散事件模擬程式計算產生,尚未以真實外部充電站資料校準,亦非真實歷史實盤觀測。 【研究動機】連假期間國道服務區與週末都會商場的電動車 (EV) 快速充電站經常出現排隊回堵。傳統等候線模型常假設車主無論等候多久皆留在隊伍中 [2] ,既產生「平均等待數小時」等脫離現實的數值,也忽略了快充現場兩大非線性周轉瓶頸:「電量超過 80% 後充電功率驟降」與「充飽卻未即時移車(超時佔位)」。在真實營運環境中,車主見排隊過長會直接轉往他站,對營運商造成實質的客單與售電流失。 【研究方法】本研究建構全向量化多伺服器先到先服務 (FCFS) 離散事件模擬程式,明確納入車主棄單機制(預估等待超過 30 分鐘即離開),聚焦現代商用快充站合理規格: 3 種樁數( 4/6/8 樁)&amp;times; 3 種額定功率 (120/180/360 kW) &amp;times; 2 種雙槍分流係數 (1.0/0.55) &amp;times; 6 種基準到達率(每小時 2.0 至 12.0 輛)&amp;times; 2 種尖峰倍率 (1.0x/1.5x) &amp;times; 4 種充飽不移車習慣( 0/10/20/35 分鐘)&amp;times; 3 種人工假設佔位費規則( 0 無費/ 1 溫和費率假設縮減 45% 佔位/ 2 嚴格費率假設縮減 85% 佔位)&amp;times; 3 種目標電量( 80/90/100% ,設定 80 – 90% 降速至 0.45 倍、 90 – 100% 降速至 0.22 倍)&amp;times; 2 種電池容量 (65/85 kWh) ,共窮舉 15,552 組情境;每組情境執行 30 次獨立蒙地卡羅站日抽樣(每站日 60 輛車,中段三分之一承受尖峰車潮),合計模擬 466,560 個站日並取平均以消除單次亂數波動。全體資料集 (2A_balking_dataset_v6.parquet) 通過自動化驗證腳本 5/5 項全量檢查(有效服務車次利特爾法則最大誤差 1.78e-15 、能量與車輛總數零違規、 9 維主鍵零重複、等待時間與棄單率單調改善、低負載無棄單邊界檢定通過)。 【核心觀點與主要結果】從系統運作的底層機制出發,充電站嚴重壅塞與客單流失的核心原因不只是「樁數不夠」,而是無效佔位時間將系統有效負載率推破臨界值 1.0 。模擬結果顯示:(一)在人工假設彈性前提下,全體 15,552 組情境導入嚴格佔位費後,平均等待時間由 7.48 分鐘降至 5.01 分鐘(降幅 33.0% ),流失客單率由 16.20% 降至 8.75% (減少 7.45 個百分點,相對降幅 46.0% ),每日流失售電度數由 539.64 kWh 降至 303.83 kWh (降幅 43.7% );在最常見的 4 樁站點上,流失客單率由 26.81% 降至 15.86% (減少 10.95 個百分點);(二)在特定正面對決條件切片( 180 kW 、單槍不分流、 85 kWh 電池、尖峰 1.5 倍、充飽不移車 35 分鐘、目標電量 90% )下,到達率每小時 4.0 至 12.0 輛全區間內,「維持 4 樁並收嚴格佔位費」之等待時間與流失客單率均低於「擴建至 6 樁卻不收佔位費」:於每小時 6.0 輛時,前者流失率僅 4.06% (平均等 6.75 分鐘),後者卻達 14.89% (平均等 9.25 分鐘),前者減少 72.7% 客單流失且每日多售出 393.21 kWh ;於每小時 8.0 輛時,前者流失率 12.56% 仍守住 15% 商業警戒線,後者卻高達 30.00% ,前者每日多售出 629.60 kWh ;(三)在 4 樁 180 kW 、每小時 6.0 輛、無佔位費情境(取雙槍分流、電池容量與尖峰倍率之平均)下,即使零佔位,目標電量由 80% 提高至 100% 就會使流失客單率由 1.1% 升至 19.8% (增為 18.0 倍);若再疊加 35 分鐘超時佔位,流失客單率更攀升至 48.4% ,相當於近半數來車因塞車離開;(四)邊界檢定同時指出,在低有效功率情境( 120 kW 雙槍分流至 66 kW 、 10 分鐘佔位)下, 6 樁無費(流失率 27.89% )優於 4 樁嚴格費( 44.94% ),證明硬體瓶頸主導時仍須擴容。 【實務價值】本模型以「流失客單率」與「每日流失度數」取代脫離現實的無限排隊時間,為充電營運商與商場物業提供貼近商業實務的決策依據,協助區分「規則治理即可止血」與「必須擴建硬體」的明確邊界。 關鍵字:電動車快充、車主棄單、流失客單率、 80% 充電降速、超時佔位費、離散事件模擬、利特爾法則</p>
+      </div>
+    </section>
+
+    <section class="meta-card">
+      <h2>引用格式</h2>
+      <p class="tag">APA</p>
+      <pre id="apa-citation" class="prose">Chen, Cheng-An (2026). 為什麼電動車充電站會大塞車?「多蓋充電樁」與「超時佔位費制度(模擬假設)」之離散事件模擬分析. Zenodo. https://doi.org/10.5281/zenodo.25591846</pre>
+      <p class="tag">BibTeX</p>
+      <pre id="bib-citation" class="prose">@article{chen2026zenodo25591846,
+  title={為什麼電動車充電站會大塞車?「多蓋充電樁」與「超時佔位費制度(模擬假設)」之離散事件模擬分析},
+  author={Chen, Cheng-An},
+  year={2026},
+  publisher={Zenodo},
+  doi={10.5281/zenodo.25591846},
+  url={https://doi.org/10.5281/zenodo.25591846}
+}</pre>
+    </section>
+    <p class="disclaimer">本頁為預印本典藏與引用輔助，內容以 Zenodo 正式紀錄為準。若主題涉及財務或決策，僅供研究與教育參考，不構成投資、保險或稅務建議。</p>
+  </main>
+  
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ｜ <a href="/about/">關於我</a> ｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></div>
+      <div>學術預印本每日自 ORCID 同步，僅收錄 preprint 並保留正式 DOI。</div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+</body>
+</html>

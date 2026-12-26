@@ -94,6 +94,15 @@
 <!-- ORCID-AUTO-SYNC:START -->
 - [Formalizing the Jiu-Xuan-Fa Framework: A Four-Dimensional Holographic Decision Architecture](https://gogobrian888.github.io/papers/25188907/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25188907
 - [九玄經講記與九玄法實踐心法 (九玄法研究系列|研究簡報編號 JXF-10)](https://gogobrian888.github.io/papers/25374211/)：Chen, Cheng-An (2026). Zenodo Presentation. DOI https://doi.org/10.5281/zenodo.25374211
+- [A 388,800-Scenario Audited Benchmark of Visual Chart Deception, Simpson's Paradox, Base-Rate Neglect, and A/B Testing Sequential Peeking Mortality (Data Descriptor for DS-6)](https://gogobrian888.github.io/papers/25642379/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25642379
+- [A 324,000-Scenario Audited Benchmark for Cross-Lingual Legal Semantic Reversal, Traditional-Simplified Chinese Lexical Drift, and Multilingual LLM Prompt Constraint Decay (Data Descriptor for DS-7)](https://gogobrian888.github.io/papers/25642375/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25642375
+- [為什麼電動車充電站會大塞車?「多蓋充電樁」與「超時佔位費制度(模擬假設)」之離散事件模擬分析](https://gogobrian888.github.io/papers/25591846/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25591846
+- [多系統傳統決策架構之整合學習模擬研究:奇門、紫微與易經異質訊號之投票、加權與堆疊降噪分析](https://gogobrian888.github.io/papers/25566165/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25566165
+- [「物極必反」的非線性分岔與混沌邊緣模型:邏輯斯蒂映射週期倍增級聯、李雅普諾夫指數與早期預警指標模擬研究](https://gogobrian888.github.io/papers/25565829/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25565829
+- [《道德經》「玄之又玄」與統計學自由度分析:偏差—變異數權衡與「多言數窮、不如守中」之量化模擬研究](https://gogobrian888.github.io/papers/25565031/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25565031
+- [梅花易數「體用生克」之賽局論收益矩陣、384 卦全窮舉與結構性偏移分析](https://gogobrian888.github.io/papers/25564705/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25564705
+- [易經動爻變卦在 Q₆ 超立方體的隨機漫步、混合時間與大衍非對稱性分析](https://gogobrian888.github.io/papers/25562694/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25562694
+- [易經與梅花易數數理研究 六十四卦與六維超立方體(Q₆)之漢明距離幾何、錯綜群分解與互卦收斂結構](https://gogobrian888.github.io/papers/25562180/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25562180
 - [紫微斗數大限與流年疊宮的馬可夫鏈(Markov Chain)模型:四態疊宮轉移矩陣、平穩分佈與三盤極值共振回歸週期分析](https://gogobrian888.github.io/papers/25516297/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25516297
 - [紫微斗數空宮借星機制的圖神經網路(GNN)類比:144 基礎命盤空宮分佈、對宮訊息傳遞與 Dirichlet Energy 特徵平滑化量化](https://gogobrian888.github.io/papers/25515861/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25515861
 - [紫微斗數四化飛星(祿權科忌)的有向圖迴路分析:720 飛星完備盤之自化、互化與強連通迴路機率統計](https://gogobrian888.github.io/papers/25515502/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25515502

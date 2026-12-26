@@ -166,7 +166,7 @@ function main() {
       .readdirSync(path.join(ROOT, "articles"), { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
       .map((entry) => entry.name);
-    if (articleDirs.length !== 36) fail(errors, `Expected 36 article folders, found ${articleDirs.length}`);
+    if (articleDirs.length < 36) fail(errors, `Expected at least 36 article folders, found ${articleDirs.length}`);
     for (const slug of articleDirs) {
       if (!text.includes(`${SITE}/articles/${slug}/`)) fail(errors, `llms-full.txt missing article ${slug}`);
     }

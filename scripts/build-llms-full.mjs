@@ -431,8 +431,8 @@ function buildMarkdown() {
   const lead = homepageLead();
   const about = aboutPageSummary();
 
-  if (articles.length !== 36) {
-    throw new Error(`Expected 36 articles, found ${articles.length}`);
+  if (articles.length < 36) {
+    throw new Error(`Expected at least 36 articles, found ${articles.length}`);
   }
   if (NATIVE_TOOLS.length !== 8) {
     throw new Error(`Expected 8 native tools, found ${NATIVE_TOOLS.length}`);
@@ -509,7 +509,7 @@ function buildMarkdown() {
   lines.push("");
 
   lines.push("## 進階文章");
-  lines.push("以下 36 篇皆為本站全文典藏。核心摘要取自各篇文章實際 HTML，未另行改寫論點。");
+  lines.push(`以下 ${articles.length} 篇皆為本站專欄典藏與摘要索引。核心摘要取自各篇文章實際 HTML，未另行改寫論點。`);
   lines.push("");
   for (const article of articles) {
     const file = path.join(ROOT, "articles", article.slug, "index.html");

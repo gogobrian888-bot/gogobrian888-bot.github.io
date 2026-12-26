@@ -168,15 +168,23 @@ function replaceBlock(html, startMarker, endMarker, replacement) {
 
 async function main() {
   let xml;
-  try {
-    const res = await fetch(FEED_URL, {
-      headers: { "User-Agent": "gogobrian888-yt-sync/1.0 (+https://gogobrian888.github.io/)" },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    xml = await res.text();
-  } catch (err) {
-    console.warn(`[sync-youtube] Skipping update due to fetch error: ${err.message}`);
-    process.exit(0);
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      const res = await fetch(FEED_URL, {
+        headers: { "User-Agent": "Mozilla/5.0 (compatible; gogobrian888-yt-sync/1.0)" },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      xml = await res.text();
+      break;
+    } catch (err) {
+      if (attempt < 4) {
+        console.warn(`[sync-youtube] Attempt ${attempt} failed (${err.message}), retrying...`);
+        await new Promise((r) => setTimeout(r, attempt * 2000));
+      } else {
+        console.warn(`[sync-youtube] Skipping update after 4 attempts: ${err.message}`);
+        process.exit(0);
+      }
+    }
   }
 
   const all = parseFeed(xml);

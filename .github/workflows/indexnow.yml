@@ -1,0 +1,45 @@
+name: IndexNow Search Engine Ping
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+      - '!private/**'
+  workflow_dispatch:
+    inputs:
+      submit_all:
+        description: 'Submit every public URL in sitemap.xml'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  ping-indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Wait briefly for GitHub Pages publish
+        if: github.event_name == 'push'
+        run: sleep 45
+
+      - name: Submit URLs to IndexNow
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.submit_all }}" = "true" ]; then
+            node scripts/submit-indexnow.mjs --all
+          else
+            node scripts/submit-indexnow.mjs
+          fi
